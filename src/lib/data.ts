@@ -28,7 +28,7 @@ export function searchMembers(query: string, limit = 6) {
 }
 
 // Listings anyone can see. "in_review" and "removed" are owner/admin only.
-const PUBLIC_STATUSES = ["published", "sold"] as const;
+export const PUBLIC_STATUSES = ["published", "sold"] as const;
 
 // Orders that count as sales and unlock the work.
 export const COMPLETED_ORDERS = ["demo", "paid"] as const;

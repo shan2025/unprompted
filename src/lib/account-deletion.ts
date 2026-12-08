@@ -5,7 +5,7 @@ import { isCompanyOwner } from "./merch";
 import type { Transaction } from "./publishing";
 
 const {
-  users, listings, posts, orders, carts, payments, postComments, postAppreciations, follows, directMessages,
+  users, listings, posts, orders, carts, payments, postComments, postAppreciations, postSaves, listingSaves, follows, directMessages,
   directMessageReactions, inquiries, flags, workDrafts, sessions, passwordResets, emailVerifications, phoneCodes, uploads,
 } = schema;
 
@@ -90,6 +90,8 @@ export async function deleteAccount(userId: number): Promise<DeletionResult> {
     if (gone.length) await tx.delete(listings).where(inArray(listings.id, gone.map((l) => l.id)));
     await tx.delete(postComments).where(eq(postComments.authorId, user.id));
     await tx.delete(postAppreciations).where(eq(postAppreciations.userId, user.id));
+    await tx.delete(postSaves).where(eq(postSaves.userId, user.id));
+    await tx.delete(listingSaves).where(eq(listingSaves.userId, user.id));
     await tx.delete(follows).where(or(eq(follows.followerId, user.id), eq(follows.followingId, user.id)));
     await tx.delete(directMessageReactions).where(eq(directMessageReactions.userId, user.id));
     await tx.delete(directMessages).where(or(eq(directMessages.senderId, user.id), eq(directMessages.recipientId, user.id)));

@@ -24,6 +24,8 @@ import { ScoreCard } from "@/components/Score";
 import { SegmentView } from "@/components/SegmentView";
 import { SubmitButton } from "@/components/SubmitButton";
 import { getCurrentUser } from "@/lib/auth";
+import { isSaved } from "@/lib/saves";
+import { SaveButton } from "@/components/SaveButton";
 import { browseHref } from "@/lib/browse";
 import { categoryLabel, isCategory, LICENSES, licenseLabel } from "@/lib/categories";
 import { ListingCard } from "@/components/ListingCard";
@@ -91,9 +93,10 @@ async function ListingView({ params, searchParams }: Props) {
   // waiting on a seller keeps sight of the listing they've paid for too.
   if ((!["published", "sold"].includes(listing.status)) && !isOwner && !isAdmin && !purchased && orderStatus !== "pending") notFound();
 
-  const [sales, reserved] = await Promise.all([
+  const [sales, reserved, saved] = await Promise.all([
     salesCount(listing.id),
     listing.license === "exclusive" && orderStatus !== "pending" ? hasPendingOrder(listing.id) : Promise.resolve(false),
+    user ? isSaved(user.id, "listing", listing.id) : Promise.resolve(false),
   ]);
   const instantBuy = listing.priceCents === 0 || listing.isDemo;
   const cashfree = usesCashfree(listing);
@@ -297,7 +300,10 @@ async function ListingView({ params, searchParams }: Props) {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
         {/* Phones and tablets open on the picture, like a shop: picture, title, price, buy. */}
         <div className="flex min-w-0 flex-col">
-          <h1 className="intro-rise text-4xl font-light leading-tight sm:text-5xl">{listing.title}</h1>
+          <div className="flex items-start justify-between gap-4">
+            <h1 className="intro-rise min-w-0 text-4xl font-light leading-tight sm:text-5xl">{listing.title}</h1>
+            {["published", "sold"].includes(listing.status) && <SaveButton kind="listing" slug={listing.slug} saved={saved} signedIn={Boolean(user)} className="mt-1 shrink-0" />}
+          </div>
           <p className="intro-rise mt-3 text-ink-soft" style={{ "--d": "80ms" } as React.CSSProperties}>
             by{" "}
             <Link href={`/u/${creator.handle}`} className="link font-semibold text-ink">

@@ -20,6 +20,8 @@ import { SegmentView } from "@/components/SegmentView";
 import { AppreciateButton, FollowButton } from "@/components/Social";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { getCurrentUser } from "@/lib/auth";
+import { isSaved } from "@/lib/saves";
+import { SaveButton } from "@/components/SaveButton";
 import { categoryLabel } from "@/lib/categories";
 import { formatDate, plural, siteUrl, snippet } from "@/lib/format";
 import { worthIndexing } from "@/lib/indexing";
@@ -88,9 +90,10 @@ async function PostView({ params, searchParams }: Props) {
   if (post.status !== "published" && !isAuthor && !isAdmin) notFound();
 
   const path = `/journal/${post.slug}`;
-  const [activity, following] = await Promise.all([
+  const [activity, following, saved] = await Promise.all([
     getPostActivity(post.id, user?.id ?? null),
     user && !isAuthor ? isFollowing(user.id, author.id) : Promise.resolve(false),
+    user ? isSaved(user.id, "post", post.id) : Promise.resolve(false),
   ]);
   const { analysis, evidence } = post;
   const isPublished = post.status === "published";
@@ -212,6 +215,7 @@ async function PostView({ params, searchParams }: Props) {
           <div className="mt-10 flex flex-wrap items-center gap-3 border-y border-line py-4">
             <AppreciateButton slug={post.slug} count={activity.appreciations} appreciated={activity.appreciated} disabled={isAuthor || !isPublished} />
             <span className="text-sm text-muted">{plural(activity.comments.length, "comment")}</span>
+            {isPublished && <SaveButton kind="post" slug={post.slug} saved={saved} signedIn={Boolean(user)} className="ml-auto" />}
           </div>
 
           {post.aiNotes && (

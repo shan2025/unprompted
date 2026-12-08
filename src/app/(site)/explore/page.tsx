@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 // One craft has its own page (explore/[category]); next.config.ts sends ?category=crafts there.
 export default function ExplorePage({ searchParams }: { searchParams: Promise<Params> }) {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-5xl px-4 pb-12 pt-3 sm:px-6 sm:pt-8">
       <Suspense fallback={<GridSkeleton />}>
         <ExploreResults searchParams={searchParams} />
       </Suspense>

@@ -7,6 +7,8 @@ import { CopyLink } from "@/components/CopyLink";
 import { GridSkeleton } from "@/components/ListingCard";
 import { BagIcon, GridIcon, GridTile } from "@/components/GridTile";
 import { PostOwnerMenu } from "@/components/PostOwnerMenu";
+import { BookmarkIcon } from "@/components/SaveButton";
+import { listSaved } from "@/lib/saves";
 import { SiteIcon } from "@/components/SiteIcon";
 import { FoundingBadge } from "@/components/FoundingBadge";
 import { FollowButton } from "@/components/Social";
@@ -65,7 +67,7 @@ async function Creator({ params, searchParams }: Props) {
   ]);
   function profileHref(people?: FollowDirection, page = 1) {
     const query = new URLSearchParams();
-    if (tab === "for-sale") query.set("tab", tab);
+    if (tab === "for-sale" || tab === "saved") query.set("tab", tab);
     if (people) query.set("people", people);
     if (page > 1) query.set("page", String(page));
     return `/u/${creator.handle}${query.size ? `?${query}` : ""}`;
@@ -82,13 +84,17 @@ async function Creator({ params, searchParams }: Props) {
   const avgAi = scored.length ? Math.round(scored.reduce((a, b) => a + b, 0) / scored.length) : null;
   const withEvidence = posts.filter((p) => p.processVerified).length + stats.verified;
 
-  // With both kinds of work, each gets a tab. With one kind, it's a plain heading.
-  const both = sells && shares;
-  const showing = both ? (tab === "for-sale" ? "for-sale" : "journal") : sells ? "for-sale" : "journal";
-  const tabs = [
-    { key: "journal", label: "Journal", n: posts.length, has: shares },
+  // A tab for each kind of work someone has, and on your own profile a private Saved tab.
+  // With a single tab it's a plain heading.
+  type TabKey = "journal" | "for-sale" | "saved";
+  const tabs = ([
+    { key: "journal", label: "Journal", n: posts.length, has: shares || isSelf },
     { key: "for-sale", label: "For sale", n: listings.length, has: sells },
-  ];
+    { key: "saved", label: "Saved", n: 0, has: isSelf },
+  ] as const).filter((t) => t.has);
+  const showing: TabKey | undefined = tabs.find((t) => t.key === tab)?.key ?? tabs[0]?.key;
+  const saved = isSelf && showing === "saved" ? await listSaved(creator.id) : [];
+  const tabHref = (key: TabKey) => (key === tabs[0]?.key ? `/u/${creator.handle}` : `/u/${creator.handle}?tab=${key}`);
 
   return (
     <>
@@ -145,7 +151,7 @@ async function Creator({ params, searchParams }: Props) {
         )}
       </div>
 
-      <div className="mt-4 flex gap-2">
+      <div className="mt-4 flex gap-2 [&_a]:normal-case [&_a]:tracking-normal [&_button]:normal-case [&_button]:tracking-normal">
         {isSelf ? (
           <>
             <Link href="/dashboard/profile" className="btn-ghost flex-1 justify-center px-3 py-2 text-sm font-semibold">
@@ -206,47 +212,78 @@ async function Creator({ params, searchParams }: Props) {
         </section>
       )}
 
-      {/* Icon tabs over a tight three-column grid of square covers. */}
+      {/* Icon tabs over a tight three-column grid of tall covers. */}
       <section className="mt-8 max-sm:-mx-4" aria-label="Work">
-        {makes && (
+        {tabs.length > 0 && (
           <div className="flex border-t border-line">
-            {tabs
-              .filter((t) => t.has)
-              .map(({ key, label, n }) => {
-                const active = showing === key;
-                const icon = key === "journal" ? <GridIcon className="h-6 w-6" /> : <BagIcon className="h-6 w-6" />;
-                const cls = `-mt-px flex flex-1 items-center justify-center gap-2 border-t-2 py-3 text-xs font-semibold uppercase tracking-wider ${active ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`;
-                return both ? (
-                  <Link key={key} href={key === "journal" ? `/u/${creator.handle}` : `/u/${creator.handle}?tab=for-sale`} scroll={false} aria-current={active ? "page" : undefined} aria-label={`${label} (${n})`} className={cls}>
-                    {icon}
-                    <span className="max-sm:sr-only">{label}</span>
-                  </Link>
-                ) : (
-                  <h2 key={key} className={cls} aria-label={`${label} (${n})`}>
-                    {icon}
-                    <span className="max-sm:sr-only">{label}</span>
-                  </h2>
-                );
-              })}
+            {tabs.map(({ key, label, n }) => {
+              const active = showing === key;
+              const icon = key === "journal" ? <GridIcon className="h-6 w-6" /> : key === "for-sale" ? <BagIcon className="h-6 w-6" /> : <BookmarkIcon className="h-6 w-6" />;
+              const name = key === "saved" ? label : `${label} (${n})`;
+              const cls = `-mt-px flex flex-1 items-center justify-center gap-2 border-t-2 py-3 text-xs font-semibold uppercase tracking-wider ${active ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`;
+              return tabs.length > 1 ? (
+                <Link key={key} href={tabHref(key)} scroll={false} aria-current={active ? "page" : undefined} aria-label={name} className={cls}>
+                  {icon}
+                  <span className="max-sm:sr-only">{label}</span>
+                </Link>
+              ) : (
+                <h2 key={key} className={cls} aria-label={name}>
+                  {icon}
+                  <span className="max-sm:sr-only">{label}</span>
+                </h2>
+              );
+            })}
           </div>
         )}
-        {makes ? (
-          <div className="grid grid-cols-3 gap-0.5">
-            {showing === "for-sale"
-              ? listings.map((l, i) => (
-                  <GridTile key={l.id} href={`/listing/${l.slug}`} slug={l.slug} title={l.title} category={l.category} coverFile={l.coverFile} coverTheme={l.coverTheme} coverPattern={l.coverPattern} forSale eager={i < 6} />
-                ))
-              : posts.map((p, i) => (
-                  <div key={p.id} className="relative">
-                    <GridTile href={`/journal/${p.slug}`} slug={p.slug} title={p.title} category={p.category} coverFile={p.coverFile} coverTheme={p.coverTheme} coverPattern={p.coverPattern} videoUrl={p.videoUrl} eager={i < 6} />
-                    {isSelf && <PostOwnerMenu slug={p.slug} title={p.title} returnTo={`/u/${creator.handle}`} />}
-                  </div>
+        {showing === "saved" ? (
+          <>
+            <p className="px-4 py-3 text-[13px] text-muted">Only you can see what you&apos;ve saved.</p>
+            {saved.length ? (
+              <div className="grid grid-cols-3 gap-0.5">
+                {saved.map((w, i) => (
+                  <GridTile
+                    key={`${w.kind}-${w.id}`}
+                    href={w.kind === "post" ? `/journal/${w.slug}` : `/listing/${w.slug}`}
+                    slug={w.slug}
+                    title={w.title}
+                    category={w.category}
+                    coverFile={w.coverFile}
+                    coverTheme={w.coverTheme}
+                    coverPattern={w.coverPattern}
+                    videoUrl={w.videoUrl}
+                    forSale={w.kind === "listing"}
+                    eager={i < 6}
+                  />
                 ))}
-            {isSelf && showing === "journal" && <ShareSlot />}
+              </div>
+            ) : (
+              <div className="flex flex-col items-center px-4 py-12 text-center">
+                <span className="grid h-16 w-16 place-items-center rounded-full border-2 border-ink">
+                  <BookmarkIcon className="h-7 w-7" />
+                </span>
+                <p className="mt-4 text-xl font-semibold">Save what you love</p>
+                <p className="mt-1 max-w-sm text-sm text-ink-soft">Tap Save on any post or listing to keep it here.</p>
+                <Link href="/explore" className="link mt-3 text-sm font-semibold text-ink">
+                  Explore work
+                </Link>
+              </div>
+            )}
+          </>
+        ) : showing === "for-sale" ? (
+          <div className="grid grid-cols-3 gap-0.5">
+            {listings.map((l, i) => (
+              <GridTile key={l.id} href={`/listing/${l.slug}`} slug={l.slug} title={l.title} category={l.category} coverFile={l.coverFile} coverTheme={l.coverTheme} coverPattern={l.coverPattern} forSale eager={i < 6} />
+            ))}
           </div>
-        ) : isSelf ? (
-          <div className="grid grid-cols-3 gap-0.5 border-t border-line pt-0.5">
-            <ShareSlot first />
+        ) : showing === "journal" ? (
+          <div className="grid grid-cols-3 gap-0.5">
+            {posts.map((p, i) => (
+              <div key={p.id} className="relative">
+                <GridTile href={`/journal/${p.slug}`} slug={p.slug} title={p.title} category={p.category} coverFile={p.coverFile} coverTheme={p.coverTheme} coverPattern={p.coverPattern} videoUrl={p.videoUrl} views={p.views} eager={i < 6} />
+                {isSelf && <PostOwnerMenu slug={p.slug} title={p.title} returnTo={`/u/${creator.handle}`} />}
+              </div>
+            ))}
+            {isSelf && <ShareSlot first={!shares} />}
           </div>
         ) : (
           <p className="border-t border-line px-4 py-12 text-center text-ink-soft">{creator.name.split(" ")[0]} hasn&apos;t shared any work yet.</p>
@@ -304,7 +341,7 @@ function ShareSlot({ first = false }: { first?: boolean }) {
   return (
     <Link
       href="/journal/new"
-      className="group flex aspect-square flex-col items-center justify-center gap-2 border border-dashed border-[#c9c9c9] p-3 text-center transition-colors hover:border-ink hover:bg-[#fafafa]"
+      className="group flex aspect-[3/4] flex-col items-center justify-center gap-2 border border-dashed border-[#c9c9c9] p-3 text-center transition-colors hover:border-ink hover:bg-[#fafafa]"
     >
       <span className="grid h-12 w-12 place-items-center rounded-full border border-ink-soft text-ink-soft group-hover:border-ink group-hover:text-ink">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>

@@ -25,23 +25,18 @@ export function FeedGrid({ items, reveal = false }: { items: FeedItem[]; reveal?
   );
 }
 
-/**
- * The Explore mosaic: a tight three-column grid of square covers, where every
- * block of ten has one tall tile, alternating right and left.
- */
+/** Explore's grid: three columns of tall covers, edge to edge, with view counts on posts. */
 export function ExploreGrid({ items }: { items: FeedItem[] }) {
   return (
-    <div className="grid grid-flow-dense grid-cols-3 gap-0.5 max-sm:-mx-4">
+    <div className="grid grid-cols-3 gap-0.5 max-sm:-mx-4">
       {items.map((item, i) => {
-        const slot = i % 10;
-        const tall = slot === 2 ? "right" : slot === 5 ? "left" : false;
         const eager = i < 6;
         if (item.kind === "listing") {
           const l = item.listing;
-          return <GridTile key={`listing-${l.id}`} href={`/listing/${l.slug}`} slug={l.slug} title={l.title} category={l.category} coverFile={l.coverFile} coverTheme={l.coverTheme} coverPattern={l.coverPattern} forSale tall={tall} eager={eager} />;
+          return <GridTile key={`listing-${l.id}`} href={`/listing/${l.slug}`} slug={l.slug} title={l.title} category={l.category} coverFile={l.coverFile} coverTheme={l.coverTheme} coverPattern={l.coverPattern} forSale={l.priceCents > 0} eager={eager} />;
         }
         const p = item.post;
-        return <GridTile key={`post-${p.id}`} href={`/journal/${p.slug}`} slug={p.slug} title={p.title} category={p.category} coverFile={p.coverFile} coverTheme={p.coverTheme} coverPattern={p.coverPattern} videoUrl={p.videoUrl} tall={tall} eager={eager} />;
+        return <GridTile key={`post-${p.id}`} href={`/journal/${p.slug}`} slug={p.slug} title={p.title} category={p.category} coverFile={p.coverFile} coverTheme={p.coverTheme} coverPattern={p.coverPattern} videoUrl={p.videoUrl} views={p.views} eager={eager} />;
       })}
     </div>
   );

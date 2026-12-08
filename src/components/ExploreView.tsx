@@ -56,6 +56,7 @@ export function ExploreView({
   filters,
   fields,
   actions,
+  savedHref,
   children,
 }: {
   page?: Page;
@@ -66,6 +67,8 @@ export function ExploreView({
   filters: Filters;
   fields: Fields;
   actions?: React.ReactNode;
+  /** Explore's own page opens like a phone app: search on top, a bookmark to Saved beside it, filters below. */
+  savedHref?: string;
   children: React.ReactNode;
 }) {
   const { path, sorts } = PAGES[page];
@@ -144,7 +147,7 @@ export function ExploreView({
         ref={formRef}
         action={path}
         role="search"
-        className="mb-6"
+        className={savedHref ? "mb-3" : "mb-6"}
         onSubmit={(e) => {
           e.preventDefault();
           apply(shown);
@@ -155,33 +158,56 @@ export function ExploreView({
           typing.current = setTimeout(() => apply(shown), 400);
         }}
       >
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          <div>
-            <h1 className="intro-rise text-3xl font-light sm:text-4xl">{title}</h1>
-            <p className="intro-rise mt-1 text-ink-soft" style={{ "--d": "80ms" } as React.CSSProperties}>
-              {intro}
-            </p>
-            {actions}
-          </div>
-          <div className="intro-rise relative w-full sm:w-80" style={{ "--d": "160ms" } as React.CSSProperties}>
+        {savedHref ? (
+          <div className="intro-rise flex items-center gap-3">
+            <h1 className="sr-only">{title}</h1>
+            <div className="relative min-w-0 flex-1">
             <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
             <input
               name="q"
               type="search"
               defaultValue={fields.q}
               placeholder={market ? "Search work and creators" : "Search work, people or @handle"}
-              className="field pl-10"
+              className="field rounded-xl pl-10"
               aria-label="Search"
               enterKeyHint="search"
             />
+            </div>
+            <Link href={savedHref} aria-label="Saved" title="Saved" className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink transition-colors hover:bg-field">
+              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinejoin="round" aria-hidden>
+                <path d="M6 3h12v18l-6-5-6 5z" />
+              </svg>
+            </Link>
           </div>
-        </div>
+        ) : (
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+            <div>
+              <h1 className="intro-rise text-3xl font-light sm:text-4xl">{title}</h1>
+              <p className="intro-rise mt-1 text-ink-soft" style={{ "--d": "80ms" } as React.CSSProperties}>
+                {intro}
+              </p>
+              {actions}
+            </div>
+            <div className="intro-rise relative w-full sm:w-80" style={{ "--d": "160ms" } as React.CSSProperties}>
+              <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+              <input
+                name="q"
+                type="search"
+                defaultValue={fields.q}
+                placeholder={market ? "Search work and creators" : "Search work, people or @handle"}
+                className="field pl-10"
+                aria-label="Search"
+                enterKeyHint="search"
+              />
+            </div>
+          </div>
+        )}
         {categories.length > 0 && <input type="hidden" name="category" value={categories.join(",")} />}
 
         {/* Phones scroll the chips sideways. Wide screens keep the filters on the
             right and let the chips wrap beside them, so none is hidden. */}
         <div
-          className="intro-rise mt-6 flex flex-wrap items-start gap-x-6 gap-y-3 border-b border-line pb-4 lg:flex-nowrap"
+          className={`intro-rise flex flex-wrap items-start gap-x-6 gap-y-3 lg:flex-nowrap ${savedHref ? "mt-3 pb-1" : "mt-6 border-b border-line pb-4"}`}
           style={{ "--d": "240ms" } as React.CSSProperties}
         >
           {/* A picked category keeps its chip even if it's empty, so it can be turned off. */}

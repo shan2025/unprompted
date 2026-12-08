@@ -3,7 +3,7 @@ import { videoEmbed } from "@/lib/video";
 import { Cover } from "./Cover";
 
 /**
- * A square picture tile for photo-grid layouts (profiles, Explore): the work's cover,
+ * A tall 3:4 picture tile for photo-grid layouts (profiles, Explore): the work's cover,
  * with a small mark for video or for sale, and the title on hover.
  */
 export function GridTile({
@@ -16,7 +16,7 @@ export function GridTile({
   coverPattern,
   videoUrl,
   forSale = false,
-  tall = false,
+  views,
   eager = false,
 }: {
   href: string;
@@ -28,8 +28,8 @@ export function GridTile({
   coverPattern?: string | null;
   videoUrl?: string | null;
   forSale?: boolean;
-  /** Spans two rows, for the larger tile in an Explore block; "left" or "right" pins its column. */
-  tall?: false | "left" | "right";
+  /** Shown bottom-left with an eye, as phone feeds show plays. */
+  views?: number;
   eager?: boolean;
 }) {
   const video = videoUrl ? videoEmbed(videoUrl) : null;
@@ -38,7 +38,7 @@ export function GridTile({
     <Link
       href={href}
       aria-label={title}
-      className={`group relative block overflow-hidden bg-field [&>img]:absolute [&>img]:inset-0 [&>svg]:absolute [&>svg]:inset-0 ${tall ? `row-span-2 ${tall === "left" ? "col-start-1" : "col-start-3"}` : "aspect-square"}`}
+      className={`group relative block overflow-hidden bg-field [&>img]:absolute [&>img]:inset-0 [&>svg]:absolute [&>svg]:inset-0 aspect-[3/4]`}
     >
       {!coverFile && video?.thumbnail ? (
         // eslint-disable-next-line @next/next/no-img-element -- thumbnails come straight from the video's host
@@ -56,7 +56,7 @@ export function GridTile({
         />
       )}
       {pictureless && (
-        <span className="absolute inset-x-2 bottom-2 line-clamp-3 rounded-md bg-card/90 px-2 py-1.5 text-[12px] font-semibold leading-snug text-ink sm:text-sm">
+        <span className={`absolute left-2 top-2 line-clamp-4 ${video || forSale ? "right-9" : "right-2"} rounded-md bg-card/90 px-2 py-1.5 text-[12px] font-semibold leading-snug text-ink sm:text-sm`}>
           {title}
         </span>
       )}
@@ -72,6 +72,15 @@ export function GridTile({
           )}
         </span>
       )}
+      {views !== undefined && views > 0 && (
+        <span className="absolute bottom-1.5 left-2 inline-flex items-center gap-1 text-[13px] font-semibold text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.7)]" aria-label={`${views} views`}>
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          {compact(views)}
+        </span>
+      )}
       {!pictureless && (
         <span className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-black/60 via-transparent p-3 opacity-0 transition-opacity group-hover:opacity-100 max-sm:hidden">
           <span className="line-clamp-2 text-sm font-semibold text-white">{title}</span>
@@ -79,6 +88,11 @@ export function GridTile({
       )}
     </Link>
   );
+}
+
+/** 1234 → "1.2K", 2500000 → "2.5M". */
+function compact(n: number) {
+  return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n);
 }
 
 export function BagIcon({ className = "h-6 w-6" }: { className?: string }) {
