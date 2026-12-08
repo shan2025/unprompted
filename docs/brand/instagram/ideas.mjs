@@ -109,6 +109,36 @@ const PICTOGRAMS = {
     <ellipse cx="180" cy="92" rx="13" ry="6" transform="rotate(-30 180 92)" fill="${INK}"/>
     <path d="M150 192 C134 166 138 136 158 124 L178 124 C198 136 202 166 186 192 Z" fill="${INK}"/>
     ${rect(152, 116, 32, 10, 'rx="3"')}`),
+  // Slumped on a sofa with a phone: the easy path.
+  kahneman: () =>
+    svg(`
+    ${rect(24, 136, 196, 30, 'rx="8"')}
+    ${rect(24, 84, 30, 82, 'rx="10"')}
+    ${rect(196, 112, 30, 54, 'rx="10"')}
+    ${rect(36, 166, 10, 22, 'rx="2"')}${rect(200, 166, 10, 22, 'rx="2"')}
+    ${head(80, 74)}
+    ${limb([[76, 128], [86, 94]], 30)}
+    ${limb([[88, 132], [140, 126]], 17)}${limb([[140, 126], [196, 110]], 16)}
+    ${limb([[92, 104], [116, 116], [124, 98]], 13)}
+    ${rect(116, 72, 16, 26, 'rx="3" transform="rotate(14 124 85)"')}
+    ${limb([[146, 76], [162, 66]], 4)}${limb([[146, 90], [166, 88]], 4)}`),
+
+  // Writing at a desk under a lamp: thinking first.
+  thinkfirst: () =>
+    svg(`
+    ${rect(36, 124, 50, 10, 'rx="3"')}${limb([[44, 134], [42, 192]], 8)}${limb([[78, 134], [80, 192]], 8)}
+    ${head(74, 40)}
+    ${limb([[62, 120], [72, 62]], 30)}
+    ${limb([[64, 124], [110, 128]], 17)}${limb([[110, 128], [112, 192]], 16)}
+    ${limb([[76, 76], [110, 98], [138, 102]], 13)}
+    ${limb([[138, 102], [150, 88]], 5)}
+    ${rect(112, 108, 120, 10, 'rx="2"')}
+    ${rect(122, 118, 9, 76)}${rect(214, 118, 9, 76)}
+    ${rect(128, 102, 54, 6)}
+    ${rect(190, 102, 28, 6, 'rx="2"')}
+    ${limb([[204, 102], [192, 66], [212, 44]], 6)}
+    <polygon points="204,40 232,30 236,58" fill="${INK}"/>
+    ${limb([[226, 66], [232, 76]], 4)}${limb([[214, 70], [214, 82]], 4)}`),
 };
 
 // ---------- the cards and their carousels ----------
@@ -452,9 +482,204 @@ function diagramPost(d, no, { page, mark }) {
   };
 }
 
+// ---------- "The thinking we give away": No. 11 onwards ----------
+// About leaning on AI to think for us, and why original ideas will be rarer.
+
+const THINKING_CARDS = [
+  {
+    slug: "kahneman",
+    bg: BG.stone,
+    who: "Daniel Kahneman · 2011",
+    title: "The Law of<br>Least Effort",
+    slides: [
+      {
+        kicker: "Kahneman · 2011",
+        text: "In <i>Thinking, Fast and Slow</i>, the psychologist Daniel Kahneman describes two ways of thinking: one fast and automatic, one slow and effortful.",
+        more: "We use the fast one whenever we can. He called it the law of least effort.",
+      },
+      {
+        statement: "Given two ways to reach the same goal, we drift towards the one that takes less thinking.",
+      },
+      {
+        kicker: "Today",
+        text: "AI is the easiest path ever offered to a mind that likes easy paths. But the slow thinking is where your own ideas come from.",
+      },
+    ],
+  },
+  {
+    slug: "thinkfirst",
+    bg: BG.amber,
+    who: "Habits worth keeping",
+    title: "Think Before<br>You Prompt",
+    slides: [
+      {
+        kicker: "Before you ask",
+        text: "Write down your own first idea, however rough. Sketch it, say it out loud, scribble it on a receipt. Then ask the machine.",
+        more: "Your first idea is the one nobody else has.",
+      },
+      {
+        kicker: "While you work",
+        text: "Ask AI to question your draft, not to write it. Keep every version. Go a day a week without it, and notice what you make.",
+      },
+      {
+        kicker: "Today",
+        text: "When everyone can generate the same thing in seconds, an idea of your own is rare. Rare things are worth more. Keep making yours.",
+      },
+    ],
+  },
+];
+
+// Fixed points inside a head, for the brain-connectivity diagram.
+const NODES = [
+  [-44, -30], [-10, -52], [30, -40], [50, -6], [34, 30], [-4, 46], [-40, 26], [-56, -4], [0, -8], [-20, 14], [20, 6],
+];
+function network(cx, cy, reach) {
+  const pts = NODES.map(([x, y]) => [cx + x, cy + y]);
+  let lines = "";
+  for (let i = 0; i < pts.length; i++)
+    for (let j = i + 1; j < pts.length; j++) {
+      const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
+      if (d < reach) lines += `<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="${INK}" stroke-width="2.2"/>`;
+    }
+  return `<circle cx="${cx}" cy="${cy}" r="84" fill="none" stroke="${INK}" stroke-width="4"/>
+    <rect x="${cx - 18}" y="${cy + 80}" width="36" height="34" fill="${INK}"/>${lines}${pts
+    .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="${INK}"/>`)
+    .join("")}`;
+}
+
+const THINKING_DIAGRAMS = [
+  {
+    slug: "cognitive-miser",
+    title: "The cognitive miser",
+    question: "Why does thinking feel like hard work?",
+    diagram: `
+      ${label(60, 50, ["YOUR BRAIN’S SHARE OF YOUR…"], "start")}
+      ${label(60, 100, ["BODY WEIGHT"], "start")}
+      <rect x="260" y="84" width="500" height="22" fill="none" stroke="${INK}" stroke-width="2.5"/><rect x="260" y="84" width="10" height="22" fill="${INK}"/>
+      ${label(780, 101, ["ABOUT 2%"], "start")}
+      ${label(60, 150, ["ENERGY AT REST"], "start")}
+      <rect x="260" y="134" width="500" height="22" fill="none" stroke="${INK}" stroke-width="2.5"/><rect x="260" y="134" width="100" height="22" fill="${INK}"/>
+      ${label(780, 151, ["ABOUT 20%"], "start")}
+      ${fig(110, 440)}
+      <path d="M150 420 C 250 250, 380 470, 480 300 S 700 240, 770 410" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="10 9"/>
+      ${label(160, 290, ["THINKING IT THROUGH"], "start")}
+      ${arrow("M150 440 L760 440")}
+      ${label(450, 470, ["THE SHORTCUT, WHICH WE USUALLY TAKE"])}
+      ${limb([[800, 440], [800, 356]], 5)}<polygon points="800,356 846,370 800,386" fill="${INK}"/>`,
+    text: "Your brain is about 2% of your body weight but uses around 20% of its energy at rest. Psychologists Susan Fiske and Shelley Taylor called us “cognitive misers”: we save mental effort by reaching for shortcuts whenever we can. A machine that thinks for you is the biggest shortcut yet.",
+    source: "Fiske & Taylor, 1984 · Raichle & Gusnard, 2002",
+  },
+  {
+    slug: "cognitive-offloading",
+    title: "Cognitive offloading",
+    question: "Why can’t you remember phone numbers?",
+    diagram: `
+      ${fig(190, 440, 1.3)}
+      ${bubbles(220, 300, 1.2)}
+      ${label(270, 240, ["WHAT’S LEFT:", "WHERE TO FIND IT"], "start")}
+      ${arrow("M300 330 C 400 300, 480 300, 570 320")}
+      ${label(445, 290, ["HANDED OVER"])}
+      <rect x="580" y="60" width="214" height="370" rx="22" fill="#fff" stroke="${INK}" stroke-width="5"/>
+      <rect x="662" y="76" width="50" height="8" rx="4" fill="${INK}"/>
+      ${["PHONE NUMBERS", "BIRTHDAYS", "DIRECTIONS", "FACTS"]
+        .map((t, i) => `<rect x="602" y="${112 + i * 58}" width="20" height="20" fill="${INK}"/>${label(634, 128 + i * 58, [t], "start", 14)}`)
+        .join("")}
+      <rect x="602" y="${112 + 4 * 58}" width="20" height="20" fill="none" stroke="${INK}" stroke-width="2.5" stroke-dasharray="4 3"/>
+      ${label(634, 128 + 4 * 58, ["OUR IDEAS?"], "start", 14)}
+      ${arrow("M856 400 C 862 376, 846 362, 800 362")}
+      ${label(880, 432, ["NEXT?"], "end")}`,
+    text: "We hand memory to tools: notes, calendars, search engines, and now AI. In 2011, Betsy Sparrow and colleagues found that people who expected to look something up later remembered it less well, but remembered where to find it. That works fine for phone numbers. It works less well when the thinking itself is handed over.",
+    source: "Sparrow, Liu & Wegner, Science, 2011",
+  },
+  {
+    slug: "sameness",
+    title: "The sameness problem",
+    question: "What if everyone gets ideas from one machine?",
+    diagram: `
+      <line x1="450" y1="30" x2="450" y2="440" stroke="${INK}" stroke-width="2" stroke-dasharray="8 8"/>
+      ${label(230, 50, ["WRITING ON THEIR OWN"])}
+      ${label(670, 50, ["WITH STORY IDEAS FROM AI"])}
+      <circle cx="110" cy="140" r="26" fill="${INK}"/>
+      <polygon points="250,100 284,160 216,160" fill="${INK}"/>
+      <rect x="320" y="180" width="54" height="54" fill="${INK}" transform="rotate(12 347 207)"/>
+      <polygon points="160,230 186,250 176,282 144,282 134,250" fill="${INK}"/>
+      <polygon points="290,280 318,308 290,336 262,308" fill="${INK}"/>
+      <path d="M70 300 q20 -30 40 0 t40 0" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>
+      <rect x="350" y="80" width="20" height="70" fill="${INK}" rx="10"/>
+      ${[
+        [630, 170],
+        [672, 156],
+        [712, 180],
+        [646, 214],
+        [690, 222],
+        [728, 222],
+        [668, 262],
+      ]
+        .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${20 + (i % 3) * 2}" fill="${INK}"/>`)
+        .join("")}
+      ${label(230, 392, ["EACH STORY: RATED A BIT", "LESS CREATIVE"])}
+      ${label(230, 450, ["ALL TOGETHER: MORE VARIED"], "middle", 17)}
+      ${label(670, 392, ["EACH STORY: RATED MORE", "CREATIVE"])}
+      ${label(670, 450, ["ALL TOGETHER: MORE ALIKE"], "middle", 17)}`,
+    text: "In a 2024 study, people wrote short stories, some with story ideas from AI. Readers rated the AI-helped stories as more creative, especially from weaker writers, but those stories were more alike. Each writer gained a little, and the stories as a whole lost variety.",
+    source: "Doshi & Hauser, Science Advances, 2024",
+  },
+  {
+    slug: "gps-effect",
+    title: "The GPS effect",
+    question: "Why can’t you find your way without the map?",
+    diagram: `
+      ${fig(170, 420, 1.2)}
+      ${limb([[182, 340], [212, 352]], 8)}${rect(208, 328, 16, 28, 'rx="3"')}
+      <path d="M240 400 L360 400 L360 300 L440 300" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="9 8"/>
+      ${arrow("M420 300 L440 300")}
+      ${bubbles(196, 290)}
+      <circle cx="250" cy="226" r="28" fill="none" stroke="${INK}" stroke-width="2.4" stroke-dasharray="5 5"/>
+      ${label(290, 180, ["MENTAL MAP: FAINT"], "start")}
+      ${label(220, 466, ["TURN-BY-TURN DIRECTIONS"])}
+      ${fig(620, 420, 1.2)}
+      ${rect(706, 330, 10, 90)}<circle cx="711" cy="318" r="30" fill="${INK}"/>
+      ${rect(770, 300, 70, 120)}${[0, 1, 2].map((r) => [0, 1].map((c) => `<rect x="${782 + c * 28}" y="${316 + r * 32}" width="16" height="18" fill="${BG.paper}"/>`).join("")).join("")}
+      ${bubbles(646, 290, 1)}
+      <circle cx="712" cy="200" r="64" fill="#fff" stroke="${INK}" stroke-width="2.4"/>
+      ${[
+        [672, 166],
+        [716, 166],
+        [672, 208],
+        [716, 208],
+      ]
+        .map(([x, y]) => `<rect x="${x}" y="${y}" width="34" height="32" fill="${INK}"/>`)
+        .join("")}
+      <path d="M744 150 c-12 0 -20 9 -20 19 c0 14 20 33 20 33 s20 -19 20 -33 c0 -10 -8 -19 -20 -19z" fill="#fff" stroke="${INK}" stroke-width="3"/>
+      <circle cx="744" cy="169" r="6" fill="${INK}"/>
+      ${label(712, 116, ["MENTAL MAP: CLEAR"])}
+      ${label(690, 466, ["FINDING THE WAY YOURSELF"])}`,
+    text: "In 2020, Louisa Dahmani and Véronique Bohbot found that people who used GPS more had worse spatial memory when they had to find their way without it. In a three-year follow-up, more GPS use went with a steeper decline. Skills we stop using fade, and thinking is a skill too.",
+    source: "Dahmani & Bohbot, Scientific Reports, 2020",
+  },
+  {
+    slug: "cognitive-debt",
+    title: "Cognitive debt",
+    question: "What does letting AI write do to your brain?",
+    diagram: `
+      ${label(450, 34, ["BRAIN CONNECTIVITY WHILE WRITING AN ESSAY (EEG)"])}
+      ${network(160, 170, 70)}${network(450, 170, 50)}${network(740, 170, 36)}
+      ${label(160, 330, ["BRAIN ONLY"], "middle", 17)}
+      ${label(450, 330, ["SEARCH ENGINE"], "middle", 17)}
+      ${label(740, 330, ["CHATGPT"], "middle", 17)}
+      ${arrow("M740 392 L740 348")}
+      ${label(740, 420, ["MOST COULDN’T QUOTE THE ESSAY", "THEY HAD JUST WRITTEN"])}`,
+    text: "An MIT Media Lab study had 54 people write essays with ChatGPT, with a search engine, or on their own. EEG showed the weakest brain connectivity in the ChatGPT group, and most of them couldn’t quote a line they had just written. It’s a small, early study, but its name for the cost stuck: cognitive debt.",
+    source: "Kosmyna et al., MIT Media Lab, 2025 (preprint)",
+  },
+];
+
 export function ideaPosts(helpers) {
   return [
     ...CARDS.flatMap((c, i) => cardSlides(c, i + 1, helpers)),
     ...DIAGRAMS.map((d, i) => diagramPost(d, CARDS.length + i + 1, helpers)),
+    // No. 11 onwards: the thinking we give away.
+    ...THINKING_CARDS.flatMap((c, i) => cardSlides(c, 11 + i, helpers)),
+    ...THINKING_DIAGRAMS.map((d, i) => diagramPost(d, 11 + THINKING_CARDS.length + i, helpers)),
   ];
 }

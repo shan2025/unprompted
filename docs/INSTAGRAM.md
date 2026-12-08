@@ -295,6 +295,107 @@ The generation effect is a spare to post whenever a week is quiet.
 
 *Alt text: A diagram of one person reading, with a small thought bubble, and another writing, with a large thought bubble labelled "remembered better".*
 
+### The thinking we give away (No. 11–17)
+
+A run inside the series about the future we're heading into: people leaning on AI to think, because thinking is effort and our brains avoid effort when they can. The point to land, gently, across all seven: **original ideas are about to become rare, so yours are worth more.** It isn't anti-AI; the closing post is about using it after you've thought, not instead of thinking.
+
+**Post in this order**, one or two a week, so the run tells a story: the cause, the evidence, the cost, then what to do.
+
+| # | Post | File |
+| --- | --- | --- |
+| 1 | The Law of Least Effort (card, No. 11) | `ideas-kahneman-1…4.png` |
+| 2 | The cognitive miser (No. 13) | `effect-cognitive-miser.png` |
+| 3 | Cognitive offloading (No. 14) | `effect-cognitive-offloading.png` |
+| 4 | The GPS effect (No. 16) | `effect-gps-effect.png` |
+| 5 | The sameness problem (No. 15) | `effect-sameness.png` |
+| 6 | Cognitive debt (No. 17) | `effect-cognitive-debt.png` |
+| 7 | Think Before You Prompt (card, No. 12) | `ideas-thinkfirst-1…4.png` |
+
+**Keep the science straight.** The solid claim is that the brain is expensive (about 2% of body weight, about 20% of energy at rest), so we take mental shortcuts. Don't say the brain is "saving energy for fight or flight": that's a popular story, not an established finding. And the MIT study is small and was a preprint when we made this; say so whenever you mention it.
+
+**The Law of Least Effort**
+> Thinking is hard work, and your brain knows it. Daniel Kahneman called our habit of taking the easier mental path "the law of least effort".
+>
+> AI is the easiest path ever offered to a mind that likes easy paths. Swipe for why that matters. 👉
+>
+> #danielkahneman #thinkingfastandslow #psychology #criticalthinking #ai
+
+*Alt text: A pictogram of a person slumped on a sofa looking at a phone, under the title "The Law of Least Effort" and the line "Daniel Kahneman, 2011".*
+
+**The cognitive miser**
+> Your brain is about 2% of your body but burns around 20% of your energy at rest. No wonder it loves a shortcut.
+>
+> Psychologists call us cognitive misers. AI is the biggest shortcut we've ever had.
+>
+> #psychology #brain #neuroscience #criticalthinking
+
+*Alt text: Bars showing the brain is about 2% of body weight but uses about 20% of energy at rest, above a diagram of a long winding path labelled "thinking it through" and a straight arrow labelled "the shortcut, which we usually take".*
+
+**Cognitive offloading**
+> How many phone numbers do you know by heart? We stopped remembering facts once we knew where to find them (Sparrow et al., 2011).
+>
+> First it was phone numbers. Then directions. Are ideas next?
+>
+> #psychology #memory #googleeffect #ai #criticalthinking
+
+*Alt text: A person with a small thought bubble labelled "where to find it", and an arrow labelled "handed over" pointing to a phone that stores phone numbers, birthdays, directions and facts. A dashed last row reads "our ideas?".*
+
+**The GPS effect**
+> Turn-by-turn directions are brilliant, until your phone dies. People who leaned on GPS more had worse spatial memory without it (Dahmani & Bohbot, 2020).
+>
+> A skill you don't use fades. Thinking for yourself is a skill too.
+>
+> #neuroscience #memory #brainhealth #useitorloseit
+
+*Alt text: A person following directions on a phone has a faint mental map; a person finding their way by a tree and a building has a clear one.*
+
+**The sameness problem**
+> When writers got story ideas from AI, each story was rated more creative, but the stories became more alike (Doshi & Hauser, 2024).
+>
+> One person gains a little. Everyone together loses variety. The world needs your odd ideas.
+>
+> #creativity #writingcommunity #ai #originality #writersofinstagram
+
+*Alt text: On the left, many different shapes spread out, labelled "writing on their own: more varied". On the right, a tight cluster of identical circles, labelled "with story ideas from AI: more alike".*
+
+**Cognitive debt**
+> An MIT Media Lab study measured brain activity while people wrote essays: on their own, with a search engine, or with ChatGPT. The ChatGPT group showed the weakest connectivity, and most couldn't quote what they'd just written.
+>
+> Small and early (54 people), but worth thinking about. Ideally before you ask a chatbot.
+>
+> #neuroscience #chatgpt #ai #learning #studentlife
+
+*Alt text: Three heads with networks of dots inside: dense for "brain only", medium for "search engine", sparse for "ChatGPT", with a note that most of the ChatGPT group couldn't quote their own essay.*
+
+**Think Before You Prompt**
+> AI isn't the problem. Skipping your own thinking is. A few habits that keep your ideas yours:
+>
+> ✏️ Write your first idea down before you ask
+> 🔁 Ask AI to question your draft, not write it
+> 📁 Keep every version
+> 📵 One day a week without it
+>
+> Original ideas are about to get rare. Rare things are worth more. Save this. 🖐
+>
+> #creativity #creativeprocess #ai #originality #humanmade
+
+*Alt text: A pictogram of a person writing at a desk under a lamp, under the title "Think Before You Prompt".*
+
+(This caption breaks the one-emoji rule on purpose: a short list reads better with markers. Keep it the exception.)
+
+**Reel: "Will we forget how to have ideas?"** (founder to camera, 45 seconds, captions on screen)
+
+Say it in your own words. A shape that works:
+
+1. **Hook:** "In ten years, having an original idea might be the rarest skill there is. Here's why."
+2. **The brain:** "Your brain is about 2% of your body but uses about 20% of your energy. So it's built to take shortcuts. Thinking hard feels like effort because it is."
+3. **The shortcut:** "AI is the biggest shortcut we've ever had. Why struggle with a blank page when a machine fills it in seconds?"
+4. **The cost:** "But skills you don't use fade. People who lean on GPS get worse at finding their way. And when writers took ideas from AI, their stories got more alike."
+5. **The turn:** "So if everyone's asking the same machine, the people who still think for themselves will stand out."
+6. **The ask:** "Write your first idea down before you ask. That's what Unprompters is for: work made by people, with the thinking shown."
+
+Use the run's cards as cut-aways between lines.
+
 ### More topics for later
 
 Check each source before you make it: the Arts and Crafts movement · wabi-sabi · Ira Glass's "volume of work" · Csikszentmihalyi's flow · the mere-exposure effect · Leonardo's notebooks (process, 500 years old) · the "10,000 hours" claim and what's wrong with it · the uncanny valley · Ruskin's "you must either make a tool of the creature, or a man of him" · sashiko (Japanese visible mending) · the Bauhaus workshop.
