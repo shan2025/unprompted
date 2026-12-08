@@ -1,7 +1,7 @@
 // Two post formats for docs/brand/instagram/render.mjs:
 //
-// 1. Idea cards: a framed, numbered card in a tint of one of the site's score
-//    colours, with a left-aligned serif title and a black pictogram standing
+// 1. Idea cards: a framed, numbered card in a deep version of one of the
+//    site's score colours, drawn in cream, with a left-aligned serif title and a black pictogram standing
 //    on a ground line. Each opens a 4-slide carousel.
 // 2. Concept diagrams: a framed sheet of graph paper with a light title, a
 //    question in serif italic, a stick-figure diagram in a white panel, and a
@@ -14,16 +14,17 @@
 const INK = "#111111";
 const GOLD = "#c49a2c";
 const GREY = "#6b6b6b";
-// Muted tints of the site's score colours (src/app/globals.css), so the
-// series looks like Unprompters rather than a generic pastel set.
+// Deep versions of the site's score colours (src/app/globals.css), with the
+// drawings and text in cream. The diagrams stay black on graph paper.
 const BG = {
-  green: "#dfe8d9", // --human
-  blue: "#d8e5ea", // --led
-  amber: "#eee2c9", // --assist
-  red: "#f0dbd5", // --heavy
-  stone: "#e7e3da",
+  green: "#2f5e3a", // --human
+  blue: "#22566b", // --led
+  amber: "#7a5410", // --assist
+  red: "#8f2a1f", // --heavy
+  stone: "#2b2a27",
   paper: "#f6f5f0",
 };
+const CREAM = "#f6f1e7";
 
 // ---------- pictogram parts (viewBox 0 0 240 200) ----------
 
@@ -167,7 +168,7 @@ const CARDS = [
   },
   {
     slug: "kintsugi",
-    bg: BG.amber,
+    bg: BG.stone,
     who: "Kintsugi · Japan",
     title: "Mended,<br>Not Hidden",
     slides: [
@@ -226,7 +227,7 @@ const CARDS = [
   },
   {
     slug: "morris",
-    bg: BG.stone,
+    bg: BG.amber,
     who: "William Morris · 1880",
     title: "Useful or<br>Beautiful",
     slides: [
@@ -247,22 +248,22 @@ const CARDS = [
 ];
 
 const CARD_CSS = `
-.icard { position: relative; width: 1080px; height: 1350px; color: ${INK}; text-align: left; }
-.frame { position: absolute; inset: 44px; border: 2px solid ${INK}; }
+.icard { position: relative; width: 1080px; height: 1350px; color: ${CREAM}; text-align: left; }
+.frame { position: absolute; inset: 44px; border: 2px solid currentColor; opacity: .85; }
 .ctop { position: absolute; left: 92px; right: 92px; top: 92px; display: flex; justify-content: space-between;
   font-size: 22px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
 .serif { font-family: Caslon, Georgia, serif; font-weight: 400; }
 .ctitle { position: absolute; left: 92px; right: 92px; top: 176px; font-size: 116px; line-height: 1.02; letter-spacing: -.015em; }
 .cwho { position: absolute; left: 92px; top: 440px; font-size: 32px; font-weight: 500; }
 .pic { position: absolute; }
-.ground { position: absolute; left: 92px; right: 92px; bottom: 150px; border-top: 3px solid ${INK}; }
+.ground { position: absolute; left: 92px; right: 92px; bottom: 150px; border-top: 3px solid currentColor; }
 .cfoot { position: absolute; left: 92px; right: 92px; bottom: 82px; display: flex; justify-content: space-between; align-items: center;
   font-size: 20px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
 .cfoot .b { display: inline-flex; align-items: center; gap: 14px; }
 .inner { position: absolute; left: 92px; right: 92px; top: 170px; }
 .kicker { font-weight: 600; font-size: 24px; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
 .text { font-size: 58px; line-height: 1.26; margin-top: 36px; letter-spacing: -.005em; }
-.text.more { font-size: 44px; line-height: 1.32; margin-top: 36px; color: rgb(17 17 17 / .72); }
+.text.more { font-size: 44px; line-height: 1.32; margin-top: 36px; opacity: .78; }
 .q { font-size: 220px; line-height: .7; height: 110px; }
 .quote { font-style: italic; font-size: 64px; line-height: 1.24; }
 .src { margin-top: 44px; font-size: 24px; line-height: 1.5; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
@@ -274,7 +275,8 @@ const number = (i) => `No. ${String(i).padStart(2, "0")}`;
 
 function cardSlides(card, no, { page, mark }) {
   const total = 1 + card.slides.length;
-  const pic = PICTOGRAMS[card.slug](card.bg);
+  // Drawn in ink, shown in cream on the deep background.
+  const pic = PICTOGRAMS[card.slug](card.bg).replaceAll(INK, CREAM);
   const frame = (n) => `<div class="frame"></div>
     <div class="ctop"><span>Ideas on making</span><span>${number(no)}</span></div>
     <div class="ground"></div>
@@ -488,7 +490,7 @@ function diagramPost(d, no, { page, mark }) {
 const THINKING_CARDS = [
   {
     slug: "kahneman",
-    bg: BG.stone,
+    bg: BG.blue,
     who: "Daniel Kahneman · 2011",
     title: "The Law of<br>Least Effort",
     slides: [

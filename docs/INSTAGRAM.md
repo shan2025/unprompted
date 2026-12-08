@@ -184,7 +184,7 @@ Never caption this "check if you'll pass Turnitin" or "beat AI detectors" (outre
 
 The launch posts explain Unprompters. This series gives people a reason to follow, save and share: short ideas about making things, from history, philosophy and psychology. It comes in two formats that alternate on the grid, so it reads as a checkerboard:
 
-- **Idea cards** (`ideas-<name>-1…4.png`): a framed, numbered card in a tint of one of the site's score colours, with a left-aligned serif title, who and when, and a black pictogram standing on a ground line. Each opens a four-slide carousel: the idea, a quote, and what it means today.
+- **Idea cards** (`ideas-<name>-1…4.png`): a framed, numbered card in a deep version of one of the site's score colours (green, blue, red, brown, or near-black), drawn in cream, with a left-aligned serif title, who and when, and a black pictogram standing on a ground line. Each opens a four-slide carousel: the idea, a quote, and what it means today.
 - **Concept diagrams** (`effect-<name>.png`): a framed sheet of graph paper with a light title, a question in serif italic, a stick-figure diagram in a white panel, a short explanation and its source.
 
 Every post in the series carries "Ideas on making" and a catalogue number (No. 01, No. 02…), so the series is recognisably ours. Keep new ones in this design rather than copying another account's layout.
