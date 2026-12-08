@@ -155,7 +155,7 @@ async function PostView({ params, searchParams }: Props) {
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
         <article className="min-w-0">
-          <h1 className="intro-rise text-4xl font-light leading-tight sm:text-5xl">{post.title}</h1>
+          <h1 className="intro-rise text-[28px] font-light leading-tight sm:text-5xl">{post.title}</h1>
           {post.subtitle && (
             <p className="intro-rise mt-3 text-xl leading-relaxed text-ink-soft" style={{ "--d": "80ms" } as React.CSSProperties}>
               {post.subtitle}

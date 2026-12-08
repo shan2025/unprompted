@@ -101,7 +101,7 @@ export function PostForm({ defaultCategory, defaultAi, post }: { defaultCategory
             <label htmlFor="body" className="label">
               Write
             </label>
-            <textarea id="body" name="body" rows={16} className="field text-[16px] leading-relaxed" defaultValue={post?.body} />
+            <textarea id="body" name="body" rows={8} className="field min-h-52 text-[16px] leading-relaxed sm:min-h-96" defaultValue={post?.body} />
             <p className="hint">An article, a poem, a process note, an idea, or a few lines about your video. Blank lines start new paragraphs.</p>
             <FieldError errors={errors} name="body" />
           </div>

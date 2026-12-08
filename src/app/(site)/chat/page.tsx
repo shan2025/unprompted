@@ -41,7 +41,7 @@ function scopeParam(scope: Scope) {
 export default function ChatPage({ searchParams }: { searchParams: Promise<Query> }) {
   return (
     <div className="chat-page">
-      <Suspense fallback={<h1 className="px-4 py-5 text-3xl leading-tight font-light xl:text-4xl">Chat</h1>}>
+      <Suspense fallback={<h1 className="px-4 py-5 text-2xl sm:text-3xl leading-tight font-light xl:text-4xl">Chat</h1>}>
         <Inbox searchParams={searchParams} />
       </Suspense>
     </div>
@@ -72,7 +72,7 @@ async function Inbox({ searchParams }: { searchParams: Promise<Query> }) {
   if (!user.verified) {
     return (
       <div className="px-4 py-8">
-        <h1 className="mb-6 text-3xl leading-tight font-light xl:text-4xl">Chat</h1>
+        <h1 className="mb-6 text-2xl sm:text-3xl leading-tight font-light xl:text-4xl">Chat</h1>
         <ConfirmEmailCard email={user.email ?? ""} doing="send messages" />
       </div>
     );
@@ -102,7 +102,7 @@ async function Inbox({ searchParams }: { searchParams: Promise<Query> }) {
         ) : (
           <>
             <div className="chat-inbox-heading flex items-center justify-between gap-2">
-              <h1 className="text-3xl leading-tight font-light xl:text-4xl">Chat</h1>
+              <h1 className="text-2xl sm:text-3xl leading-tight font-light xl:text-4xl">Chat</h1>
               <Link href={href({ new: "1" })} className="btn-primary chat-new-message min-h-11 shrink-0 rounded-[12px] px-3.5 py-2 xl:min-h-12 xl:px-6">
                 <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="m14 6 4 4M4 20l4.5-1L20 7.5a2.8 2.8 0 0 0-4-4L4.9 15Z" />
@@ -149,7 +149,8 @@ async function Inbox({ searchParams }: { searchParams: Promise<Query> }) {
         )}
       </section>
 
-      <section aria-label="Conversation" className={`${hasDetail ? "flex" : "hidden md:flex"} min-h-0 min-w-0 flex-col`}>
+      {/* data-phone-fullscreen: an open conversation takes the whole phone screen, as messaging apps do (globals.css). */}
+      <section aria-label="Conversation" data-phone-fullscreen={hasDetail || undefined} className={`${hasDetail ? "flex" : "hidden md:flex"} min-h-0 min-w-0 flex-col`}>
         {hasDetail && <h1 className="sr-only md:hidden">Chat</h1>}
         {selected && history ? (
           <ChatReplyProvider key={`${selected.id}:${before ?? ""}`}>

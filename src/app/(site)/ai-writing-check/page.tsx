@@ -72,7 +72,7 @@ const FAQ: { q: string; a: string }[] = [
 function H2({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
     <Reveal className="mt-14">
-      <h2 id={id} className="scroll-mt-8 text-3xl font-light">
+      <h2 id={id} className="scroll-mt-8 text-2xl sm:text-3xl font-light">
         {children}
       </h2>
     </Reveal>
@@ -85,7 +85,7 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 export default function WritingCheckPage() {
   const url = `${siteUrl()}${WRITING_CHECK_PATH}`;
   return (
-    <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+    <article className="mx-auto max-w-3xl px-4 py-7 sm:px-6 sm:py-14">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -112,7 +112,7 @@ export default function WritingCheckPage() {
       />
 
       <p className="eyebrow intro-rise">Free AI checker for essays, assignments and articles</p>
-      <h1 className="intro-rise mt-2 text-4xl font-light leading-tight sm:text-5xl" style={d(80)}>
+      <h1 className="intro-rise mt-2 text-[28px] font-light leading-tight sm:text-5xl" style={d(80)}>
         {TITLE}
       </h1>
       <p className="intro-rise mt-5 text-lg leading-relaxed text-ink-soft" style={d(180)}>

@@ -17,9 +17,9 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export default function SellPage({ searchParams }: Props) {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-12">
       <p className="eyebrow intro-rise">New listing</p>
-      <h1 className="intro-rise mt-1 text-4xl font-light sm:text-5xl" style={d(80)}>
+      <h1 className="intro-rise mt-1 text-[28px] font-light sm:text-5xl" style={d(80)}>
         Sell your work
       </h1>
       <p className="intro-rise mt-3 max-w-2xl text-lg text-ink-soft" style={d(160)}>

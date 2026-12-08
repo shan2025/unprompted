@@ -35,9 +35,9 @@ async function MerchReport() {
     .orderBy(desc(p.id)).limit(100);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-12">
       <Link href="/dashboard" className="link text-sm">Dashboard</Link>
-      <h1 className="mt-4 text-4xl font-light">My merch analytics</h1>
+      <h1 className="mt-4 text-[28px] sm:text-4xl font-light">My merch analytics</h1>
       <p className="mt-2 text-ink-soft">All-time Marketplace sales for the merchandise listed by your account.</p>
       <dl className="my-8 grid gap-5 border-y border-line py-5 sm:grid-cols-3">
         <div><dt className="text-sm">Confirmed sales</dt><dd className="mt-1 text-3xl tabular-nums">{report.confirmed}</dd></div>

@@ -99,7 +99,7 @@ async function EditProfile() {
         Your profile
       </Link>
       <div className="intro-rise mt-4 flex flex-wrap items-end justify-between gap-4" style={{ "--d": "70ms" } as React.CSSProperties}>
-        <h1 className="text-4xl font-light">Edit profile</h1>
+        <h1 className="text-[28px] sm:text-4xl font-light">Edit profile</h1>
         <Link href={profilePath} className="link text-sm">
           View public profile
         </Link>

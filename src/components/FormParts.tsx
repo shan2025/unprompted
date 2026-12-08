@@ -88,10 +88,11 @@ export function FieldError({ errors, name }: { errors: FieldErrors; name: string
   return <p className="mt-1.5 text-sm font-medium text-heavy">{errors[name]}</p>;
 }
 
-// Each form section rises in as it scrolls into view.
+// Each form section rises in as it scrolls into view. Phones run it edge to
+// edge, like a settings group, instead of a box inside the page margins.
 export function Section({ step, title, intro, children }: { step: string; title: string; intro?: string; children: React.ReactNode }) {
   return (
-    <Reveal className="card p-5 sm:p-7">
+    <Reveal className="card p-5 max-sm:-mx-4 max-sm:border-x-0 max-sm:px-4 sm:p-7">
       <div className="mb-5 flex items-baseline gap-3">
         <span className="font-display text-sm font-light text-accent">{step}</span>
         <div>

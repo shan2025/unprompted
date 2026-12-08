@@ -13,9 +13,9 @@ type Props = { params: Promise<{ slug: string }> };
 
 export default function EditPostPage({ params }: Props) {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-12">
       <p className="eyebrow intro-rise">Journal</p>
-      <h1 className="intro-rise mt-1 text-4xl font-light sm:text-5xl" style={{ "--d": "80ms" } as React.CSSProperties}>
+      <h1 className="intro-rise mt-1 text-[28px] font-light sm:text-5xl" style={{ "--d": "80ms" } as React.CSSProperties}>
         Edit your post
       </h1>
       <p className="intro-rise mt-3 max-w-2xl text-lg text-ink-soft" style={{ "--d": "160ms" } as React.CSSProperties}>

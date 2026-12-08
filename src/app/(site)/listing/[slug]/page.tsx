@@ -301,7 +301,7 @@ async function ListingView({ params, searchParams }: Props) {
         {/* Phones and tablets open on the picture, like a shop: picture, title, price, buy. */}
         <div className="flex min-w-0 flex-col">
           <div className="flex items-start justify-between gap-4">
-            <h1 className="intro-rise min-w-0 text-4xl font-light leading-tight sm:text-5xl">{listing.title}</h1>
+            <h1 className="intro-rise min-w-0 text-[28px] font-light leading-tight sm:text-5xl">{listing.title}</h1>
             {["published", "sold"].includes(listing.status) && <SaveButton kind="listing" slug={listing.slug} saved={saved} signedIn={Boolean(user)} className="mt-1 shrink-0" />}
           </div>
           <p className="intro-rise mt-3 text-ink-soft" style={{ "--d": "80ms" } as React.CSSProperties}>

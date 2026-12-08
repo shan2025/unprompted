@@ -28,9 +28,9 @@ const REASONS: Record<string, string> = {
 
 export default function AdminPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-12">
       <p className="eyebrow intro-rise">Moderation</p>
-      <h1 className="intro-rise mt-1 text-4xl font-light" style={{ "--d": "80ms" } as React.CSSProperties}>
+      <h1 className="intro-rise mt-1 text-[28px] sm:text-4xl font-light" style={{ "--d": "80ms" } as React.CSSProperties}>
         Review queue
       </h1>
       <p className="intro-rise mt-2 max-w-2xl text-ink-soft" style={{ "--d": "160ms" } as React.CSSProperties}>

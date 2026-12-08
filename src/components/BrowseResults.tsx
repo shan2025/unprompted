@@ -6,7 +6,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ExploreView } from "@/components/ExploreView";
-import { ExploreGrid, FeedGrid } from "@/components/FeedGrid";
+import { ExploreGrid } from "@/components/FeedGrid";
+import { ShopGrid } from "@/components/ListingCard";
 import { JsonLd } from "@/components/JsonLd";
 import { ShowMore } from "@/components/ShowMore";
 import { getCurrentUser } from "@/lib/auth";
@@ -191,7 +192,7 @@ export async function MarketplaceResults({ searchParams, category }: { searchPar
       {items.length > 0 && <p className="mb-4 text-sm text-muted">{more ? `Showing the first ${items.length} pieces for sale` : `${plural(items.length, "piece")} for sale`}</p>}
       {items.length > 0 ? (
         <>
-          <FeedGrid items={items} reveal />
+          <ShopGrid listings={listings} />
           {more && <ShowMore href={moreHref("marketplace", categories, params, shown)} />}
         </>
       ) : (

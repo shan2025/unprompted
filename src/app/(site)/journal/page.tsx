@@ -22,11 +22,11 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export default function JournalPage({ searchParams }: { searchParams: Promise<Params> }) {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-12">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
         <div>
-          <h1 className="intro-rise text-4xl font-light sm:text-5xl">Journal</h1>
-          <p className="intro-rise mt-3 max-w-2xl text-lg text-ink-soft" style={d(80)}>
+          <h1 className="intro-rise text-[28px] font-light sm:text-5xl">Journal</h1>
+          <p className="intro-rise mt-2 max-w-2xl text-ink-soft sm:mt-3 sm:text-lg" style={d(80)}>
             Articles, poems, sketches, films, process notes and ideas from the people who make them. Every post shows
             how much AI was involved.
           </p>
@@ -95,8 +95,9 @@ async function Feed({ searchParams }: { searchParams: Promise<Params> }) {
         <form className="mb-3 ml-auto flex w-full gap-2 sm:w-auto" role="search">
           {tab === "following" && <input type="hidden" name="tab" value="following" />}
           {category && <input type="hidden" name="category" value={category} />}
-          <input name="q" defaultValue={q} placeholder="Search posts" className="field sm:w-64" aria-label="Search posts" />
-          <button className="btn-ghost">Search</button>
+          <input name="q" type="search" enterKeyHint="search" defaultValue={q} placeholder="Search posts" className="field sm:w-64" aria-label="Search posts" />
+          {/* Phones submit with the keyboard's search key. */}
+          <button className="btn-ghost max-sm:hidden">Search</button>
         </form>
       </div>
 
