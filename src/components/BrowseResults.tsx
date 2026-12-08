@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ExploreView } from "@/components/ExploreView";
-import { FeedGrid } from "@/components/FeedGrid";
+import { ExploreGrid, FeedGrid } from "@/components/FeedGrid";
 import { JsonLd } from "@/components/JsonLd";
 import { ShowMore } from "@/components/ShowMore";
 import { getCurrentUser } from "@/lib/auth";
@@ -113,11 +113,12 @@ export async function ExploreResults({ searchParams, category }: { searchParams:
   const { items, more } = firstBatches(found, shown * BATCH);
 
   return (
-    <ExploreView category={category} available={available} filters={{ categories }} fields={{ q, maxAi: maxAi?.toString() ?? "", sort, verified, show }}>
+    <ExploreView category={category} available={available} filters={{ categories }} fields={{ q, maxAi: maxAi?.toString() ?? "", sort, verified, show }} savedHref={category ? undefined : "/saved"}>
       {category && indexable && <CraftJsonLd page="explore" category={category} items={items} />}
       {people.length > 0 && <PeopleResults people={people} />}
       {/* The empty state below says it when nothing matches. */}
-      {items.length > 0 && (
+      {/* Explore's grid speaks for itself; the count only labels work under people results, or a craft page. */}
+      {items.length > 0 && (people.length > 0 || category) && (
         <p className="mb-4 text-sm text-muted">
           {people.length > 0 && <span className="mr-2 font-medium text-ink-soft">Work</span>}
           {more ? `Showing the first ${items.length} works` : plural(items.length, "work")}
@@ -130,7 +131,7 @@ export async function ExploreResults({ searchParams, category }: { searchParams:
         </p>
       ) : items.length > 0 ? (
         <>
-          <FeedGrid items={items} reveal />
+          <ExploreGrid items={items} />
           {more && <ShowMore href={moreHref("explore", categories, params, shown)} />}
           <p className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-5 text-ink-soft">
             Looking to buy? Some creators sell their work.

@@ -11,6 +11,7 @@ export type ProductEvent =
   | "listing_created"
   | "comment_added"
   | "work_appreciated"
+  | "work_saved"
   | "creator_followed"
   | "message_sent"
   | "creator_asked"

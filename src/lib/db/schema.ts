@@ -375,6 +375,35 @@ export const postAppreciations = pgTable(
   (t) => [primaryKey({ columns: [t.postId, t.userId] }), index("post_appreciations_user_idx").on(t.userId)],
 ).enableRLS();
 
+// Work a member bookmarked for later. Only they see it, on the Saved tab of their own profile.
+export const postSaves = pgTable(
+  "post_saves",
+  {
+    postId: integer("post_id")
+      .notNull()
+      .references(() => posts.id, { onDelete: "cascade" }),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.postId] }), index("post_saves_post_idx").on(t.postId)],
+).enableRLS();
+
+export const listingSaves = pgTable(
+  "listing_saves",
+  {
+    listingId: integer("listing_id")
+      .notNull()
+      .references(() => listings.id, { onDelete: "cascade" }),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.listingId] }), index("listing_saves_listing_idx").on(t.listingId)],
+).enableRLS();
+
 // One row per visitor per post per day, so refreshing doesn't add views.
 // `visitor` is a hash that includes the day, so the same person can't be
 // followed from one day to the next, and no IP address is stored.

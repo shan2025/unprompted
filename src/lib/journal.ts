@@ -37,6 +37,7 @@ const cardFields = {
   authorFounding: users.founding,
   appreciations: appreciationCount,
   comments: commentCount,
+  views: viewCount,
 };
 
 export interface PostFilters {
