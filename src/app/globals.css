@@ -478,3 +478,10 @@ html {
 html::-webkit-scrollbar {
   display: none;
 }
+
+/* Pages that are their own top bar on phones (Explore's search) drop the site header there. */
+@media (width < 48rem) {
+  body:has([data-phone-chromeless]) .site-header {
+    display: none;
+  }
+}
