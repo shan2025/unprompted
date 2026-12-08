@@ -1,11 +1,11 @@
 import { verifyCashfreeWebhook } from "@/lib/cashfree";
-import { settleCashfreeOrder } from "@/lib/checkout";
+import { settleOrder } from "@/lib/checkout";
 import { reportError } from "@/lib/report-error";
 
 /**
  * Cashfree's server tells us about payments here, so an order still completes
  * when the buyer closes the tab before coming back. The body only tells us which
- * order to look at: settleCashfreeOrder asks Cashfree's API for the real status.
+ * order to look at: settleOrder asks Cashfree's API for the real status.
  */
 export async function POST(request: Request) {
   const raw = await request.text();
@@ -23,7 +23,7 @@ export async function POST(request: Request) {
   if (typeof orderId !== "string") return new Response("ok");
 
   try {
-    await settleCashfreeOrder(orderId);
+    await settleOrder(orderId);
   } catch (error) {
     await reportError({ where: "cashfree webhook", message: String(error), path: "/api/payments/cashfree/webhook" });
     // Cashfree retries failed deliveries.

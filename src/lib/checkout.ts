@@ -2,7 +2,8 @@ import "server-only";
 import { and, desc, eq, gt, ne } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
-import { cashfreeEnabled, fetchCashfreeOrder, latestCashfreeAttempt } from "./cashfree";
+import { cashfreeEnabled, cashfreeMode, fetchCashfreeOrder, latestCashfreeAttempt } from "./cashfree";
+import { fetchRazorpayOrder, razorpayAttempts, razorpayEnabled, razorpayMode } from "./razorpay";
 import { db, schema } from "./db";
 import { escapeHtml, sendEmail } from "./email";
 import { formatPrice, siteUrl } from "./format";
@@ -11,23 +12,43 @@ import { reportError } from "./report-error";
 import { dispatchShipment } from "./fulfillment";
 import { track } from "./track";
 
+export type Gateway = "razorpay" | "cashfree";
+
+/** Razorpay when its keys are set, otherwise Cashfree when its keys are, otherwise none. */
+export function activeGateway(): Gateway | null {
+  if (razorpayEnabled()) return "razorpay";
+  if (cashfreeEnabled()) return "cashfree";
+  return null;
+}
+
+export const GATEWAY_NAMES: Record<Gateway, string> = { razorpay: "Razorpay", cashfree: "Cashfree" };
+
+/** What the checkout button tells buyers: whose checkout it is, and whether it only takes test payments. */
+export function checkoutLabel() {
+  const gateway = activeGateway();
+  return {
+    gateway: gateway ? GATEWAY_NAMES[gateway] : "the payment gateway",
+    testMode: gateway === "razorpay" ? razorpayMode() === "test" : gateway === "cashfree" && cashfreeMode() === "sandbox",
+  };
+}
+
 /**
- * How long a Cashfree checkout stays open. It also holds an exclusive listing
+ * How long a gateway checkout stays open. It also holds an exclusive listing
  * for that buyer, so two people can't pay for the one copy at once.
  */
 export const CHECKOUT_MINUTES = 30;
 
 /**
- * The company's own paid listings sell through Cashfree, so the money comes to
- * Unprompters. Everyone else's buyers keep paying the seller's own link.
+ * The company's own paid listings sell through the payment gateway, so the money
+ * comes to Unprompters. Everyone else's buyers keep paying the seller's own link.
  */
-export function usesCashfree(listing: { creatorId: number; priceCents: number; isDemo: boolean }) {
-  return listing.priceCents > 0 && !listing.isDemo && sellsThroughCashfree({ id: listing.creatorId });
+export function usesGateway(listing: { creatorId: number; priceCents: number; isDemo: boolean }) {
+  return listing.priceCents > 0 && !listing.isDemo && sellsThroughGateway({ id: listing.creatorId });
 }
 
-/** Whether this seller's paid listings go through Cashfree, so they don't need a payment link of their own. */
-export function sellsThroughCashfree(user: { id: number } | null) {
-  return cashfreeEnabled() && isCompanyOwner(user);
+/** Whether this seller's paid listings go through the gateway, so they don't need a payment link of their own. */
+export function sellsThroughGateway(user: { id: number } | null) {
+  return activeGateway() !== null && isCompanyOwner(user);
 }
 
 export type Settled = { slug: string; outcome: "paid" | "pending" | "failed" | "refund_due" };
@@ -44,16 +65,44 @@ async function email(to: string | null, subject: string, lines: string[], path: 
 }
 
 /**
- * Asks Cashfree how an order went and, once it's paid, unlocks the listing for
+ * What the gateway says about an order. "pending" and "failed" leave it open
+ * (a failed attempt can be retried); "closed" means it can never be paid.
+ */
+type GatewayStatus =
+  | { state: "paid"; amountCents: number; currency: string }
+  | { state: "pending" } | { state: "failed" } | { state: "closed" };
+
+async function gatewayStatus(provider: Gateway, orderId: string): Promise<GatewayStatus> {
+  if (provider === "razorpay") {
+    const order = await fetchRazorpayOrder(orderId);
+    if (order.status === "paid") return { state: "paid", amountCents: order.amount_paid, currency: order.currency };
+    // Razorpay orders don't expire. Until one is paid, the payments on it say how it's going.
+    const attempts = await razorpayAttempts(orderId).catch(() => null);
+    if (!attempts || attempts.authorized || attempts.captured) return { state: "pending" };
+    return { state: attempts.latest === "failed" ? "failed" : "pending" };
+  }
+  const order = await fetchCashfreeOrder(orderId);
+  if (order.order_status === "ACTIVE") {
+    // Not paid yet. The order stays open until it expires, so a webhook can still
+    // settle it, but a buyer whose attempt failed or who backed out can try again now.
+    const attempt = await latestCashfreeAttempt(orderId).catch(() => "PENDING");
+    return { state: attempt === "PENDING" || attempt === "NOT_ATTEMPTED" ? "pending" : "failed" };
+  }
+  if (order.order_status !== "PAID") return { state: "closed" };
+  return { state: "paid", amountCents: Math.round(order.order_amount * 100), currency: order.order_currency };
+}
+
+/**
+ * Asks the gateway how an order went and, once it's paid, unlocks the listing for
  * the buyer. Safe to call any number of times, from the return page and the
  * webhook alike: only the first call that sees it paid does anything.
  */
-export async function settleCashfreeOrder(orderId: string, options: { revalidate?: boolean } = {}): Promise<Settled | null> {
+export async function settleOrder(orderId: string, options: { revalidate?: boolean } = {}): Promise<Settled | null> {
   const [payment] = await db
-    .select({ id: schema.payments.id, status: schema.payments.status, fulfillment: schema.payments.fulfillment, amountCents: schema.payments.amountCents, currency: schema.payments.currency, slug: schema.listings.slug })
+    .select({ id: schema.payments.id, provider: schema.payments.provider, status: schema.payments.status, fulfillment: schema.payments.fulfillment, amountCents: schema.payments.amountCents, currency: schema.payments.currency, slug: schema.listings.slug })
     .from(schema.payments)
     .innerJoin(schema.listings, eq(schema.listings.id, schema.payments.listingId))
-    .where(and(eq(schema.payments.providerOrderId, orderId), eq(schema.payments.provider, "cashfree")))
+    .where(eq(schema.payments.providerOrderId, orderId))
     .limit(1);
   if (!payment) return null;
   if (payment.status !== "created") {
@@ -61,19 +110,14 @@ export async function settleCashfreeOrder(orderId: string, options: { revalidate
     return { slug: payment.slug, outcome: payment.status };
   }
 
-  const order = await fetchCashfreeOrder(orderId);
-  if (order.order_status === "ACTIVE") {
-    // Not paid yet. The order stays open until it expires, so a webhook can still
-    // settle it, but a buyer whose attempt failed or who backed out can try again now.
-    const attempt = await latestCashfreeAttempt(orderId).catch(() => "PENDING");
-    return { slug: payment.slug, outcome: attempt === "PENDING" || attempt === "NOT_ATTEMPTED" ? "pending" : "failed" };
-  }
-  if (order.order_status !== "PAID") {
+  const status = await gatewayStatus(payment.provider, orderId);
+  if (status.state === "pending" || status.state === "failed") return { slug: payment.slug, outcome: status.state };
+  if (status.state === "closed") {
     await db.update(schema.payments).set({ status: "failed", fulfillment: null, shipment: null }).where(and(eq(schema.payments.id, payment.id), eq(schema.payments.status, "created")));
     return { slug: payment.slug, outcome: "failed" };
   }
   // Never trust an amount we didn't ask for.
-  const amountMatches = Math.round(order.order_amount * 100) === payment.amountCents && order.order_currency === payment.currency;
+  const amountMatches = status.amountCents === payment.amountCents && status.currency === payment.currency;
 
   const result = await db.transaction(async (tx) => {
     const [locked] = await tx.select().from(schema.payments).where(eq(schema.payments.id, payment.id)).for("update");
@@ -123,7 +167,8 @@ export async function settleCashfreeOrder(orderId: string, options: { revalidate
 
   const { listing, outcome, buyerId, shipment } = result;
   const path = `/listing/${listing.slug}`;
-  // Emails go out after the response, so neither the buyer's page nor Cashfree's webhook waits on them.
+  // Emails go out after the response, so neither the buyer's page nor the gateway's webhook waits on them.
+  const gateway = GATEWAY_NAMES[payment.provider];
   after(async () => {
     const [buyer] = await db.select({ email: schema.users.email, name: schema.users.name, handle: schema.users.handle, role: schema.users.role }).from(schema.users).where(eq(schema.users.id, buyerId)).limit(1);
     const [owner] = await db.select({ email: schema.users.email }).from(schema.users).where(eq(schema.users.id, listing.creatorId)).limit(1);
@@ -131,7 +176,7 @@ export async function settleCashfreeOrder(orderId: string, options: { revalidate
     const who = `${buyer?.name ?? "A buyer"} (@${buyer?.handle ?? "unknown"})`;
     if (buyer) {
       track({ id: buyerId, email: buyer.email, role: buyer.role }, outcome === "paid" ? "order_paid" : "order_refund_due", {
-        method: "cashfree",
+        method: payment.provider,
         listing_id: listing.id,
         category: listing.category,
         amount: payment.amountCents / 100,
@@ -149,13 +194,13 @@ export async function settleCashfreeOrder(orderId: string, options: { revalidate
           `Order reference: UNP${payment.id}`,
         ], path);
       } else {
-        await email(buyer?.email ?? null, `"${listing.title}" is yours`, [`Your payment of ${price} for "${listing.title}" went through. It's unlocked and ready for you.`, `Cashfree order: ${orderId}`], path);
+        await email(buyer?.email ?? null, `"${listing.title}" is yours`, [`Your payment of ${price} for "${listing.title}" went through. It's unlocked and ready for you.`, `${gateway} order: ${orderId}`], path);
       }
-      await email(owner?.email ?? null, `New sale: "${listing.title}"`, [`${who} paid ${price} for "${listing.title}"${shipment ? ` (${shipment.label})` : ""} through Cashfree.`, `Cashfree order: ${orderId}`], "/admin/merch");
+      await email(owner?.email ?? null, `New sale: "${listing.title}"`, [`${who} paid ${price} for "${listing.title}"${shipment ? ` (${shipment.label})` : ""} through ${gateway}.`, `${gateway} order: ${orderId}`], "/admin/merch");
     } else {
-      await email(buyer?.email ?? null, `We'll refund your payment for "${listing.title}"`, [`Your payment of ${price} for "${listing.title}" arrived, but we couldn't complete the order. For example, someone else bought this exclusive listing a moment earlier, or you already own it.`, "We'll refund it to the way you paid. You don't need to do anything.", `Cashfree order: ${orderId}`], path);
-      await email(owner?.email ?? null, `Refund needed: "${listing.title}"`, [`${who} paid ${price} for "${listing.title}", but the order couldn't be completed (already sold, already owned, or the amount didn't match).`, `Refund Cashfree order ${orderId} from the Cashfree dashboard.`], "/admin/merch");
-      await reportError({ where: "checkout", message: `Cashfree order ${orderId} needs a refund`, path });
+      await email(buyer?.email ?? null, `We'll refund your payment for "${listing.title}"`, [`Your payment of ${price} for "${listing.title}" arrived, but we couldn't complete the order. For example, someone else bought this exclusive listing a moment earlier, or you already own it.`, "We'll refund it to the way you paid. You don't need to do anything.", `${gateway} order: ${orderId}`], path);
+      await email(owner?.email ?? null, `Refund needed: "${listing.title}"`, [`${who} paid ${price} for "${listing.title}", but the order couldn't be completed (already sold, already owned, or the amount didn't match).`, `Refund ${gateway} order ${orderId} from the ${gateway} dashboard.`], "/admin/merch");
+      await reportError({ where: "checkout", message: `${gateway} order ${orderId} needs a refund`, path });
     }
   });
   // Next doesn't allow revalidating while a page renders. Those pages read the
@@ -171,10 +216,10 @@ export async function settleCashfreeOrder(orderId: string, options: { revalidate
 
 /**
  * The safety net for a buyer who paid, closed the tab, and whose webhook never
- * came (not set up yet, or the site was down longer than Cashfree retries).
- * When they open the listing again, ask Cashfree about their open checkouts.
- * Checkouts expire after CHECKOUT_MINUTES, after which Cashfree reports them
- * EXPIRED and they stop being checked; anything older than two days is left alone.
+ * came (not set up yet, or the site was down longer than the gateway retries).
+ * When they open the listing again, ask the gateway about their open checkouts.
+ * Cashfree checkouts expire after CHECKOUT_MINUTES and stop being checked;
+ * anything older than two days is left alone.
  */
 export async function recheckOpenPayments(listingId: number, buyerId: number): Promise<Settled["outcome"] | null> {
   const open = await db
@@ -191,11 +236,11 @@ export async function recheckOpenPayments(listingId: number, buyerId: number): P
   let found: Settled["outcome"] | null = null;
   for (const { orderId } of open) {
     try {
-      const settled = await settleCashfreeOrder(orderId, { revalidate: false });
+      const settled = await settleOrder(orderId, { revalidate: false });
       if (settled?.outcome === "paid") return "paid";
       if (settled?.outcome === "refund_due") found = "refund_due";
     } catch (error) {
-      // Cashfree being unreachable mustn't break the page. The webhook or a later visit settles it.
+      // The gateway being unreachable mustn't break the page. The webhook or a later visit settles it.
       await reportError({ where: "recheckOpenPayments", message: String(error), path: `/listing (order ${orderId})` });
     }
   }

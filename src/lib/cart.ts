@@ -1,6 +1,6 @@
 import "server-only";
 import { and, asc, count, desc, eq, inArray, isNotNull, isNull, ne, or, sql, type SQL } from "drizzle-orm";
-import { usesCashfree } from "./checkout";
+import { usesGateway } from "./checkout";
 import { STOCK_LEFT } from "./data";
 import { db, schema } from "./db";
 import { MAX_QUANTITY } from "./direct-orders";
@@ -28,7 +28,7 @@ export function fitsCart(listing: CartListing, sellerOnWhatsapp: boolean) {
   return (
     listing.status === "published" && !listing.isDemo && listing.priceCents > 0 && listing.license !== "exclusive" &&
     (listing.paymentUrl ? takesAnyAmount(listing.paymentUrl, listing.currency) : sellerOnWhatsapp) &&
-    !usesCashfree(listing) && !shipsThroughQikink(listing)
+    !usesGateway(listing) && !shipsThroughQikink(listing)
   );
 }
 

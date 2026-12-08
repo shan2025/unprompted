@@ -267,7 +267,7 @@ export const orders = pgTable(
   ],
 ).enableRLS();
 
-// Checkouts through a payment gateway (Cashfree), for listings where the money
+// Checkouts through a payment gateway (Razorpay or Cashfree), for listings where the money
 // comes to Unprompters rather than the seller. One row per gateway order: it's
 // "created" when the buyer opens checkout, and becomes "paid" (with an order
 // row marked paid) once the gateway confirms it. "refund_due" means the money
@@ -277,7 +277,7 @@ export const payments = pgTable(
   "payments",
   {
     id: id(),
-    provider: text("provider", { enum: ["cashfree"] }).notNull(),
+    provider: text("provider", { enum: ["cashfree", "razorpay"] }).notNull(),
     /** Our order ID at the gateway, also kept on the order as its payment reference. */
     providerOrderId: text("provider_order_id").notNull().unique(),
     shipment: jsonb("shipment").$type<Shipment>(),

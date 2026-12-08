@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import type { NextRequest } from "next/server";
-import { settleCashfreeOrder, type Settled } from "@/lib/checkout";
+import { settleOrder, type Settled } from "@/lib/checkout";
 import { clientIp, withinLimit } from "@/lib/rate-limit";
 import { reportError } from "@/lib/report-error";
 
@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
 
   let settled: Settled | null = null;
   try {
-    settled = await settleCashfreeOrder(orderId);
+    settled = await settleOrder(orderId);
   } catch (error) {
     await reportError({ where: "cashfree return", message: String(error), path: request.nextUrl.pathname });
   }
