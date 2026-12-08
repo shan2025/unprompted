@@ -130,10 +130,20 @@ async function Creator({ params, searchParams }: Props) {
       </div>
 
       <div className="mt-4">
-        <h1 className="flex flex-wrap items-center gap-2 break-words text-[15px] font-semibold">
-          {creator.name}
-          {creator.founding && <FoundingBadge variant="pill" />}
-        </h1>
+        <div className="flex items-start justify-between gap-3">
+          <h1 className="flex min-w-0 flex-wrap items-center gap-2 break-words text-[15px] font-semibold">
+            {creator.name}
+            {creator.founding && <FoundingBadge variant="pill" />}
+          </h1>
+          {/* Your own profile opens Settings from here, as in phone apps: editing, chat, cart, logging out. */}
+          {isSelf && (
+            <Link href="/settings" aria-label="Settings" title="Settings" className="-mr-2 -mt-2 grid h-10 w-10 shrink-0 place-items-center rounded-full text-ink hover:bg-field">
+              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </Link>
+          )}
+        </div>
         <p className="text-sm text-muted sm:hidden">@{creator.handle}</p>
         {creator.bio && <p className="mt-1 max-w-xl whitespace-pre-line text-[15px] leading-snug">{creator.bio}</p>}
         {creator.links.length > 0 && <ProfileLinks links={creator.links} name={creator.name} />}

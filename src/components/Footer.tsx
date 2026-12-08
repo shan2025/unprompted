@@ -4,7 +4,7 @@ import { WRITING_CHECK_PATH } from "@/lib/writing-check";
 import { Mark } from "./Logo";
 
 // Phones don't get a footer, like an app: the tab bar covers the sections, and the
-// trust and legal pages sit at the bottom of the account menu (AccountMenu).
+// trust and legal pages are listed on the Settings page (settings/page.tsx).
 export function Footer() {
   return (
     <footer className="mt-24 hidden border-t border-line md:block">

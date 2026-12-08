@@ -3,8 +3,7 @@ import { Suspense } from "react";
 import { getCurrentUser } from "@/lib/auth";
 import { cartCount } from "@/lib/cart";
 import { isCreator } from "@/lib/data";
-import { AccountMenu } from "./AccountMenu";
-import { devAccountsEnabled } from "@/lib/dev-accounts";
+import { Avatar } from "./Avatar";
 import { HideOnPath } from "./HideOnPath";
 import { Logo, Mark } from "./Logo";
 import { NavLink } from "./NavLink";
@@ -12,7 +11,7 @@ import { NavLink } from "./NavLink";
 // Wide screens put the sections next to the logo; phones get them in the
 // bottom tab bar (TabBar) and keep a slim bar up top, pinned like an app's.
 // Posting tools appear as the screen widens; anything hidden here is also
-// reachable from the tab bar, the account menu, the dashboard or the footer.
+// reachable from the tab bar, the Settings page (from your profile), the dashboard or the footer.
 export function Header() {
   return (
     <header className="site-header sticky top-0 z-40 border-b border-line bg-white/95 pt-[env(safe-area-inset-top)] backdrop-blur md:static md:bg-white md:backdrop-blur-none">
@@ -67,7 +66,7 @@ async function UserMenu() {
   }
 
   // People here to explore don't see posting tools until they've shared something.
-  // The account menu keeps a way in for when they do.
+  // Settings, from their profile, keeps a way in for when they do.
   const [creator, inCart] = await Promise.all([isCreator(user.id), cartCount(user.id)]);
 
   return (
@@ -94,7 +93,7 @@ async function UserMenu() {
           </HideOnPath>
         </>
       )}
-      {/* Only once there's something in it. An empty cart is in the account menu. */}
+      {/* Only once there's something in it. An empty cart is on the Settings page. */}
       {inCart > 0 && (
         <Link href="/cart" aria-label={`Cart, ${inCart} ${inCart === 1 ? "thing" : "things"}`} className="relative -m-1.5 p-1.5 hover:opacity-60">
           <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -105,7 +104,10 @@ async function UserMenu() {
           <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-ink px-1 text-[11px] font-bold leading-none text-paper tabular-nums">{inCart}</span>
         </Link>
       )}
-      <AccountMenu name={user.name} handle={user.handle} avatarFile={user.avatarFile} isAdmin={user.role === "admin"} creator={creator} devAccounts={await devAccountsEnabled()} />
+      {/* Straight to your profile, as in phone apps. Settings (editing, chat, cart, logging out) open from the menu button there. */}
+      <Link href={`/u/${user.handle}`} aria-label="Your profile" className="block rounded-full hover:opacity-80">
+        <Avatar name={user.name} file={user.avatarFile} className="h-8 w-8 text-xs ring-[1.5px] ring-ink md:h-10 md:w-10 md:text-sm md:ring-0" />
+      </Link>
     </div>
   );
 }
