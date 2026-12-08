@@ -1,20 +1,21 @@
-// Renders the Instagram launch posts, story templates and highlight covers in
+// Renders the Instagram posts, story templates and highlight covers in
 // docs/brand/instagram/ to PNGs at Instagram's sizes (1080x1350 posts,
 // 1080x1920 stories). Captions and the posting plan are in docs/INSTAGRAM.md.
+// The "Ideas on making" cards and concept diagrams are in ideas.mjs.
 //
 //   node docs/brand/instagram/render.mjs
 //
-// Needs `npm install` (for the Figtree font) and Playwright with Chromium.
-// FIGTREE_WOFF2 can point at figtree-latin-wght-normal.woff2 if the font
-// isn't in node_modules.
+// Needs Playwright with Chromium. The fonts are in fonts/ (SIL Open Font
+// License, see fonts/OFL.txt), so it doesn't need npm install.
 //
 // To add a creator spotlight, add an entry to SPOTLIGHTS below with paths to
 // their finished piece and process images (ask the creator first), then run it.
 
-import { readFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
+import { readFileSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { dirname, join, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { ideaPosts } from "./ideas.mjs";
 
 // require() rather than import, so a global Playwright (NODE_PATH) is found too.
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -30,13 +31,11 @@ function dataUrl(file) {
   return `data:${type};base64,${readFileSync(file).toString("base64")}`;
 }
 
-const fontFile =
-  process.env.FIGTREE_WOFF2 ?? join(root, "node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2");
-if (!existsSync(fontFile)) {
-  console.error(`Figtree not found at ${fontFile}. Run npm install, or set FIGTREE_WOFF2.`);
-  process.exit(1);
-}
-const FONT = `data:font/woff2;base64,${readFileSync(fontFile).toString("base64")}`;
+const font = (file) => `data:font/woff2;base64,${readFileSync(join(here, "fonts", file)).toString("base64")}`;
+const FONTS = `
+@font-face { font-family: Figtree; src: url(${font("figtree-latin-wght-normal.woff2")}) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: Caslon; src: url(${font("libre-caslon-text-latin-400-normal.woff2")}) format("woff2"); }
+@font-face { font-family: Caslon; font-style: italic; src: url(${font("libre-caslon-text-latin-400-italic.woff2")}) format("woff2"); }`;
 
 // The thumbprint's lines, copied from src/components/Logo.tsx (MARK_PATHS).
 const MARK_PATHS = [
@@ -68,7 +67,7 @@ const C = {
 // ---------- page shell ----------
 
 const CSS = `
-@font-face { font-family: Figtree; src: url(${FONT}) format("woff2"); font-weight: 100 900; }
+${FONTS}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: var(--w); height: var(--h); overflow: hidden; }
 body { font-family: Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-feature-settings: "ss01"; }
@@ -483,7 +482,7 @@ const highlights = [
 
 // ---------- render ----------
 
-const all = [...posts, ...SPOTLIGHTS.flatMap(spotlightSlides), ...stories, ...highlights];
+const all = [...posts, ...ideaPosts({ page, mark }), ...SPOTLIGHTS.flatMap(spotlightSlides), ...stories, ...highlights];
 
 mkdirSync(out, { recursive: true });
 for (const f of readdirSync(out)) if (f.endsWith(".png")) rmSync(join(out, f));

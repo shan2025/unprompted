@@ -48,7 +48,7 @@ Write like the site: short plain sentences, calm, no hype. We are honest about A
 
 Upload at 1080×1350 (4:5). Carousels are numbered `-1`, `-2` and so on in upload order. Paste the alt text under **Advanced settings → Accessibility**.
 
-**Posting order:** the grid shows the newest post first, so on launch day post **03, then 02, then 01**. The first row then reads 01 · 02 · 03. Post the rest over the next two weeks (see the calendar in section 5).
+**Posting order:** the grid shows the newest post first, so on launch day post **03, then 02, then 01**. The first row then reads 01 · 02 · 03. Post the rest over the next two weeks (see the calendar in section 6).
 
 ### 01: Intro, single image (`01-intro.png`)
 
@@ -180,14 +180,133 @@ Never caption this "check if you'll pass Turnitin" or "beat AI detectors" (outre
 
 ---
 
-## 4. Templates for every week
+## 4. Ideas on making: the recurring series
+
+The launch posts explain Unprompters. This series gives people a reason to follow, save and share: short ideas about making things, from history, philosophy and psychology. It comes in two formats that alternate on the grid, so it reads as a checkerboard:
+
+- **Idea cards** (`ideas-<name>-1…4.png`): a pastel card with a black pictogram, a rule, one bold word and a serif title. Each opens a four-slide carousel: the idea, a quote, and what it means today.
+- **Concept diagrams** (`effect-<name>.png`): a cream page with a bold lowercase title, an "aka" line, a stick-figure diagram, a short explanation and its source.
+
+**Grid:** post them in this order, so the newest-first grid ends up as the checkerboard below. Post one or two a week, between the launch posts and spotlights.
+
+| Order | Post | Order | Post | Order | Post |
+| --- | --- | --- | --- | --- | --- |
+| 9th | Ruskin card | 8th | effort heuristic | 7th | Kintsugi card |
+| 6th | taste gap | 5th | Benjamin card | 4th | labor illusion |
+| 3rd | Sennett card | 2nd | IKEA effect | 1st | Morris card |
+
+The generation effect is a spare to post whenever a week is quiet.
+
+**Make them Reels too.** Most accounts in this style post the card as the cover of a 30–60 second Reel. Upload the cover slide as the Reel cover, then either read the carousel text over the slides as a voiceover, or film yourself telling the idea to camera, with captions on screen. Keep the carousel version too: carousels get saved, Reels get found.
+
+**Rules for new ones:** every fact and quote has to be checkable (these first ten were written from well-known sources; look each one up once before it goes out), and the source goes on the diagram or in the caption. Quote exactly or paraphrase without quotation marks. Tie it to making things, not to the site; the last slide can mention Unprompters once, softly.
+
+### Captions
+
+**Ruskin: Why Flaws Are Human**
+> In 1853, John Ruskin looked at the carvings on Gothic cathedrals and loved them for their mistakes. Every uneven leaf was a sign of a free person, thinking while they worked.
+>
+> 170 years later, a machine can carve a perfect leaf in seconds. The wobble is still the part that tells you someone was there.
+>
+> #johnruskin #craftsmanship #handmade #wabisabi #humanmade
+
+*Alt text: A black pictogram of a mason carving a column with a mallet and chisel, above the words "Ruskin: Why Flaws Are Human".*
+
+**Kintsugi: Mended, Not Hidden**
+> Kintsugi, "golden joinery", mends broken pottery with lacquer dusted with gold. The crack becomes the most beautiful part of the bowl.
+>
+> A thing isn't ruined by breaking. What have you mended lately? Share the before and after on Unprompters: link in bio.
+>
+> #kintsugi #visiblemending #repairdontreplace #mending #ceramics
+
+*Alt text: A black bowl with gold lines running through its cracks, above the words "Kintsugi: Mended, Not Hidden".*
+
+**Benjamin: The Aura of the Original**
+> In 1935, Walter Benjamin wrote that even a perfect copy of a painting is missing something: the original's presence in a time and a place. He called it the aura.
+>
+> Images can now be generated without end. Knowing who made something, and how, might be the new aura.
+>
+> #walterbenjamin #arthistory #philosophy #originalart #humanmade
+
+*Alt text: A pictogram of a person pointing at a framed picture of mountains, next to a pile of smaller copies, above the words "Benjamin: The Aura of the Original".*
+
+**Sennett: Making Is Thinking**
+> The sociologist Richard Sennett argues that making is thinking: the hand and the head learn together, slowly, through practice.
+>
+> Your sketches and failed drafts aren't waste. They're where the thinking happened. Keep them.
+>
+> #richardsennett #thecraftsman #craft #creativeprocess #pottery
+
+*Alt text: A pictogram of a person on a stool shaping a pot on a potter's wheel, above the words "Sennett: Making Is Thinking".*
+
+**Morris: Useful or Beautiful**
+> "Have nothing in your houses that you do not know to be useful, or believe to be beautiful." William Morris, 1880.
+>
+> Buy fewer things, made by people. Find them, see how they were made and ask the maker: link in bio.
+>
+> #williammorris #artsandcrafts #slowliving #handmade #buylessbuybetter
+
+*Alt text: A pictogram of a ladder-back chair next to a vase of flowers, above the words "Morris: Useful or Beautiful".*
+
+**The effort heuristic**
+> Why does a poem seem better when you know it took far longer to write? We judge quality partly by the effort we think went into something. (Kruger and colleagues, 2004.)
+>
+> Which is why we show the effort, not just the result.
+>
+> #psychology #creativity #writingcommunity #artprocess
+
+*Alt text: A diagram of two identical poems. The one people are told took longer gets a heart and the label "rated better, and worth more".*
+
+**The labor illusion**
+> We value things more when we can watch the work being done, even if it means waiting longer. (Buell and Norton, 2011.)
+>
+> That's the whole idea behind showing the sketches, drafts and footage next to a finished piece.
+>
+> #psychology #behindthescenes #processvideo #creativeprocess
+
+*Alt text: A diagram comparing a screen that shows only a result with one that shows the work in progress. The second gets a heart and the label "valued more, even with a longer wait".*
+
+**The taste gap**
+> Your taste is why you started. For the first few years it's also why your work disappoints you. Ira Glass's advice: make a lot of work, and let your skill catch up.
+>
+> Tag someone who's in the gap right now.
+>
+> #iraglass #creativity #artistsoninstagram #keepcreating #writingcommunity
+
+*Alt text: A graph with a flat dashed line labelled "your taste" and a rising curve labelled "your skill". The space between them is labelled "the gap. Most people quit here." A figure stands where the lines meet, labelled "keep making".*
+
+**The IKEA effect**
+> Why the wonky shelf you built yourself beats the perfect one in the shop: we value what we've put our own work into. (Norton, Mochon and Ariely, 2012.)
+>
+> What's the most imperfect thing you've made and still love?
+>
+> #psychology #diy #handmade #makersgonnamake
+
+*Alt text: A diagram of a flat-pack box, a person assembling it, and a slightly crooked bookshelf with a heart above it.*
+
+**The generation effect**
+> You remember what you make far better than what you only read. Psychologists have known this since 1978 (Slamecka and Graf).
+>
+> Making something yourself isn't just how you make it. It's how you learn it.
+>
+> #psychology #learning #studytips #writingcommunity #creativity
+
+*Alt text: A diagram of one person reading, with a small thought bubble, and another writing, with a large thought bubble labelled "remembered better".*
+
+### More topics for later
+
+Check each source before you make it: the Arts and Crafts movement · wabi-sabi · Ira Glass's "volume of work" · Csikszentmihalyi's flow · the mere-exposure effect · Leonardo's notebooks (process, 500 years old) · the "10,000 hours" claim and what's wrong with it · the uncanny valley · Ruskin's "you must either make a tool of the creature, or a man of him" · sashiko (Japanese visible mending) · the Bauhaus workshop.
+
+---
+
+## 5. Templates for every week
 
 ### Creator spotlight (every Friday), carousel
 
 The outreach kit promises founding creators a share from our account. This is it.
 
 1. **Ask first:** *"Can I feature [piece] in our spotlight this Friday, with your process shots? I'll tag you."*
-2. Put their images in `docs/brand/instagram/spotlights/<handle>/`, add an entry to `SPOTLIGHTS` in [render.mjs](brand/instagram/render.mjs) and run it (section 7). You get a cover with their handle and score label, one slide per process image, and an end slide. `spotlight-template-*.png` shows the layout.
+2. Put their images in `docs/brand/instagram/spotlights/<handle>/`, add an entry to `SPOTLIGHTS` in [render.mjs](brand/instagram/render.mjs) and run it (section 9). You get a cover with their handle and score label, one slide per process image, and an end slide. `spotlight-template-*.png` shows the layout.
 3. Use the tier and "AI used" exactly as their Unprompters page shows them.
 
 > Made by @[handle] 🖐
@@ -217,7 +336,7 @@ Daily story ideas, no design needed:
 
 ---
 
-## 5. The first four weeks
+## 6. The first four weeks
 
 Three feed posts a week (Mon/Wed/Fri), one Reel a week from week 2, stories on most days. Post in the evening, India time (7–9 pm), until Instagram Insights shows when our followers are actually online.
 
@@ -232,7 +351,7 @@ From week 5: Monday theme, Wednesday a Reel or an explainer, Friday spotlight. R
 
 ---
 
-## 6. Reels
+## 7. Reels
 
 Keep them under 30 seconds, vertical, captioned on screen (most people watch muted). Use Instagram's own text tool, in Figtree-like plain type with no effects.
 
@@ -259,7 +378,7 @@ Say it in your own words: the accusations artists and students keep getting, why
 
 ---
 
-## 7. Replies, hashtags and numbers
+## 8. Replies, hashtags and numbers
 
 **Comments and DMs:** use the answers in section 5 of the outreach kit ("Is this an AI detector?", "What's your cut?", "Will you use my work to train AI?", "Was this site built with AI?"). Answer the site question honestly: yes, the software was written with AI tools; the promise is about the work people share. Reply to every comment in the first hour after posting.
 
@@ -286,12 +405,12 @@ If a post type gets no link taps for three weeks, stop making it.
 
 ---
 
-## 8. Changing the images
+## 9. Changing the images
 
-The images are built from HTML in [brand/instagram/render.mjs](brand/instagram/render.mjs), so the type, colours and thumbprint match the site. Edit the text there, then run:
+The images are built from HTML in [brand/instagram/render.mjs](brand/instagram/render.mjs) (launch posts, stories, spotlights) and [brand/instagram/ideas.mjs](brand/instagram/ideas.mjs) (the idea cards and diagrams, with their pictograms drawn in SVG), so the type, colours and thumbprint match the site. Edit the text there, then run:
 
 ```bash
 node docs/brand/instagram/render.mjs
 ```
 
-It needs `npm install` (for the Figtree font) and Playwright with Chromium. It replaces every PNG in `docs/brand/instagram/posts/`.
+It needs Playwright with Chromium. The fonts (Figtree, and Libre Caslon Text for the serif titles) are in `brand/instagram/fonts/` under the SIL Open Font License. It replaces every PNG in `docs/brand/instagram/posts/`.
