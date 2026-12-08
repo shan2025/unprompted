@@ -8,6 +8,8 @@ import { requireUser } from "@/lib/auth";
 import { db, schema } from "@/lib/db";
 import { formatDate, siteUrl } from "@/lib/format";
 import { formatPhone } from "@/lib/phone";
+import { getCreator } from "@/lib/data";
+import { followCounts, searchPosts } from "@/lib/journal";
 import { phoneLoginEnabled } from "@/lib/sms";
 import { ResendVerification } from "@/components/VerifyEmail";
 import { AddEmailForm, LinkPhoneForm } from "@/components/PhoneForms";
@@ -80,7 +82,7 @@ function LoginMethods({
 
 async function EditProfile() {
   const user = await requireUser("/dashboard/profile");
-  const [[row], blocker, soldListings] = await Promise.all([
+  const [[row], blocker, soldListings, creator, posts, counts] = await Promise.all([
     db
       .select({ bio: schema.users.bio, links: schema.users.links, whatsapp: schema.users.whatsapp, createdAt: schema.users.createdAt, emailNotifications: schema.users.emailNotifications })
       .from(schema.users)
@@ -88,7 +90,16 @@ async function EditProfile() {
       .limit(1),
     deletionBlocker(user),
     soldListingCount(user.id),
+    getCreator(user.handle),
+    searchPosts({ authorId: user.id }),
+    followCounts(user.id),
   ]);
+  // The preview shows what visitors see: the same counts and the first covers of the grid.
+  const listings = creator?.listings ?? [];
+  const tiles = [
+    ...posts.map((p) => ({ key: `post-${p.id}`, slug: p.slug, title: p.title, category: p.category, coverFile: p.coverFile, coverTheme: p.coverTheme, coverPattern: p.coverPattern, videoUrl: p.videoUrl, forSale: false })),
+    ...(posts.length ? [] : listings.map((l) => ({ key: `listing-${l.id}`, slug: l.slug, title: l.title, category: l.category, coverFile: l.coverFile, coverTheme: l.coverTheme, coverPattern: l.coverPattern, videoUrl: null, forSale: true }))),
+  ].slice(0, 6);
   const profilePath = `/u/${user.handle}`;
   return (
     <>
@@ -113,6 +124,7 @@ async function EditProfile() {
         links={row?.links ?? []}
         whatsapp={row?.whatsapp ? formatPhone(row.whatsapp) : ""}
         avatarFile={user.avatarFile}
+        preview={{ works: posts.length + listings.length, followers: counts.followers, following: counts.following, founding: creator?.creator.founding ?? false, sells: listings.length > 0, tiles }}
       />
       <LoginMethods email={user.email} emailVerified={user.emailVerified} phone={user.phone} phoneEnabled={phoneLoginEnabled()} />
       {user.email && <NotificationSwitch initial={row?.emailNotifications ?? true} />}

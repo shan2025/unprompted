@@ -4,6 +4,8 @@ import { startTransition, useActionState, useEffect, useRef, useState, type Reac
 import { checkHandle, updateProfile } from "@/app/actions/profile";
 import { cleanHandle, HANDLE_MAX, HANDLE_MIN } from "@/lib/handle-rules";
 import { linkLabel, MAX_LINKS, normalizeLink, siteName } from "@/lib/links";
+import { FoundingBadge } from "./FoundingBadge";
+import { BagIcon, GridIcon, GridTile } from "./GridTile";
 import { parsePhone } from "@/lib/phone";
 import { Avatar } from "./Avatar";
 import { CopyLink } from "./CopyLink";
@@ -36,6 +38,7 @@ export function ProfileForm({
   links: savedLinks,
   whatsapp: savedWhatsapp,
   avatarFile,
+  preview: shown,
 }: {
   name: string;
   handle: string;
@@ -45,6 +48,8 @@ export function ProfileForm({
   links: string[];
   whatsapp: string;
   avatarFile: string | null;
+  /** What the public profile shows besides the fields here: counts, the founding badge and the first covers of the grid. */
+  preview: ProfilePreviewData;
 }) {
   const [state, action, pending] = useActionState(updateProfile, null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -486,39 +491,92 @@ export function ProfileForm({
           <span className="eyebrow">Preview</span>
           <span className="text-[13px] text-muted">How visitors see you</span>
         </div>
-        <div className="card px-6 pb-6 pt-7">
-          <div className="h-[72px] w-[72px]">{photo}</div>
-          <p className="mt-4 break-words text-3xl font-light leading-tight tracking-[-0.02em]">{name.trim() || "Your name"}</p>
-          <p className="mt-1.5 text-sm text-muted">
-            @{handle}
-            {joined && <> · Joined {joined}</>}
-          </p>
-          {bio.trim() ? (
-            <p className="mt-3 whitespace-pre-line break-words text-[15px] leading-relaxed text-ink-soft">{bio.trim()}</p>
+        {/* Drawn like the real profile page (u/[handle]), at phone width. Nothing in it is clickable. */}
+        <div className="card overflow-hidden max-sm:rounded-lg" inert>
+          <div className="px-4 pt-5">
+            <div className="flex items-center gap-5">
+              <div className="h-20 w-20 shrink-0">{photo}</div>
+              <dl className="flex flex-1 justify-between gap-2">
+                <PreviewCount label={shown.works === 1 ? "work" : "works"} value={shown.works} />
+                <PreviewCount label={shown.followers === 1 ? "follower" : "followers"} value={shown.followers} />
+                <PreviewCount label="following" value={shown.following} />
+              </dl>
+            </div>
+            <p className="mt-4 flex flex-wrap items-center gap-2 break-words text-[15px] font-semibold">
+              {name.trim() || "Your name"}
+              {shown.founding && <FoundingBadge variant="pill" />}
+            </p>
+            <p className="text-sm text-muted">@{handle}</p>
+            {bio.trim() ? (
+              <p className="mt-1 whitespace-pre-line break-words text-[15px] leading-snug">{bio.trim()}</p>
+            ) : (
+              <p className="mt-1 text-[15px] italic text-muted">No bio yet</p>
+            )}
+            {(() => {
+              const urls = filled.map((l) => normalizeLink(l.value)).filter((u): u is string => Boolean(u));
+              if (!urls.length) return null;
+              return (
+                <p className="mt-1 flex flex-wrap items-center gap-1 text-sm font-semibold">
+                  <SiteIcon site={siteName(urls[0])} className="h-4 w-4" />
+                  {linkLabel(urls[0])}
+                  {urls.length > 1 && <span>and {urls.length - 1} more</span>}
+                </p>
+              );
+            })()}
+            {joined && <p className="mt-2 text-[13px] text-muted">Joined {joined}</p>}
+            <div className="mt-4 flex gap-2" aria-hidden>
+              <span className="btn-primary flex-1 px-3 py-2 text-sm normal-case tracking-normal">Follow</span>
+              <span className="btn-ghost flex-1 px-3 py-2 text-sm normal-case tracking-normal">Message</span>
+              <span className="btn-ghost w-10 shrink-0 p-0">
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
+                  <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+                </svg>
+              </span>
+            </div>
+          </div>
+          <div className="mt-5 flex border-t border-line" aria-hidden>
+            <span className="-mt-px flex flex-1 justify-center border-t-2 border-ink py-2.5 text-ink">
+              <GridIcon className="h-5 w-5" />
+            </span>
+            {/* Saved is private, so visitors only ever see Journal and, for sellers, For sale. */}
+            {shown.sells && (
+              <span className="flex flex-1 justify-center py-2.5 text-muted">
+                <BagIcon className="h-5 w-5" />
+              </span>
+            )}
+          </div>
+          {shown.tiles.length ? (
+            <div className="grid grid-cols-3 gap-0.5">
+              {shown.tiles.map(({ key, ...tile }) => (
+                <GridTile key={key} href={`/journal/${tile.slug}`} {...tile} />
+              ))}
+            </div>
           ) : (
-            <p className="mt-3 text-[15px] italic text-muted">No bio yet</p>
+            <p className="px-4 pb-6 pt-3 text-center text-sm text-muted">Your work will show here.</p>
           )}
-          {filled.some((l) => normalizeLink(l.value)) && (
-            <ul className="mt-3.5 flex flex-wrap gap-2">
-              {filled.map((l) => {
-                const url = normalizeLink(l.value);
-                if (!url) return null;
-                return (
-                  <li key={l.id} className="inline-flex items-center gap-1.5 rounded-full border border-line py-1 pl-2.5 pr-3 text-[13px] font-medium text-ink-soft">
-                    <SiteIcon site={siteName(url)} className="h-3.5 w-3.5" />
-                    {linkLabel(url)}
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-          <span className="btn-primary pointer-events-none mt-5 w-full" aria-hidden>
-            Follow
-          </span>
         </div>
         <p className="mt-3 text-[13px] leading-relaxed text-muted">Changes show here as you type. Nobody else sees them until you save.</p>
       </aside>
     </form>
+  );
+}
+
+export type ProfilePreviewData = {
+  works: number;
+  followers: number;
+  following: number;
+  founding: boolean;
+  /** Whether they have work for sale, which gives the profile its For sale tab. */
+  sells: boolean;
+  tiles: { key: string; slug: string; title: string; category: string; coverFile: string | null; coverTheme: string | null; coverPattern: string | null; videoUrl: string | null; forSale: boolean }[];
+};
+
+function PreviewCount({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="flex flex-col-reverse items-center">
+      <dt className="text-[13px] text-ink-soft">{label}</dt>
+      <dd className="text-base font-semibold tabular-nums leading-tight">{value}</dd>
+    </div>
   );
 }
 
