@@ -1,0 +1,297 @@
+# Instagram: the Unprompters account
+
+*Written 8 December 2026. The launch posts are ready to upload from [docs/brand/instagram/posts/](brand/instagram/posts/). Captions, the posting order and the weekly rhythm are below. Every claim follows the "what to promise" table in [OUTREACH-KIT.md](OUTREACH-KIT.md); check it again before writing anything new.*
+
+**What the account is for:** sending people to the work on unprompters.com, and showing creators that this is a place where their process is the interesting part. It isn't a second home for the work, so posts point to the site ("link in bio"). The founder's personal account still sends the outreach DMs (the outreach kit explains why). This account is where those creators land when they check us out.
+
+**Before the first post:** the site needs real work on it (the outreach kit asks for 25–30 pieces from at least five people). Someone who taps "link in bio" and finds an empty feed won't come back.
+
+---
+
+## 1. Profile
+
+| Field | What to put |
+| --- | --- |
+| Username | `@unprompters` (or the nearest free handle; then update this doc) |
+| Name | `Unprompters · human-made work`. The name field is searchable, so "human-made work" helps people find us |
+| Photo | [brand/unprompters-instagram-profile.png](brand/unprompters-instagram-profile.png) (white thumbprint on black) |
+| Category | Art (or Website, if Instagram offers it) |
+| Link | `https://unprompters.com/start`. Add `unprompters.com/explore` and `unprompters.com/ai-writing-check` as extra links |
+| Highlights | Start · How · 100 · Check · Mend · FAQ. Covers are the `highlight-*.png` files |
+
+**Bio** (137 of 150 characters):
+
+```
+Work made by people. See how it was made.
+Art · writing · film · crafts · code
+Each piece shows how much AI was used
+Want in? DM FOUNDING
+```
+
+**Pin these three posts** once they're up, so the first row explains the place whatever else gets posted: 01 (intro), 02 (how it works), 06 (founding creators).
+
+---
+
+## 2. Voice
+
+Write like the site: short plain sentences, calm, no hype. We are honest about AI, not against it.
+
+- **Say:** made by people · see how it was made · process · the score and its reasoning · an estimate · free to post · buyers pay you directly
+- **Never say:** proof · certified · verified human · guaranteed · "AI-free" (unless the creator said so about their own piece) · "beat the detector" · "pass Turnitin"
+- Don't mock people who use AI. Making fun of AI slop (the merch art) is fine; making fun of a person isn't.
+- Never repost anyone's work without asking first, and always tag them.
+- Emoji: one at most, and only 🖐 (the outreach kit uses it).
+
+---
+
+## 3. The launch posts
+
+Upload at 1080×1350 (4:5). Carousels are numbered `-1`, `-2` and so on in upload order. Paste the alt text under **Advanced settings → Accessibility**.
+
+**Posting order:** the grid shows the newest post first, so on launch day post **03, then 02, then 01**. The first row then reads 01 · 02 · 03. Post the rest over the next two weeks (see the calendar in section 5).
+
+### 01: Intro, single image (`01-intro.png`)
+
+> Work made by people. See how it was made.
+>
+> Unprompters is a place to explore writing, art, film, photography, crafts, music and code made by people. Every piece shows how much AI was involved, with the reasoning behind the score, and the creator's sketches, drafts or footage right next to it.
+>
+> If something's for sale, you can buy it straight from the person who made it.
+>
+> Explore the work: link in bio.
+>
+> #humanmade #madebyhumans #artistsoninstagram #writersofinstagram #processart
+
+*Alt text: A white thumbprint on black, above the words "Work made by people. See how it was made."*
+
+### 02: How it works, 6-slide carousel (`02-how-it-works-1…6.png`)
+
+> How much AI is in this? Every piece on Unprompters answers that, in four steps. 👉
+>
+> 1. The creator says where AI was used: the idea, the making, the polish, the extras. Their answer is the floor.
+> 2. We scan the work. A scan can raise the score, never lower it.
+> 3. Sketches, drafts and footage sit next to the finished piece.
+> 4. If a scan disagrees with the creator, a person looks at it. Never a verdict from an algorithm.
+>
+> The full method is public at unprompters.com/standard.
+>
+> #humanmade #aitransparency #noai #artprocess #creativeprocess
+
+*Alt text: Six slides explaining the four steps of the Unprompters score: disclosure, scan, process and human review.*
+
+### 03: Honest about AI, single image (`03-honest-about-ai.png`)
+
+> We're not anti-AI. We're honest about it.
+>
+> Some people make everything by hand. Some use AI to check spelling or test colours. Both are welcome. Every piece says where it sits, and why.
+>
+> Work that's mostly AI-made isn't accepted.
+>
+> #humanmade #aitransparency #creativecommunity #artistsoninstagram
+
+*Alt text: Text reading "Not anti-AI. Honest about AI."*
+
+### 04: Reading the score, single image (`04-reading-the-score.png`)
+
+> How to read a score on Unprompters:
+>
+> 0–5% Human-made
+> 6–20% Human-led
+> 21–50% AI-assisted
+> Over 50% AI-heavy
+>
+> It's an estimate, not a certificate, and every piece shows the reasoning behind its number. New work has to disclose 50% AI or less.
+>
+> #humanmade #aitransparency #madebyhumans
+
+*Alt text: A colour scale from 0 to 100 percent with four bands: Human-made 0 to 5, Human-led 6 to 20, AI-assisted 21 to 50, AI-heavy over 50.*
+
+### 05: AI slop? No thanks, single image (`05-ai-slop-no-thanks.png`)
+
+The company merch art. A good post to share, and it tests whether people want the tee.
+
+> Your feed, lately. 🥫
+>
+> We'd rather see the sketch, the draft, the first wobbly attempt. Work made by people, with the making-of attached: link in bio.
+>
+> #aislop #humanmade #noai #madebyhumans
+
+*Alt text: An engraving-style drawing of a tin can labelled "AI SLOP" spilling tangled noodles that end in mouse cursors, above the words "NO THANKS." and "Unprompters".*
+
+If the merch is on sale, add: *"Also on a tee, if you want to wear it: link in bio."* Only once it really can be bought.
+
+### 06: Founding creators, 5-slide carousel (`06-founding-creators-1…5.png`)
+
+> We're inviting 100 founding Unprompters.
+>
+> If you make things yourself (art, writing, film, photos, crafts, music, code), you get:
+> • A page for every piece, with your process next to it
+> • Free to post, and no need to sell anything
+> • A Founding Unprompter badge on your profile
+> • Your work featured on our home page
+>
+> If you do sell, buyers pay you directly with your own payment link, and we take nothing.
+>
+> DM us the word FOUNDING and we'll help set up your first post. 🖐
+>
+> #calltoartists #artistsoninstagram #writersofinstagram #indianartist #humanmade
+
+*Alt text: Five slides inviting 100 founding creators, listing what they get and how selling works.*
+
+Set up an Instagram **saved reply** for "FOUNDING" with the "When they say yes" message from section 4 of the outreach kit.
+
+### 07: The free writing check, 4-slide carousel (`07-writing-check-1…4.png`)
+
+> Wrote it yourself and it still got flagged as AI?
+>
+> Detectors react to style, not to who wrote it. Our free check shows which passages carry the obvious signs of AI writing, and why each one stands out.
+>
+> Free, no sign-up, and it runs in your browser, so your text isn't uploaded. It's a simple set of rules, not Turnitin, and it won't give you a verdict.
+>
+> unprompters.com/ai-writing-check (link in bio)
+>
+> #studentlife #writingcommunity #aidetector #essaywriting #writersofinstagram
+
+*Alt text: Four slides about a free writing check, including an example passage with the phrases "in today's fast-paced world" and "it is important to note" highlighted as stock phrases.*
+
+Never caption this "check if you'll pass Turnitin" or "beat AI detectors" (outreach kit, section 9).
+
+### 08: Mend, don't replace, single image (`08-mend-dont-replace.png`)
+
+> Fix it before you throw it out.
+>
+> Patched jeans, a resoled shoe, a sharpened knife, a bike that's been running for twenty years. A repair is human work too.
+>
+> Share yours on Unprompters: the before, the after and how you did it. Link in bio.
+>
+> #visiblemending #repairdontreplace #fixitdontditchit #mending #sustainableliving
+
+*Alt text: Text reading "Mend, don't replace. Fix it before you throw it out."*
+
+### 09: Keep your process, 6-slide carousel (`09-keep-your-process-1…6.png`)
+
+> Been accused of using AI on something you made? What settles it isn't a detector. It's your process. What to keep, by craft: 👉
+>
+> Save this for the next thing you make.
+>
+> #artprocess #wip #sketchbook #writingprocess #behindthescenes #humanmade
+
+*Alt text: Six slides listing what process to keep for art, writing, photography and film, crafts and code.*
+
+---
+
+## 4. Templates for every week
+
+### Creator spotlight (every Friday), carousel
+
+The outreach kit promises founding creators a share from our account. This is it.
+
+1. **Ask first:** *"Can I feature [piece] in our spotlight this Friday, with your process shots? I'll tag you."*
+2. Put their images in `docs/brand/instagram/spotlights/<handle>/`, add an entry to `SPOTLIGHTS` in [render.mjs](brand/instagram/render.mjs) and run it (section 7). You get a cover with their handle and score label, one slide per process image, and an end slide. `spotlight-template-*.png` shows the layout.
+3. Use the tier and "AI used" exactly as their Unprompters page shows them.
+
+> Made by @[handle] 🖐
+>
+> [One sentence about the piece, in your own words.] Swipe to see how it started: [what the process images show].
+>
+> AI used: [none / where, in their words].
+>
+> See the whole process on Unprompters: link in bio.
+>
+> #humanmade #[craft] #[community tag, e.g. indianartist, instapoetry]
+
+After posting, send them the link and ask once whether they'd share it to their story.
+
+### Stories
+
+| File | When |
+| --- | --- |
+| `story-weekly-theme.png` | Every Monday. Change the theme in `render.mjs`: first drafts · the mistake that became the piece · before and after · tools on my desk · one hour of work · something unfinished |
+| `story-new-post.png` | Whenever a creator posts something good. Put a screenshot of their piece in the box and add a link sticker to the piece |
+
+Daily story ideas, no design needed:
+- Reshare every founding creator who tags us (reply with a thank-you first)
+- A poll: "Have you ever been accused of using AI on your own work?" Yes / No
+- A question sticker: "What should we feature next week?"
+- A screen recording scrolling through one piece's process on the site
+
+---
+
+## 5. The first four weeks
+
+Three feed posts a week (Mon/Wed/Fri), one Reel a week from week 2, stories on most days. Post in the evening, India time (7–9 pm), until Instagram Insights shows when our followers are actually online.
+
+| Week | Mon | Wed | Fri |
+| --- | --- | --- | --- |
+| 1 (launch) | 03, 02, 01 on the same day | 04 Reading the score | 06 Founding creators |
+| 2 | Weekly theme story · 05 AI slop | Reel A: writing check | First creator spotlight |
+| 3 | Weekly theme story · 07 Writing check | 09 Keep your process | Creator spotlight |
+| 4 | Weekly theme story · Reel B: how it works | 08 Mend, don't replace | Creator spotlight |
+
+From week 5: Monday theme, Wednesday a Reel or an explainer, Friday spotlight. Repeat the founding-creators post every four to six weeks with the current count ("43 of 100 places taken"). Only post the count if it's true.
+
+---
+
+## 6. Reels
+
+Keep them under 30 seconds, vertical, captioned on screen (most people watch muted). Use Instagram's own text tool, in Figtree-like plain type with no effects.
+
+**Reel A: the writing check** (screen recording, no face; from the outreach kit)
+1. On screen: "Wrote it yourself and it still got flagged as AI?"
+2. Open unprompters.com/ai-writing-check, tap **Fill in an example**, then **Check my writing**.
+3. Let the percentage count up, scroll to the highlighted passage and pause on **Why it stands out**.
+4. On screen: "Free. No sign-up. Your text never leaves your phone."
+5. End: the address.
+
+**Reel B: one piece, how it was made** (screen recording)
+1. On screen: "How much AI is in this?"
+2. Open a real piece on the site (ask its creator first). Hold on the score.
+3. Scroll to **Where AI was used**, then the process images.
+4. On screen: "Every piece shows its making-of. Link in bio."
+
+**Reel C: a creator's time-lapse** (only with permission, and tagged)
+Their time-lapse or WIP clip, then two seconds of their Unprompters page at the end. On screen: "Made by @[handle]. See the whole process: link in bio."
+
+**Reel D: why I'm building this** (founder to camera, one take, 30 seconds)
+Say it in your own words: the accusations artists and students keep getting, why a detector can't settle it, what Unprompters does instead, and the invite to the first 100. No script; it should sound like you.
+
+**For the next AI controversy:** keep this ready and post it within the hour (outreach kit, section 7): *"Leaving [platform] because your work might be used to train AI? Unprompters is a place to share work made by people, with your process attached. We don't train on what you post, we don't sell it to anyone who does, and we tell AI training crawlers to stay away. Free to join: link in bio."*
+
+---
+
+## 7. Replies, hashtags and numbers
+
+**Comments and DMs:** use the answers in section 5 of the outreach kit ("Is this an AI detector?", "What's your cut?", "Will you use my work to train AI?", "Was this site built with AI?"). Answer the site question honestly: yes, the software was written with AI tools; the promise is about the work people share. Reply to every comment in the first hour after posting.
+
+**Hashtags:** three to five per post. Instagram now ranks on the caption and the image, not on tags, so pick ones that describe the post.
+
+| Set | Tags |
+| --- | --- |
+| Always one of | #humanmade #madebyhumans |
+| Art | #artistsoninstagram #artprocess #sketchbook #wip #traditionalart #indianartist |
+| Writing | #writersofinstagram #instapoetry #writingcommunity #writingprocess |
+| Students | #studentlife #essaywriting #aidetector |
+| Crafts and repair | #handmade #visiblemending #repairdontreplace #makersgonnamake |
+| Stance | #noai #aitransparency #aislop |
+
+Use `#noai` only on posts about the stance or about work whose creator disclosed no AI.
+
+**What to watch, weekly (Instagram Insights plus the site's analytics):**
+- Link taps from the profile, and visits to the site that come from Instagram
+- DMs saying FOUNDING, and how many of those people post on the site
+- Saves and shares per post (better signals than likes)
+- Which spotlights get the most profile visits for the creator
+
+If a post type gets no link taps for three weeks, stop making it.
+
+---
+
+## 8. Changing the images
+
+The images are built from HTML in [brand/instagram/render.mjs](brand/instagram/render.mjs), so the type, colours and thumbprint match the site. Edit the text there, then run:
+
+```bash
+node docs/brand/instagram/render.mjs
+```
+
+It needs `npm install` (for the Figtree font) and Playwright with Chromium. It replaces every PNG in `docs/brand/instagram/posts/`.
