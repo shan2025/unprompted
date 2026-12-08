@@ -159,7 +159,9 @@ export function ExploreView({
         }}
       >
         {savedHref ? (
-          <div className="intro-rise flex items-center gap-3">
+          // data-phone-chromeless hides the site header on phones (globals.css), so the
+          // search bar is the top of the screen, below the status bar on a home-screen app.
+          <div data-phone-chromeless className="intro-rise flex items-center gap-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] md:pt-0">
             <h1 className="sr-only">{title}</h1>
             <div className="relative min-w-0 flex-1">
             <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />

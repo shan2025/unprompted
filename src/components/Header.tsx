@@ -15,7 +15,7 @@ import { NavLink } from "./NavLink";
 // reachable from the tab bar, the account menu, the dashboard or the footer.
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 pt-[env(safe-area-inset-top)] backdrop-blur md:static md:bg-white md:backdrop-blur-none">
+    <header className="site-header sticky top-0 z-40 border-b border-line bg-white/95 pt-[env(safe-area-inset-top)] backdrop-blur md:static md:bg-white md:backdrop-blur-none">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 sm:max-md:gap-6 sm:max-md:px-8 md:h-[72px] lg:gap-10 lg:px-8">
         <Link href="/" aria-label="Unprompters home" className="shrink-0">
           {/* Phones show the mark with a bold wordmark, like an app's title bar. */}
