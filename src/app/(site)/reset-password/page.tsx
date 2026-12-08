@@ -8,8 +8,8 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 
 export default function ResetPasswordPage({ searchParams }: Props) {
   return (
-    <div className="mx-auto max-w-md px-4 py-16 sm:px-6">
-      <h1 className="text-4xl font-light">Choose a new password</h1>
+    <div className="mx-auto max-w-md px-4 py-8 sm:px-6 sm:py-16">
+      <h1 className="text-[28px] sm:text-4xl font-light">Choose a new password</h1>
       <p className="mt-2 text-ink-soft">After saving, you&apos;ll be logged in, and signed out everywhere else.</p>
       <div className="card mt-8 p-6">
         <Suspense fallback={<div className="h-64" />}>

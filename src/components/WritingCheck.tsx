@@ -103,10 +103,10 @@ export function WritingCheck() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           maxLength={MAX_CHECK_CHARS}
-          rows={10}
+          rows={6}
           placeholder="Paste your essay, assignment or article here."
           aria-describedby="writing-note"
-          className="field mt-2 min-h-56 resize-y leading-relaxed"
+          className="field mt-2 min-h-40 resize-y leading-relaxed sm:min-h-56"
         />
         <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-muted">
           <p id="writing-note">

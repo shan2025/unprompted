@@ -24,7 +24,7 @@ async function Result({ searchParams }: Props) {
   if (status === "ok" || user?.emailVerified) {
     return (
       <>
-        <h1 className="text-4xl font-light">Email confirmed</h1>
+        <h1 className="text-[28px] sm:text-4xl font-light">Email confirmed</h1>
         <p className="mt-3 text-ink-soft">Thanks. You can now share work, comment and ask creators questions.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/journal/new" className="btn-primary px-6 py-3">
@@ -40,7 +40,7 @@ async function Result({ searchParams }: Props) {
 
   return (
     <>
-      <h1 className="text-4xl font-light">That link didn&apos;t work</h1>
+      <h1 className="text-[28px] sm:text-4xl font-light">That link didn&apos;t work</h1>
       <p className="mt-3 text-ink-soft">
         {status === "limit"
           ? "Too many tries from this connection. Wait an hour and click the link again."

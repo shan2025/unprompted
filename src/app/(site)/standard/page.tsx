@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 function H2({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
     <Reveal className="mt-14">
-      <h2 id={id} className="scroll-mt-8 text-3xl font-light">
+      <h2 id={id} className="scroll-mt-8 text-2xl sm:text-3xl font-light">
         {children}
       </h2>
     </Reveal>
@@ -27,9 +27,9 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export default function StandardPage() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+    <article className="mx-auto max-w-3xl px-4 py-7 sm:px-6 sm:py-14">
       <p className="eyebrow intro-rise">The Unprompters standard</p>
-      <h1 className="intro-rise mt-2 text-5xl font-light leading-tight" style={d(80)}>
+      <h1 className="intro-rise mt-2 text-[32px] sm:text-5xl font-light leading-tight" style={d(80)}>
         How scoring works
       </h1>
       <p className="intro-rise mt-5 text-lg leading-relaxed text-ink-soft" style={d(180)}>
@@ -40,14 +40,15 @@ export default function StandardPage() {
       <H2>What the tiers mean</H2>
       <div className="mt-5 overflow-hidden rounded-2xl border border-line">
         {(Object.keys(TIER_INFO) as Tier[]).map((t, i) => (
-          <Reveal key={t} delay={i * 90} className="flex flex-wrap items-center gap-4 border-b border-line bg-card px-5 py-4 last:border-0">
-            <div className="w-32">
+          <Reveal key={t} delay={i * 90} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-card px-4 py-3.5 last:border-0 sm:px-5 sm:py-4">
+            <div className="sm:w-32">
               <TierStamp tier={t} />
             </div>
             <span className="w-16 font-semibold tabular-nums">
               <CountedText text={TIER_INFO[t].range} delay={i * 90 + 150} />
             </span>
-            <span className="flex-1 text-ink-soft">{TIER_INFO[t].blurb}</span>
+            {/* Phones put the meaning on its own line under the stamp and range. */}
+            <span className="w-full text-ink-soft sm:w-auto sm:flex-1">{TIER_INFO[t].blurb}</span>
           </Reveal>
         ))}
       </div>

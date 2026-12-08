@@ -25,7 +25,7 @@ export function StatusMessage({
       <StatusMark kind={mark} />
       <div>
         <p className="eyebrow intro-rise">{eyebrow}</p>
-        <h1 className="intro-rise mt-3 text-5xl font-light sm:text-6xl" style={step(80)}>
+        <h1 className="intro-rise mt-3 text-[32px] font-light sm:text-6xl" style={step(80)}>
           {title}
         </h1>
         <p className="intro-rise mt-5 max-w-md text-lg leading-relaxed text-ink-soft" style={step(160)}>

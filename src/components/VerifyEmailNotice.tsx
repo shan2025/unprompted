@@ -15,7 +15,7 @@ export async function VerifyEmailBanner() {
             ask questions.
           </span>
         </p>
-        <ResendVerification className="text-[13px] font-semibold uppercase tracking-[0.08em] underline-offset-4 hover:underline" />
+        <ResendVerification className="text-[13px] font-semibold uppercase tracking-[0.08em] max-md:text-sm max-md:normal-case max-md:tracking-normal underline-offset-4 hover:underline" />
       </div>
     </div>
   );

@@ -9,7 +9,7 @@ export function LegalPage({ eyebrow, title, intro, children }: { eyebrow: string
   return (
     <article className="mx-auto max-w-3xl px-4 py-16 sm:px-8">
       <p className="eyebrow intro-rise">{eyebrow}</p>
-      <h1 className="intro-rise mt-3 text-5xl font-light" style={d(80)}>
+      <h1 className="intro-rise mt-3 text-[32px] sm:text-5xl font-light" style={d(80)}>
         {title}
       </h1>
       <p className="intro-rise mt-3 text-sm text-muted" style={d(150)}>

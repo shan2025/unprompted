@@ -184,7 +184,7 @@ export function ExploreView({
         ) : (
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
             <div>
-              <h1 className="intro-rise text-3xl font-light sm:text-4xl">{title}</h1>
+              <h1 className="intro-rise text-2xl font-light sm:text-4xl">{title}</h1>
               <p className="intro-rise mt-1 text-ink-soft" style={{ "--d": "80ms" } as React.CSSProperties}>
                 {intro}
               </p>
@@ -278,7 +278,7 @@ function PillSelect({ name, defaultValue, label, children }: { name: string; def
         name={name}
         defaultValue={defaultValue}
         aria-label={label}
-        className="appearance-none rounded-full border border-line bg-transparent py-1.5 pl-3.5 pr-8 text-sm text-ink-soft transition-colors hover:border-ink focus:border-ink focus:outline-none"
+        className="appearance-none rounded-full border border-line bg-transparent py-1.5 pl-3.5 pr-8 text-base text-ink-soft sm:text-sm transition-colors hover:border-ink focus:border-ink focus:outline-none"
       >
         {children}
       </select>

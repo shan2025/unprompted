@@ -13,7 +13,7 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 
 export default function CartPage(props: Props) {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-12">
       <Suspense fallback={<div className="card h-96 animate-pulse" />}>
         <Cart {...props} />
       </Suspense>
@@ -30,7 +30,7 @@ async function Cart({ searchParams }: Props) {
 
   return (
     <>
-      <h1 className="intro-rise text-4xl font-light">Your cart</h1>
+      <h1 className="intro-rise text-[28px] sm:text-4xl font-light">Your cart</h1>
       {placed && (
         <p role="status" className="intro-rise mt-6 rounded-xl border border-human/40 bg-card px-4 py-4 text-sm text-ink">
           <strong>{placed.sellerName.split(" ")[0]} has been told.</strong> They&apos;ll check your payment for order {cartCode(placed.id)}. You can follow it below.

@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // One craft on Explore, such as /explore/crafts, with its own title and address for search.
 export default function ExploreCraftPage({ params, searchParams }: Props) {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-12">
       <Suspense fallback={<GridSkeleton />}>
         <Craft params={params} searchParams={searchParams} />
       </Suspense>

@@ -68,7 +68,7 @@ export default function Home({ searchParams }: { searchParams: Promise<HomeFeedP
       <section className="mx-auto grid max-w-7xl items-center gap-16 px-4 pb-24 pt-20 sm:px-8 lg:grid-cols-[1.3fr_1fr] lg:pt-32">
         <div>
           <p className="eyebrow intro-rise">A place for human work</p>
-          <h1 style={d(80)} className="intro-rise mt-6 text-[44px] font-light leading-[1.04] sm:text-6xl lg:text-[76px]">
+          <h1 style={d(80)} className="intro-rise mt-6 text-[34px] font-light leading-[1.04] sm:text-6xl lg:text-[76px]">
             Work made by people.
             <br />
             See how it was made.
@@ -97,7 +97,7 @@ export default function Home({ searchParams }: { searchParams: Promise<HomeFeedP
           {STEPS.map((s, i) => (
             <Reveal key={s.n} delay={i * 120}>
               <span className="text-sm text-muted">{s.n}</span>
-              <h2 className="mt-3 text-3xl font-light">{s.title}</h2>
+              <h2 className="mt-3 text-2xl sm:text-3xl font-light">{s.title}</h2>
               <p className="mt-3 leading-relaxed text-ink-soft">{s.body}</p>
             </Reveal>
           ))}
@@ -109,7 +109,7 @@ export default function Home({ searchParams }: { searchParams: Promise<HomeFeedP
         <Reveal className="flex flex-wrap items-center justify-between gap-6 border border-line p-8 sm:p-10">
           <div>
             <p className="eyebrow">Free tool</p>
-            <h2 className="mt-2 text-3xl font-light">Does your writing look AI-generated?</h2>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-light">Does your writing look AI-generated?</h2>
             <p className="mt-2 max-w-2xl leading-relaxed text-ink-soft">
               Paste an essay, assignment or article and see which passages show the obvious signs of AI writing, and
               why. No account, and nothing you paste is uploaded.
@@ -131,7 +131,7 @@ export default function Home({ searchParams }: { searchParams: Promise<HomeFeedP
 
       <section className="mx-auto max-w-7xl px-4 pt-24 sm:px-8">
         <Reveal className="mb-10 flex items-end justify-between gap-4">
-          <h2 className="text-4xl font-light">Recently shared</h2>
+          <h2 className="text-[28px] sm:text-4xl font-light">Recently shared</h2>
           <Link href="/explore" className="text-[13px] font-semibold uppercase tracking-[0.08em] hover:opacity-60">
             See everything
           </Link>
@@ -143,7 +143,7 @@ export default function Home({ searchParams }: { searchParams: Promise<HomeFeedP
 
       <section className="mx-auto max-w-7xl px-4 pt-24 sm:px-8">
         <Reveal>
-          <h2 className="text-4xl font-light">Browse by craft</h2>
+          <h2 className="text-[28px] sm:text-4xl font-light">Browse by craft</h2>
         </Reveal>
         <Suspense fallback={<div className="mt-10 h-48 animate-pulse border border-line" />}>
           <Crafts />
@@ -155,7 +155,7 @@ export default function Home({ searchParams }: { searchParams: Promise<HomeFeedP
         <Reveal className="flex flex-wrap items-center justify-between gap-6 border border-line p-8 sm:p-10">
           <div>
             <p className="eyebrow">Mend, don&apos;t replace</p>
-            <h2 className="mt-2 text-3xl font-light">Fix it before you throw it out.</h2>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-light">Fix it before you throw it out.</h2>
             <p className="mt-2 max-w-2xl leading-relaxed text-ink-soft">
               Clothes can be patched, knives sharpened, watches serviced, bikes and cars kept running for years. A repair
               is human work too, so share yours: the before, the after and how you did it.
@@ -177,7 +177,7 @@ export default function Home({ searchParams }: { searchParams: Promise<HomeFeedP
         <Reveal className="grid gap-12 bg-ink p-10 text-white sm:p-16 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">Honest by design</p>
-            <h2 className="mt-4 text-4xl font-light sm:text-5xl">See the sources. Understand the limits.</h2>
+            <h2 className="mt-4 text-[28px] font-light sm:text-5xl">See the sources. Understand the limits.</h2>
             <p className="mt-6 max-w-lg leading-relaxed text-white/75">
               No detector can prove who made something. They get fooled, and they wrongly flag real people. So we never
               call anyone guilty on a scan alone. We show our working, explain the limits, and send disagreements to a
@@ -253,7 +253,7 @@ async function Featured() {
     <section className="mx-auto max-w-7xl px-4 pt-24 sm:px-8">
       <Reveal className="mb-10">
         <p className="eyebrow">Picked by us</p>
-        <h2 className="mt-2 text-4xl font-light">Featured</h2>
+        <h2 className="mt-2 text-[28px] sm:text-4xl font-light">Featured</h2>
       </Reveal>
       <FeedGrid items={items} reveal />
     </section>
@@ -271,7 +271,7 @@ async function Following() {
   return (
     <section className="mx-auto max-w-7xl px-4 pt-24 sm:px-8">
       <Reveal className="mb-10 flex items-end justify-between gap-4">
-        <h2 className="text-4xl font-light">From people you follow</h2>
+        <h2 className="text-[28px] sm:text-4xl font-light">From people you follow</h2>
         <Link href="/journal?tab=following" className="text-[13px] font-semibold uppercase tracking-[0.08em] hover:opacity-60">
           See more
         </Link>

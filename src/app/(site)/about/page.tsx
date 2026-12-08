@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 function H2({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
     <Reveal className="mt-14">
-      <h2 id={id} className="scroll-mt-8 text-3xl font-light">
+      <h2 id={id} className="scroll-mt-8 text-2xl sm:text-3xl font-light">
         {children}
       </h2>
     </Reveal>
@@ -58,7 +58,7 @@ export default function AboutPage() {
   const base = siteUrl();
   const founderUrl = `${base}/u/${SITE.founderHandle}`;
   return (
-    <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+    <article className="mx-auto max-w-3xl px-4 py-7 sm:px-6 sm:py-14">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -71,7 +71,7 @@ export default function AboutPage() {
       />
 
       <p className="eyebrow intro-rise">About</p>
-      <h1 className="intro-rise mt-2 text-4xl font-light leading-tight sm:text-5xl" style={d(80)}>
+      <h1 className="intro-rise mt-2 text-[28px] font-light leading-tight sm:text-5xl" style={d(80)}>
         Work made by people. See how it was made.
       </h1>
       <p className="intro-rise mt-5 text-lg leading-relaxed text-ink-soft" style={d(180)}>

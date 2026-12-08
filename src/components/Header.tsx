@@ -53,7 +53,7 @@ async function UserMenu() {
     return (
       <div className="flex items-center gap-3.5 whitespace-nowrap sm:gap-6">
         <HideOnPath path="/login">
-          <Link href="/login" className="text-[13px] font-semibold uppercase tracking-[0.08em] hover:opacity-60">
+          <Link href="/login" className="text-[13px] font-semibold uppercase tracking-[0.08em] hover:opacity-60 max-md:text-[15px] max-md:normal-case max-md:tracking-normal">
             Log in
           </Link>
         </HideOnPath>
@@ -84,7 +84,7 @@ async function UserMenu() {
             {/* A light outlined pill on phones, so the feed stays the loudest thing on screen. */}
             <Link
               href="/sell"
-              className="inline-flex h-9 items-center rounded-full border-[1.5px] border-ink px-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-ink transition-[scale] duration-150 ease-out active:scale-[0.97] md:hidden"
+              className="inline-flex h-9 items-center rounded-full border-[1.5px] border-ink px-3.5 text-[13px] font-bold uppercase tracking-[0.06em] max-md:text-sm max-md:font-semibold max-md:normal-case max-md:tracking-normal text-ink transition-[scale] duration-150 ease-out active:scale-[0.97] md:hidden"
             >
               Sell
             </Link>

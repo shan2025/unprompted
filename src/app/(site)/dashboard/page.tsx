@@ -43,7 +43,7 @@ const STAT_COLUMNS: Record<number, string> = {
 
 export default function DashboardPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-12">
       <Suspense fallback={<div className="card h-96 animate-pulse" />}>
         <Dashboard />
       </Suspense>
@@ -99,7 +99,7 @@ async function Dashboard() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="intro-rise text-4xl font-light">Hi, {user.name.split(" ")[0]}</h1>
+          <h1 className="intro-rise text-[28px] sm:text-4xl font-light">Hi, {user.name.split(" ")[0]}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-ink-soft">
             <Link href={`/u/${user.handle}`} className="link">
               View your public profile
@@ -120,8 +120,9 @@ async function Dashboard() {
       </div>
 
       <DraftList userId={user.id} />
+      {/* Two to a row on phones; with an odd count, the first card (views, with its chart) takes a whole row. */}
       {statCards.length > 0 && (
-        <div className={`mt-8 grid gap-4 sm:grid-cols-2 ${STAT_COLUMNS[statCards.length] ?? "lg:grid-cols-3"}`}>{statCards}</div>
+        <div className={`mt-6 grid grid-cols-2 gap-2 sm:mt-8 sm:gap-4 ${statCards.length % 2 ? "max-sm:[&>:first-child]:col-span-2" : ""} ${STAT_COLUMNS[statCards.length] ?? "lg:grid-cols-3"}`}>{statCards}</div>
       )}
 
       {data.waiting.length > 0 && (
@@ -337,7 +338,31 @@ async function Dashboard() {
                 New listing
               </Link>
             </div>
-            <div className="card mt-4 overflow-x-auto no-scrollbar">
+            {/* Phones get one row per listing instead of a table that runs off the screen. */}
+            <ul className="mt-3 divide-y divide-line border-y border-line sm:hidden">
+              {data.listings.map((l) => (
+                <li key={l.id} className="py-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <Link href={`/listing/${l.slug}`} className="min-w-0 font-semibold leading-snug hover:text-accent">
+                      {l.title}
+                    </Link>
+                    <span className="shrink-0 font-medium">{formatPrice(l.priceCents, l.currency)}</span>
+                  </div>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
+                    <span className={`font-semibold ${STATUS[l.status]?.tone}`}>{STATUS[l.status]?.label ?? l.status}</span>
+                    {l.left !== null && <span>{l.left ? `${l.left} left` : "Sold out"}</span>}
+                    <AiPill percent={l.aiPercent} tier={l.tier} />
+                    <span>{l.sales} {l.sales === 1 ? "sale" : "sales"}</span>
+                    <span>{formatDate(l.createdAt)}</span>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-3">
+                    <Link href={`/listing/${l.slug}/edit`} className="link text-sm">Edit or revise</Link>
+                    {["published", "in_review"].includes(l.status) && <WithdrawListing slug={l.slug} />}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="card mt-4 overflow-x-auto no-scrollbar max-sm:hidden">
               <table className="w-full min-w-[560px] text-left text-sm">
                 <thead className="border-b border-line text-xs uppercase tracking-wider text-muted">
                   <tr>
@@ -534,12 +559,12 @@ function Stat({
   const delay = index * 90;
   return (
     <div
-      className="intro-rise card flex justify-between gap-4 p-5 [&>:last-child:not(:first-child)]:self-end"
+      className="intro-rise card flex justify-between gap-4 p-3.5 max-sm:rounded-lg sm:p-5 [&>:last-child:not(:first-child)]:self-end"
       style={{ "--d": `${delay}ms` } as React.CSSProperties}
     >
       <div>
         <span className="eyebrow">{label}</span>
-        <span className="mt-1 block font-display text-3xl font-light tabular-nums">
+        <span className="mt-1 block font-display text-2xl font-light tabular-nums sm:text-3xl">
           <CountUp to={value} delay={delay + 250} format={money ? "money" : "number"} currency={money} />
         </span>
         {extra.length > 0 && <span className="mt-0.5 block text-sm text-ink-soft tabular-nums">+ {extra.join(" + ")}</span>}

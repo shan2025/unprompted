@@ -325,7 +325,7 @@ export function ProfileForm({
                 <input
                   id="handle"
                   name="handle"
-                  className="min-w-0 flex-1 bg-transparent py-1.5 text-[15px] font-semibold text-ink focus:outline-none"
+                  className="min-w-0 flex-1 bg-transparent py-1.5 text-base font-semibold sm:text-[15px] text-ink focus:outline-none"
                   value={handle}
                   onChange={(e) => setHandle(cleanHandle(e.target.value))}
                   minLength={HANDLE_MIN}
