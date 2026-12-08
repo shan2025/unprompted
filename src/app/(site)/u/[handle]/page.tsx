@@ -6,7 +6,6 @@ import { Avatar } from "@/components/Avatar";
 import { CopyLink } from "@/components/CopyLink";
 import { GridSkeleton } from "@/components/ListingCard";
 import { BagIcon, GridIcon, GridTile } from "@/components/GridTile";
-import { PostOwnerMenu } from "@/components/PostOwnerMenu";
 import { BookmarkIcon } from "@/components/SaveButton";
 import { listSaved } from "@/lib/saves";
 import { SiteIcon } from "@/components/SiteIcon";
@@ -278,10 +277,8 @@ async function Creator({ params, searchParams }: Props) {
         ) : showing === "journal" ? (
           <div className="grid grid-cols-3 gap-0.5">
             {posts.map((p, i) => (
-              <div key={p.id} className="relative">
-                <GridTile href={`/journal/${p.slug}`} slug={p.slug} title={p.title} category={p.category} coverFile={p.coverFile} coverTheme={p.coverTheme} coverPattern={p.coverPattern} videoUrl={p.videoUrl} views={p.views} eager={i < 6} />
-                {isSelf && <PostOwnerMenu slug={p.slug} title={p.title} returnTo={`/u/${creator.handle}`} />}
-              </div>
+              // No menu on the tiles, as in phone apps: the post page has Edit and Delete for its author.
+              <GridTile key={p.id} href={`/journal/${p.slug}`} slug={p.slug} title={p.title} category={p.category} coverFile={p.coverFile} coverTheme={p.coverTheme} coverPattern={p.coverPattern} videoUrl={p.videoUrl} views={p.views} eager={i < 6} />
             ))}
             {isSelf && <ShareSlot first={!shares} />}
           </div>

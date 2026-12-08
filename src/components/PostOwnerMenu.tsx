@@ -36,7 +36,7 @@ export function PostOwnerMenu({ slug, title, returnTo }: { slug: string; title: 
     } catch {}
   }
 
-  const item = "block w-full px-4 py-2.5 text-left text-sm hover:bg-field";
+  const item = "block w-full px-4 py-3.5 text-left text-base hover:bg-field sm:py-2.5 sm:text-sm";
 
   return (
     <div ref={ref} className="absolute right-3 top-3 z-10">
@@ -58,7 +58,11 @@ export function PostOwnerMenu({ slug, title, returnTo }: { slug: string; title: 
         </svg>
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 mt-2 w-56 overflow-hidden rounded-xl border border-line bg-card py-1 shadow-lg">
+        // Phones get a sheet from the bottom of the screen, full width, so it can never
+        // hang off the edge of a narrow card. Wider screens keep the dropdown.
+        <>
+        <div aria-hidden className="fixed inset-0 z-40 bg-black/30 sm:hidden" onClick={() => { setOpen(false); setConfirming(false); }} />
+        <div role="menu" className="z-50 overflow-hidden border-line bg-card py-1 shadow-lg max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:rounded-t-2xl max-sm:border-t max-sm:pb-[calc(env(safe-area-inset-bottom)+0.5rem)] sm:absolute sm:right-0 sm:mt-2 sm:w-56 sm:rounded-xl sm:border">
           {!confirming ? (
             <>
               <Link role="menuitem" href={`/journal/${slug}/edit`} className={item}>
@@ -87,6 +91,7 @@ export function PostOwnerMenu({ slug, title, returnTo }: { slug: string; title: 
             </form>
           )}
         </div>
+        </>
       )}
     </div>
   );
