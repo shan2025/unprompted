@@ -184,8 +184,10 @@ Never caption this "check if you'll pass Turnitin" or "beat AI detectors" (outre
 
 The launch posts explain Unprompters. This series gives people a reason to follow, save and share: short ideas about making things, from history, philosophy and psychology. It comes in two formats that alternate on the grid, so it reads as a checkerboard:
 
-- **Idea cards** (`ideas-<name>-1…4.png`): a pastel card with a black pictogram, a rule, one bold word and a serif title. Each opens a four-slide carousel: the idea, a quote, and what it means today.
-- **Concept diagrams** (`effect-<name>.png`): a cream page with a bold lowercase title, an "aka" line, a stick-figure diagram, a short explanation and its source.
+- **Idea cards** (`ideas-<name>-1…4.png`): a framed, numbered card in a tint of one of the site's score colours, with a left-aligned serif title, who and when, and a black pictogram standing on a ground line. Each opens a four-slide carousel: the idea, a quote, and what it means today.
+- **Concept diagrams** (`effect-<name>.png`): a framed sheet of graph paper with a light title, a question in serif italic, a stick-figure diagram in a white panel, a short explanation and its source.
+
+Every post in the series carries "Ideas on making" and a catalogue number (No. 01, No. 02…), so the series is recognisably ours. Keep new ones in this design rather than copying another account's layout.
 
 **Grid:** post them in this order, so the newest-first grid ends up as the checkerboard below. Post one or two a week, between the launch posts and spotlights.
 
@@ -210,7 +212,7 @@ The generation effect is a spare to post whenever a week is quiet.
 >
 > #johnruskin #craftsmanship #handmade #wabisabi #humanmade
 
-*Alt text: A black pictogram of a mason carving a column with a mallet and chisel, above the words "Ruskin: Why Flaws Are Human".*
+*Alt text: A black pictogram of a mason carving a column with a mallet and chisel, under the title "Why Flaws Are Human" and the line "John Ruskin, 1853".*
 
 **Kintsugi: Mended, Not Hidden**
 > Kintsugi, "golden joinery", mends broken pottery with lacquer dusted with gold. The crack becomes the most beautiful part of the bowl.
@@ -219,7 +221,7 @@ The generation effect is a spare to post whenever a week is quiet.
 >
 > #kintsugi #visiblemending #repairdontreplace #mending #ceramics
 
-*Alt text: A black bowl with gold lines running through its cracks, above the words "Kintsugi: Mended, Not Hidden".*
+*Alt text: A black bowl with gold lines running through its cracks, under the title "Mended, Not Hidden".*
 
 **Benjamin: The Aura of the Original**
 > In 1935, Walter Benjamin wrote that even a perfect copy of a painting is missing something: the original's presence in a time and a place. He called it the aura.
@@ -228,7 +230,7 @@ The generation effect is a spare to post whenever a week is quiet.
 >
 > #walterbenjamin #arthistory #philosophy #originalart #humanmade
 
-*Alt text: A pictogram of a person pointing at a framed picture of mountains, next to a pile of smaller copies, above the words "Benjamin: The Aura of the Original".*
+*Alt text: A pictogram of a person pointing at a framed picture of mountains, next to a pile of smaller copies, under the title "The Aura of the Original" and the line "Walter Benjamin, 1935".*
 
 **Sennett: Making Is Thinking**
 > The sociologist Richard Sennett argues that making is thinking: the hand and the head learn together, slowly, through practice.
@@ -237,7 +239,7 @@ The generation effect is a spare to post whenever a week is quiet.
 >
 > #richardsennett #thecraftsman #craft #creativeprocess #pottery
 
-*Alt text: A pictogram of a person on a stool shaping a pot on a potter's wheel, above the words "Sennett: Making Is Thinking".*
+*Alt text: A pictogram of a person on a stool shaping a pot on a potter's wheel, under the title "Making Is Thinking" and the line "Richard Sennett, 2008".*
 
 **Morris: Useful or Beautiful**
 > "Have nothing in your houses that you do not know to be useful, or believe to be beautiful." William Morris, 1880.
@@ -246,7 +248,7 @@ The generation effect is a spare to post whenever a week is quiet.
 >
 > #williammorris #artsandcrafts #slowliving #handmade #buylessbuybetter
 
-*Alt text: A pictogram of a ladder-back chair next to a vase of flowers, above the words "Morris: Useful or Beautiful".*
+*Alt text: A pictogram of a ladder-back chair next to a vase of flowers, under the title "Useful or Beautiful" and the line "William Morris, 1880".*
 
 **The effort heuristic**
 > Why does a poem seem better when you know it took far longer to write? We judge quality partly by the effort we think went into something. (Kruger and colleagues, 2004.)

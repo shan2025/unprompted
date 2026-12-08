@@ -1,9 +1,11 @@
 // Two post formats for docs/brand/instagram/render.mjs:
 //
-// 1. "Ideas on making": pastel cards with a black pictogram, a rule, a short
-//    label and a serif title. Each opens a 4-slide carousel.
-// 2. Concept diagrams: a cream page with a bold lowercase title, an "aka"
-//    line, a stick-figure diagram and a short explanation with its source.
+// 1. Idea cards: a framed, numbered card in a tint of one of the site's score
+//    colours, with a left-aligned serif title and a black pictogram standing
+//    on a ground line. Each opens a 4-slide carousel.
+// 2. Concept diagrams: a framed sheet of graph paper with a light title, a
+//    question in serif italic, a stick-figure diagram in a white panel, and a
+//    short explanation with its source.
 //
 // The pictograms are drawn here in SVG, so there are no image files to keep.
 // Every fact and quote names its source; look each one up before it goes
@@ -12,13 +14,15 @@
 const INK = "#111111";
 const GOLD = "#c49a2c";
 const GREY = "#6b6b6b";
+// Muted tints of the site's score colours (src/app/globals.css), so the
+// series looks like Unprompters rather than a generic pastel set.
 const BG = {
-  green: "#d6ebc8",
-  blue: "#cfe1f6",
-  yellow: "#f9e7ab",
-  peach: "#f7d9c6",
-  lilac: "#e3d9f0",
-  cream: "#fcf4ea",
+  green: "#dfe8d9", // --human
+  blue: "#d8e5ea", // --led
+  amber: "#eee2c9", // --assist
+  red: "#f0dbd5", // --heavy
+  stone: "#e7e3da",
+  paper: "#f6f5f0",
 };
 
 // ---------- pictogram parts (viewBox 0 0 240 200) ----------
@@ -113,7 +117,7 @@ const CARDS = [
   {
     slug: "ruskin",
     bg: BG.green,
-    label: "Ruskin",
+    who: "John Ruskin · 1853",
     title: "Why Flaws<br>Are Human",
     slides: [
       {
@@ -133,8 +137,8 @@ const CARDS = [
   },
   {
     slug: "kintsugi",
-    bg: BG.yellow,
-    label: "Kintsugi",
+    bg: BG.amber,
+    who: "Kintsugi · Japan",
     title: "Mended,<br>Not Hidden",
     slides: [
       {
@@ -153,7 +157,7 @@ const CARDS = [
   {
     slug: "benjamin",
     bg: BG.blue,
-    label: "Benjamin",
+    who: "Walter Benjamin · 1935",
     title: "The Aura of<br>the Original",
     slides: [
       {
@@ -173,8 +177,8 @@ const CARDS = [
   },
   {
     slug: "sennett",
-    bg: BG.peach,
-    label: "Sennett",
+    bg: BG.red,
+    who: "Richard Sennett · 2008",
     title: "Making Is<br>Thinking",
     slides: [
       {
@@ -192,8 +196,8 @@ const CARDS = [
   },
   {
     slug: "morris",
-    bg: BG.lilac,
-    label: "Morris",
+    bg: BG.stone,
+    who: "William Morris · 1880",
     title: "Useful or<br>Beautiful",
     slides: [
       {
@@ -213,50 +217,56 @@ const CARDS = [
 ];
 
 const CARD_CSS = `
-.icard { position: relative; width: 1080px; height: 1350px; color: ${INK}; text-align: center; }
-.pic { position: absolute; left: 50%; transform: translateX(-50%); }
-.rule { position: absolute; left: 130px; right: 130px; border-top: 2px solid rgb(17 17 17 / .55); }
-.label { position: absolute; left: 0; right: 0; font-weight: 700; font-size: 46px; letter-spacing: .03em; text-transform: uppercase; }
+.icard { position: relative; width: 1080px; height: 1350px; color: ${INK}; text-align: left; }
+.frame { position: absolute; inset: 44px; border: 2px solid ${INK}; }
+.ctop { position: absolute; left: 92px; right: 92px; top: 92px; display: flex; justify-content: space-between;
+  font-size: 22px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
 .serif { font-family: Caslon, Georgia, serif; font-weight: 400; }
-.ctitle { position: absolute; left: 60px; right: 60px; font-size: 88px; line-height: 1.14; }
-.cfoot { position: absolute; left: 0; right: 0; bottom: 64px; display: flex; justify-content: center; align-items: center; gap: 14px;
-  font-size: 20px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
-.inner { position: absolute; left: 110px; right: 110px; top: 400px; bottom: 200px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-.kicker { font-weight: 700; font-size: 30px; letter-spacing: .08em; text-transform: uppercase; }
-.text { font-size: 54px; line-height: 1.32; margin-top: 40px; }
-.text.more { font-size: 44px; margin-top: 36px; color: rgb(17 17 17 / .75); }
-.q { font-size: 200px; line-height: .6; height: 90px; }
-.quote { font-style: italic; font-size: 60px; line-height: 1.3; }
-.src { margin-top: 48px; font-size: 26px; line-height: 1.5; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-.src i { font-family: Caslon, Georgia, serif; font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 32px; }
+.ctitle { position: absolute; left: 92px; right: 92px; top: 176px; font-size: 116px; line-height: 1.02; letter-spacing: -.015em; }
+.cwho { position: absolute; left: 92px; top: 440px; font-size: 32px; font-weight: 500; }
+.pic { position: absolute; }
+.ground { position: absolute; left: 92px; right: 92px; bottom: 150px; border-top: 3px solid ${INK}; }
+.cfoot { position: absolute; left: 92px; right: 92px; bottom: 82px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 20px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.cfoot .b { display: inline-flex; align-items: center; gap: 14px; }
+.inner { position: absolute; left: 92px; right: 92px; top: 170px; }
+.kicker { font-weight: 600; font-size: 24px; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+.text { font-size: 58px; line-height: 1.26; margin-top: 36px; letter-spacing: -.005em; }
+.text.more { font-size: 44px; line-height: 1.32; margin-top: 36px; color: rgb(17 17 17 / .72); }
+.q { font-size: 220px; line-height: .7; height: 110px; }
+.quote { font-style: italic; font-size: 64px; line-height: 1.24; }
+.src { margin-top: 44px; font-size: 24px; line-height: 1.5; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.src i { font-family: Caslon, Georgia, serif; font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 30px; }
 `;
 
-function cardSlides(card, { page, mark }) {
-  const total = 1 + card.slides.length;
-  const foot = (n) =>
-    `<div class="cfoot">${mark(30)}Unprompters${n ? `<span style="margin-left:24px;opacity:.7">${n} / ${total}${n < total ? " →" : ""}</span>` : ""}</div>`;
-  const pic = PICTOGRAMS[card.slug](card.bg);
+// Numbered like a catalogue: cards first, then diagrams.
+const number = (i) => `No. ${String(i).padStart(2, "0")}`;
 
-  const cover = `<div class="icard" style="background:${card.bg}">
-    <div class="pic" style="top:130px;width:560px;height:467px">${pic}</div>
-    <div class="rule" style="top:690px"></div>
-    <div class="label" style="top:750px">${card.label}</div>
-    <div class="ctitle serif" style="top:836px">${card.title}</div>
-    ${foot(1)}</div>`;
+function cardSlides(card, no, { page, mark }) {
+  const total = 1 + card.slides.length;
+  const pic = PICTOGRAMS[card.slug](card.bg);
+  const frame = (n) => `<div class="frame"></div>
+    <div class="ctop"><span>Ideas on making</span><span>${number(no)}</span></div>
+    <div class="ground"></div>
+    <div class="cfoot"><span class="b">${mark(30)}Unprompters</span><span>${n} / ${total}${n < total ? " →" : ""}</span></div>`;
+
+  // The pictogram stands on the ground line, bottom right.
+  const cover = `<div class="icard" style="background:${card.bg}">${frame(1)}
+    <div class="ctitle serif">${card.title}</div>
+    <div class="cwho">${card.who}</div>
+    <div class="pic" style="right:110px;bottom:153px;width:620px;height:517px">${pic}</div></div>`;
 
   const inner = card.slides.map((s, i) => {
     let body;
     if (s.quote) body = `<div class="q serif">“</div><p class="quote serif">${s.quote}</p><p class="src">${s.source}</p>`;
-    else if (s.statement) body = `<p class="quote serif">${s.statement}</p>`;
+    else if (s.statement) body = `<p class="kicker">The idea</p><p class="quote serif" style="margin-top:40px">${s.statement}</p>`;
     else
       body = `<p class="kicker">${s.kicker}</p><p class="text serif">${s.text}</p>${s.more ? `<p class="text more serif">${s.more}</p>` : ""}${
-        s.kicker === "Today" ? `<p class="kicker" style="margin-top:72px;font-size:24px;opacity:.7">unprompters.com</p>` : ""
+        s.kicker === "Today" ? `<p class="kicker" style="margin-top:56px">unprompters.com</p>` : ""
       }`;
-    return `<div class="icard" style="background:${card.bg}">
-      <div class="pic" style="top:110px;width:260px;height:217px">${pic}</div>
-      <div class="rule" style="top:370px;left:420px;right:420px"></div>
+    return `<div class="icard" style="background:${card.bg}">${frame(i + 2)}
       <div class="inner">${body}</div>
-      ${foot(i + 2)}</div>`;
+      <div class="pic" style="right:110px;bottom:153px;width:240px;height:200px">${pic}</div></div>`;
   });
 
   return [cover, ...inner].map((html, i) => ({
@@ -299,8 +309,8 @@ const poem = (x, y, w, h) =>
 const DIAGRAMS = [
   {
     slug: "effort-heuristic",
-    title: "the effort heuristic",
-    aka: "aka. why a poem seems better if it took longer",
+    title: "The effort heuristic",
+    question: "Why does a poem seem better if it took longer?",
     diagram: `
       ${poem(130, 70, 200, 160)}${poem(570, 70, 200, 160)}
       ${label(230, 50, ["TOLD: IT TOOK A FEW HOURS"])}
@@ -318,8 +328,8 @@ const DIAGRAMS = [
   },
   {
     slug: "labor-illusion",
-    title: "the labor illusion",
-    aka: "aka. why we like to watch the work being done",
+    title: "The labor illusion",
+    question: "Why do we like watching the work being done?",
     diagram: `
       <rect x="120" y="60" width="220" height="170" fill="#fff" stroke="${INK}" stroke-width="3"/>
       ${limb([[195, 148], [222, 174], [268, 116]], 10)}
@@ -343,8 +353,8 @@ const DIAGRAMS = [
   },
   {
     slug: "taste-gap",
-    title: "the taste gap",
-    aka: "aka. why your early work disappoints you",
+    title: "The taste gap",
+    question: "Why does your early work disappoint you?",
     diagram: `
       ${arrow("M120 440 L120 30")}${arrow("M120 440 L840 440")}
       ${label(132, 34, ["QUALITY"], "start")}
@@ -363,8 +373,8 @@ const DIAGRAMS = [
   },
   {
     slug: "ikea-effect",
-    title: "the ikea effect",
-    aka: "aka. why you love the wonky shelf you built",
+    title: "The IKEA effect",
+    question: "Why do you love the wonky shelf you built?",
     diagram: `
       <rect x="70" y="300" width="170" height="110" fill="#fff" stroke="${INK}" stroke-width="3"/>
       <line x1="70" y1="330" x2="240" y2="330" stroke="${INK}" stroke-width="3"/>
@@ -389,8 +399,8 @@ const DIAGRAMS = [
   },
   {
     slug: "generation-effect",
-    title: "the generation effect",
-    aka: "aka. why you remember what you make yourself",
+    title: "The generation effect",
+    question: "Why do you remember what you make yourself?",
     diagram: `
       ${fig(230, 440)}
       <path d="M200 384 L230 376 L260 384 L260 404 L230 396 L200 404Z" fill="#fff" stroke="${INK}" stroke-width="3"/>
@@ -412,30 +422,39 @@ const DIAGRAMS = [
 ];
 
 const DIAGRAM_CSS = `
-.dg { position: relative; width: 1080px; height: 1350px; background: ${BG.cream}; color: ${INK}; text-align: center; }
-.dtitle { position: absolute; left: 40px; right: 40px; top: 120px; font-weight: 800; font-size: 82px; letter-spacing: -.035em; line-height: 1; }
-.daka { position: absolute; left: 120px; right: 120px; top: 222px; font-weight: 600; font-size: 34px; line-height: 1.35; color: ${GREY}; letter-spacing: -.01em; }
-.dsvg { position: absolute; left: 90px; top: 360px; width: 900px; height: 480px; }
-.dtext { position: absolute; left: 110px; right: 110px; top: 900px; font-weight: 700; font-size: 25px; line-height: 1.6; text-transform: uppercase; letter-spacing: .01em; }
-.dsrc { position: absolute; left: 0; right: 0; bottom: 140px; font-weight: 600; font-size: 20px; letter-spacing: .1em; text-transform: uppercase; color: ${GREY}; }
+.dg { position: relative; width: 1080px; height: 1350px; color: ${INK}; text-align: left;
+  background-color: ${BG.paper};
+  background-image: linear-gradient(rgb(17 17 17 / .055) 1.5px, transparent 1.5px), linear-gradient(90deg, rgb(17 17 17 / .055) 1.5px, transparent 1.5px);
+  background-size: 40px 40px; background-position: 44px 44px; }
+.dtitle { position: absolute; left: 92px; right: 92px; top: 164px; font-weight: 300; font-size: 92px; letter-spacing: -.025em; line-height: 1; }
+.dq { position: absolute; left: 92px; right: 92px; top: 282px; font-style: italic; font-size: 40px; line-height: 1.3; }
+.dpanel { position: absolute; left: 92px; right: 92px; top: 370px; height: 500px; background: #fff; border: 2px solid ${INK}; padding: 18px; }
+.dtext { position: absolute; left: 92px; right: 92px; top: 906px; font-weight: 400; font-size: 29px; line-height: 1.45; }
+.dsrc { position: absolute; left: 92px; right: 92px; bottom: 178px; font-weight: 600; font-size: 20px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
 `;
 
-function diagramPost(d, { page, mark }) {
+function diagramPost(d, no, { page, mark }) {
   return {
     name: `effect-${d.slug}`,
     html: page({
       body: `<style>${CARD_CSS}${DIAGRAM_CSS}</style><div class="dg">
+        <div class="frame"></div>
+        <div class="ctop"><span>Ideas on making</span><span>${number(no)}</span></div>
         <div class="dtitle">${d.title}</div>
-        <div class="daka">${d.aka}</div>
-        <div class="dsvg">${svg(ARROW_DEFS + d.diagram, "0 0 900 480")}</div>
+        <div class="dq serif">${d.question}</div>
+        <div class="dpanel">${svg(ARROW_DEFS + d.diagram, "0 0 900 480")}</div>
         <p class="dtext">${d.text}</p>
         <p class="dsrc">Source: ${d.source}</p>
-        <div class="cfoot">${mark(30)}Unprompters</div>
+        <div class="ground"></div>
+        <div class="cfoot"><span class="b">${mark(30)}Unprompters</span><span>unprompters.com</span></div>
       </div>`,
     }),
   };
 }
 
 export function ideaPosts(helpers) {
-  return [...CARDS.flatMap((c) => cardSlides(c, helpers)), ...DIAGRAMS.map((d) => diagramPost(d, helpers))];
+  return [
+    ...CARDS.flatMap((c, i) => cardSlides(c, i + 1, helpers)),
+    ...DIAGRAMS.map((d, i) => diagramPost(d, CARDS.length + i + 1, helpers)),
+  ];
 }
