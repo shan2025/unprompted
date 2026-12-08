@@ -45,7 +45,7 @@ import { deleteMyAccount } from "@/app/actions/account";
 import { clearLimits } from "@/lib/rate-limit";
 import { STAGES } from "@/lib/scoring";
 import { dispatchShipment } from "@/lib/fulfillment";
-import { settleCashfreeOrder } from "@/lib/checkout";
+import { settleOrder } from "@/lib/checkout";
 import { prepareShipment, fulfillmentVariants } from "@/lib/qikink";
 
 let creator = 0, other = 0;
@@ -111,8 +111,8 @@ describe.skipIf(!configured)("publishing against isolated PostgreSQL", () => {
       }));
       await dispatchShipment(p.id);
       expect(requests).toHaveLength(0);
-      await Promise.all([settleCashfreeOrder(p.providerOrderId), settleCashfreeOrder(p.providerOrderId)]);
-      await settleCashfreeOrder(p.providerOrderId);
+      await Promise.all([settleOrder(p.providerOrderId), settleOrder(p.providerOrderId)]);
+      await settleOrder(p.providerOrderId);
       expect(requests).toHaveLength(1);
       expect(requests[0]).toMatchObject({ order_number: `UNP${p.id}`, gateway: "Prepaid", total_order_value: "799.00", line_items: [{ sku: "TEE-BLU-M", quantity: "1" }] });
       expect((await db.select().from(schema.payments).where(eq(schema.payments.id, p.id)))[0]).toMatchObject({ fulfillment: "sent", shipment: null });
@@ -121,6 +121,40 @@ describe.skipIf(!configured)("publishing against isolated PostgreSQL", () => {
       await dispatchShipment(ambiguous.id);
       expect(requests).toHaveLength(2);
       expect((await db.select().from(schema.payments).where(eq(schema.payments.id, ambiguous.id)))[0].fulfillment).toBe("review");
+    } finally { vi.unstubAllEnvs(); vi.unstubAllGlobals(); }
+  });
+
+  it("unlocks a work once Razorpay reports its order paid, and only for the amount asked", async () => {
+    const fd = form("listing");
+    fd.set("title", "Razorpay drawing");
+    await expect(createListing(null, fd)).rejects.toThrow("REDIRECT:");
+    const [listing] = await db.select().from(schema.listings).where(eq(schema.listings.title, "Razorpay drawing"));
+    try {
+      vi.stubEnv("RAZORPAY_KEY_ID", "rzp_test_key");
+      vi.stubEnv("RAZORPAY_KEY_SECRET", "test");
+      const [p, short] = await db.insert(schema.payments).values([
+        { provider: "razorpay" as const, providerOrderId: "order_rzpTestPaid", listingId: listing.id, buyerId: other, currency: "INR", amountCents: 50000 },
+        { provider: "razorpay" as const, providerOrderId: "order_rzpTestShort", listingId: listing.id, buyerId: creator, currency: "INR", amountCents: 50000 },
+      ]).returning();
+      let paid = false;
+      vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => {
+        expect(new Headers(init.headers).get("authorization")).toBe(`Basic ${Buffer.from("rzp_test_key:test").toString("base64")}`);
+        if (url === "https://api.razorpay.com/v1/orders/order_rzpTestPaid") {
+          return Response.json({ id: "order_rzpTestPaid", amount: 50000, amount_paid: paid ? 50000 : 0, currency: "INR", status: paid ? "paid" : "attempted" });
+        }
+        if (url === "https://api.razorpay.com/v1/orders/order_rzpTestPaid/payments") return Response.json({ items: [{ status: "failed", created_at: 1 }] });
+        expect(url).toBe("https://api.razorpay.com/v1/orders/order_rzpTestShort");
+        return Response.json({ id: "order_rzpTestShort", amount: 100, amount_paid: 100, currency: "INR", status: "paid" });
+      }));
+      // A declined attempt leaves the order open for another try.
+      expect(await settleOrder(p.providerOrderId)).toMatchObject({ outcome: "failed" });
+      expect((await db.select().from(schema.payments).where(eq(schema.payments.id, p.id)))[0].status).toBe("created");
+      paid = true;
+      expect(await settleOrder(p.providerOrderId)).toMatchObject({ slug: listing.slug, outcome: "paid" });
+      expect(await settleOrder(p.providerOrderId)).toMatchObject({ outcome: "paid" });
+      const orders = await db.select().from(schema.orders).where(and(eq(schema.orders.listingId, listing.id), eq(schema.orders.buyerId, other)));
+      expect(orders).toMatchObject([{ status: "paid", paymentReference: "order_rzpTestPaid", amountCents: 50000 }]);
+      expect(await settleOrder(short.providerOrderId)).toMatchObject({ outcome: "refund_due" });
     } finally { vi.unstubAllEnvs(); vi.unstubAllGlobals(); }
   });
 
@@ -154,8 +188,8 @@ describe.skipIf(!configured)("publishing against isolated PostgreSQL", () => {
         created.push(JSON.parse(String(init.body)));
         return Response.json({ order_id: 456 });
       }));
-      expect(await settleCashfreeOrder(again.providerOrderId)).toMatchObject({ outcome: "paid" });
-      expect(await settleCashfreeOrder(double.providerOrderId)).toMatchObject({ outcome: "refund_due" });
+      expect(await settleOrder(again.providerOrderId)).toMatchObject({ outcome: "paid" });
+      expect(await settleOrder(double.providerOrderId)).toMatchObject({ outcome: "refund_due" });
       expect(created).toEqual([expect.objectContaining({ order_number: `UNP${again.id}`, line_items: [expect.objectContaining({ sku: "TEE-BLK-L" })] })]);
       const [order] = await db.select().from(schema.orders).where(eq(schema.orders.listingId, listing.id));
       expect(order).toMatchObject({ status: "paid", paymentReference: "test-repeat-first" });

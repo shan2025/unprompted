@@ -5,7 +5,8 @@ import { and, eq, gt, inArray, ne } from "drizzle-orm";
 import { headers } from "next/headers";
 import { getCurrentUser } from "@/lib/auth";
 import { cashfreeMode, createCashfreeOrder, type CashfreeMode } from "@/lib/cashfree";
-import { CHECKOUT_MINUTES, usesCashfree } from "@/lib/checkout";
+import { activeGateway, CHECKOUT_MINUTES, usesGateway } from "@/lib/checkout";
+import { createRazorpayOrder, razorpayKeyId } from "@/lib/razorpay";
 import { COMPLETED_ORDERS, getStock } from "@/lib/data";
 import { db, schema } from "@/lib/db";
 import { siteUrl } from "@/lib/format";
@@ -17,17 +18,33 @@ import { fulfillmentVariants, prepareShipment, shipsThroughQikink } from "@/lib/
 
 const SHIPPING_UNAVAILABLE = "Shipping is unavailable for this item. Please try again later.";
 
+export type CheckoutSession =
+  | { provider: "cashfree"; id: string; mode: CashfreeMode }
+  | {
+    provider: "razorpay";
+    /** Unique per checkout, so the page opens each one once. */
+    id: string;
+    keyId: string;
+    amount: number;
+    currency: string;
+    title: string;
+    prefill: { name: string; email: string; contact: string };
+    timeoutSeconds: number;
+  };
+
 export type CheckoutState =
   | { message?: string; needsPhone?: boolean; session?: undefined }
-  | { session: { id: string; mode: CashfreeMode }; message?: undefined; needsPhone?: undefined }
+  | { session: CheckoutSession; message?: undefined; needsPhone?: undefined }
   | null;
 
-/** Opens a Cashfree checkout for one of the company's listings. The page then hands the buyer to Cashfree. */
+/** Opens a gateway checkout for one of the company's listings. The page then hands the buyer to the gateway. */
 export async function startCheckout(_prev: CheckoutState, fd: FormData): Promise<CheckoutState> {
   const user = await getCurrentUser();
   if (!user) return { message: "Your session expired. Log in again." };
 
-  // Cashfree needs a phone number for every order.
+  const provider = activeGateway();
+  if (!provider) return { message: "This listing isn't available to buy." };
+  // Both gateways want a phone number for every order.
   const typed = String(fd.get("phone") ?? "").trim();
   const phone = typed ? parsePhone(typed) : user.phone;
   if (!phone) return { needsPhone: true, message: typed ? "Enter a valid mobile number, with the country code if it's outside India." : undefined };
@@ -42,7 +59,7 @@ export async function startCheckout(_prev: CheckoutState, fd: FormData): Promise
 
   const prepared = await db.transaction(async (tx) => {
     const [listing] = await tx.select().from(schema.listings).where(eq(schema.listings.slug, slug)).limit(1).for("update");
-    if (!listing || listing.status !== "published" || listing.creatorId === user.id || !usesCashfree(listing)) {
+    if (!listing || listing.status !== "published" || listing.creatorId === user.id || !usesGateway(listing)) {
       return { message: "This listing isn't available to buy." };
     }
     let variants: Map<string, string>;
@@ -83,7 +100,7 @@ export async function startCheckout(_prev: CheckoutState, fd: FormData): Promise
     const shipment = variants.size ? prepareShipment(variants, fd, phone, user.email, listing.currency) : null;
     if (typeof shipment === "string") return { message: shipment };
     await tx.insert(schema.payments).values({
-      provider: "cashfree", providerOrderId: orderId, listingId: listing.id, buyerId: user.id,
+      provider, providerOrderId: orderId, listingId: listing.id, buyerId: user.id,
       amountCents: listing.priceCents, currency: listing.currency,
       shipment, fulfillment: shipment ? "waiting" : null,
     });
@@ -98,7 +115,18 @@ export async function startCheckout(_prev: CheckoutState, fd: FormData): Promise
   const origin = (await headers()).get("origin");
   const returnBase = origin && /^https?:\/\/[^/]+$/.test(origin) ? origin : site;
   try {
-    const order = await createCashfreeOrder({
+    let session: CheckoutSession;
+    if (provider === "razorpay") {
+      const order = await createRazorpayOrder({ receipt: orderId, amountCents: listing.priceCents, currency: listing.currency, note: listing.title });
+      // Razorpay names the order itself. From here on, its ID is the one we look up.
+      await db.update(schema.payments).set({ providerOrderId: order.id }).where(eq(schema.payments.providerOrderId, orderId));
+      session = {
+        provider, id: order.id, keyId: razorpayKeyId(), amount: order.amount, currency: order.currency, title: listing.title,
+        prefill: { name: user.name, email: user.email ?? "", contact: phone },
+        timeoutSeconds: CHECKOUT_MINUTES * 60,
+      };
+    } else {
+      const order = await createCashfreeOrder({
       orderId,
       amountCents: listing.priceCents,
       currency: listing.currency,
@@ -107,16 +135,18 @@ export async function startCheckout(_prev: CheckoutState, fd: FormData): Promise
       notifyUrl: site.startsWith("https://") ? `${site}/api/payments/cashfree/webhook` : null,
       note: listing.title,
       expiresAt,
-    });
+      });
+      session = { provider, id: order.payment_session_id, mode: cashfreeMode() };
+    }
     track(user, "checkout_started", {
-      method: "cashfree",
+      method: provider,
       listing_id: listing.id,
       category: listing.category,
       amount: listing.priceCents / 100,
       currency: listing.currency,
       merch: Boolean(shipsThroughQikink(listing)),
     });
-    return { session: { id: order.payment_session_id, mode: cashfreeMode() } };
+    return { session };
   } catch (error) {
     await db.update(schema.payments).set({ status: "failed", fulfillment: null, shipment: null })
       .where(and(eq(schema.payments.providerOrderId, orderId), eq(schema.payments.status, "created")));

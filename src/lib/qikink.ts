@@ -1,5 +1,6 @@
 import "server-only";
 import { cashfreeMode } from "./cashfree";
+import { razorpayEnabled, razorpayMode } from "./razorpay";
 import { isCompanyOwner } from "./merch";
 import { productType } from "./product-types";
 
@@ -36,11 +37,17 @@ export function fulfillmentVariants(listing: Listing): Map<string, string> {
   return variants;
 }
 
+/** Qikink's environment has to match the payment gateway's, so test payments never print real orders. */
+function gatewayMode() {
+  if (razorpayEnabled()) return razorpayMode() === "live" ? "production" : "sandbox";
+  return cashfreeMode();
+}
+
 function settings() {
   const mode = process.env.QIKINK_ENV?.trim();
   const client = process.env.QIKINK_CLIENT_ID?.trim();
   const secret = process.env.QIKINK_CLIENT_SECRET?.trim();
-  if ((mode !== "sandbox" && mode !== "production") || cashfreeMode() !== mode || !client || !secret) return null;
+  if ((mode !== "sandbox" && mode !== "production") || gatewayMode() !== mode || !client || !secret) return null;
   return { mode, client, secret, base: mode === "production" ? "https://api.qikink.com" : "https://sandbox.qikink.com" } as const;
 }
 

@@ -64,7 +64,7 @@ All demo listings are labelled **DEMO**. The creators are fictional and the samp
 
 | Area | What's needed |
 | --- | --- |
-| Payments | Take payment on the platform, so sales don't rely on sellers confirming them by hand: Razorpay checkout, then Route (see `docs/GO-TO-MARKET.md`) |
+| Payments | Razorpay checkout works for the company's own listings in test mode. Next: live keys once the business is registered, then checkout for every seller and Route (see `docs/GO-TO-MARKET.md`) |
 | Detection | Add at least one commercial detector per medium via `src/lib/analysis/providers.ts` |
 | Provenance | Verify C2PA signatures (today we only detect that a manifest exists) |
 | File delivery | Deliverables are text or links; add secure file uploads and downloads |
@@ -172,9 +172,20 @@ Apply the new migration with `npm run db:migrate` before starting the updated ap
 
 Use the normal Sell form and choose a Merchandise product type. In Qikink My Products, prepare the print design and get the SKU for each purchasable size or colour. In the server environment, set `QIKINK_CATALOG` to JSON mapping the Unprompters listing slug to its variants, for example `{"company-tee":{"Black / M":"YOUR-QIKINK-SKU"}}`. Only the designated company owner's mapped listings use shipping checkout.
 
-Set `QIKINK_CLIENT_ID`, `QIKINK_CLIENT_SECRET` and `QIKINK_ENV` alongside the existing Cashfree credentials. Start with both providers in `sandbox` and use a product SKU available in that Qikink environment. For production, configure the production credentials and SKUs for both providers. Restart or redeploy after changing server settings.
+Set `QIKINK_CLIENT_ID`, `QIKINK_CLIENT_SECRET` and `QIKINK_ENV` alongside the payment gateway's credentials (Razorpay or Cashfree). Start with both in test mode (`QIKINK_ENV=sandbox` with Razorpay test keys or `CASHFREE_ENV=sandbox`) and use a product SKU available in that Qikink environment. For production, configure the production credentials and SKUs for both providers. Restart or redeploy after changing server settings.
 
-Checkout supports prepaid INR orders for one item delivered in India. Once Cashfree confirms the amount and currency, the app sends the order to Qikink using the reference `UNP<payment id>`. The owner's **Dashboard → My merch analytics → Recent Qikink orders** shows the handoff. For an uncertain submission, look up that exact reference in Qikink before retrying. A successful handoff records submission to Qikink, not shipment by a courier.
+Checkout supports prepaid INR orders for one item delivered in India. Once the gateway confirms the amount and currency, the app sends the order to Qikink using the reference `UNP<payment id>`. The owner's **Dashboard → My merch analytics → Recent Qikink orders** shows the handoff. For an uncertain submission, look up that exact reference in Qikink before retrying. A successful handoff records submission to Qikink, not shipment by a courier.
+
+### Razorpay checkout (test mode)
+
+The company owner's paid listings (`COMPANY_OWNER_USER_ID`) can be paid on the site through Razorpay. When `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` are set, Razorpay takes the place of Cashfree. Everyone else's listings keep using their own payment links.
+
+1. In the Razorpay dashboard, switch to **Test Mode** and create keys under **Account & Settings → API Keys**. Test keys start with `rzp_test_`, take test payments only, and the buy button says so.
+2. Set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` and restart.
+3. On a live (https) site, add a webhook at `<your site>/api/payments/razorpay/webhook` with the events `payment.captured`, `payment.failed` and `order.paid`, and set `RAZORPAY_WEBHOOK_SECRET` to its secret. Locally the checkout window's return is enough; the listing page also checks open orders again when the buyer comes back.
+4. Pay with one of Razorpay's [test cards or UPI IDs](https://razorpay.com/docs/payments/payments/test-card-details/).
+
+The server creates a Razorpay order, the checkout opens over the listing, and the order is settled by asking Razorpay's API (never by trusting the browser). A payment that arrives for the wrong amount, or for an exclusive listing someone else bought first, is marked "refund due" and emailed to the owner. Going live means swapping in `rzp_live_` keys once Razorpay has approved the account. Keep automatic capture on.
 
 ### Database regression checks
 

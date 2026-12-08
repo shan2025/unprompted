@@ -138,7 +138,7 @@ export function SellForm({ defaultCategory, defaultAi, listing, gatewayCheckout 
           </div>
 
           {gatewayCheckout ? (
-            <p className="hint" hidden={!paid}>Buyers pay through Cashfree checkout, so you don&apos;t need a payment link.</p>
+            <p className="hint" hidden={!paid}>Buyers pay through the site&apos;s checkout, so you don&apos;t need a payment link.</p>
           ) : (
             <div hidden={!paid}>
               <label htmlFor="paymentUrl" className="label">

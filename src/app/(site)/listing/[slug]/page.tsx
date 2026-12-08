@@ -15,11 +15,11 @@ import { EvidenceSource } from "@/components/EvidenceSource";
 import { FlagForm } from "@/components/FlagForm";
 import { JsonLd } from "@/components/JsonLd";
 import { PaymentLinkForm, StockForm } from "@/components/PaymentForms";
-import { CashfreeCheckout } from "@/components/CashfreeCheckout";
+import { GatewayCheckout } from "@/components/GatewayCheckout";
 import { fulfillmentVariants, shipsThroughQikink } from "@/lib/qikink";
 import { reportError } from "@/lib/report-error";
 import { fitsCart, inCart } from "@/lib/cart";
-import { recheckOpenPayments, usesCashfree } from "@/lib/checkout";
+import { checkoutLabel, recheckOpenPayments, usesGateway } from "@/lib/checkout";
 import { ScoreCard } from "@/components/Score";
 import { SegmentView } from "@/components/SegmentView";
 import { SubmitButton } from "@/components/SubmitButton";
@@ -81,9 +81,9 @@ async function ListingView({ params, searchParams }: Props) {
   // Company merchandise ships through Qikink and can be ordered again and again.
   const shipping = listing.priceCents > 0 && shipsThroughQikink(listing);
   const variants = shipping ? await shippingOptions(listing) : [];
-  // A buyer who paid through Cashfree but whose confirmation never arrived gets it checked now.
+  // A buyer who paid through the payment gateway but whose confirmation never arrived gets it checked now.
   let rechecked: Awaited<ReturnType<typeof recheckOpenPayments>> = null;
-  if (user && (shipping || (orderStatus !== "paid" && orderStatus !== "demo")) && usesCashfree(listing)) {
+  if (user && (shipping || (orderStatus !== "paid" && orderStatus !== "demo")) && usesGateway(listing)) {
     rechecked = await recheckOpenPayments(listing.id, user.id);
     if (rechecked) orderStatus = await getOrderStatus(listing.id, user.id);
   }
@@ -99,7 +99,7 @@ async function ListingView({ params, searchParams }: Props) {
     user ? isSaved(user.id, "listing", listing.id) : Promise.resolve(false),
   ]);
   const instantBuy = listing.priceCents === 0 || listing.isDemo;
-  const cashfree = usesCashfree(listing);
+  const gateway = usesGateway(listing);
   const physical = listing.license === "physical";
   // Null when the seller set no limit.
   const left = physical ? (await getStock(listing.id)).left : null;
@@ -141,9 +141,9 @@ async function ListingView({ params, searchParams }: Props) {
     </div>
   );
   // Company merchandise has its own "order another". A payment still being checked comes first.
-  const canReorder = listing.status === "published" && !soldOut && !instantBuy && !cashfree && next?.status !== "pending";
+  const canReorder = listing.status === "published" && !soldOut && !instantBuy && !gateway && next?.status !== "pending";
   const canSeeDeliverable = isOwner || purchased || isAdmin;
-  const showBuyBar = listing.status === "published" && !soldOut && !isOwner && (shipping ? cashfree && variants.length > 0 : !purchased && orderStatus !== "pending");
+  const showBuyBar = listing.status === "published" && !soldOut && !isOwner && (shipping ? gateway && variants.length > 0 : !purchased && orderStatus !== "pending");
   const { analysis } = listing;
   const evidence = listing.evidence;
   const photos = [...(listing.coverFile ? [listing.coverFile] : []), ...listing.gallery.map(photo => photo.file)];
@@ -171,8 +171,8 @@ async function ListingView({ params, searchParams }: Props) {
         {isOwner ? (
           <>
             <p className="rounded-lg bg-paper px-4 py-3 text-sm text-ink-soft">This is your listing. <Link href={`/listing/${listing.slug}/edit`} className="link">Edit or revise</Link></p>
-            {cashfree ? (
-              <p className="mt-3 text-sm text-muted">Buyers pay through Cashfree checkout, and sales appear in <Link href="/admin/merch" className="link">your merch analytics</Link>.</p>
+            {gateway ? (
+              <p className="mt-3 text-sm text-muted">Buyers pay through the site&apos;s checkout, and sales appear in <Link href="/admin/merch" className="link">your merch analytics</Link>.</p>
             ) : listing.priceCents > 0 && !listing.isDemo && <PaymentLinkForm slug={listing.slug} current={listing.paymentUrl} />}
             {physical && !listing.isDemo && <StockForm slug={listing.slug} left={left} />}
           </>
@@ -184,14 +184,14 @@ async function ListingView({ params, searchParams }: Props) {
               <p className="rounded-lg bg-paper px-4 py-3 text-sm text-ink-soft">This product is not currently for sale.</p>
             ) : soldOut ? (
               <SoldOut creatorName={creator.name} />
-            ) : !cashfree || !variants.length ? (
+            ) : !gateway || !variants.length ? (
               enquire(true)
             ) : !user ? (
               <Link href={`/login?next=${encodeURIComponent(`/listing/${listing.slug}`)}`} className="btn-accent block w-full py-3 text-center text-[15px]">
                 Log in to buy
               </Link>
             ) : (
-              <CashfreeCheckout slug={listing.slug} label={`${merchOrders.length ? "Order another" : "Pay"} · ${formatPrice(listing.priceCents, listing.currency)}`} askPhone={!user.phone?.startsWith("+91")} variants={variants} askEmail={!user.email} />
+              <GatewayCheckout slug={listing.slug} label={`${merchOrders.length ? "Order another" : "Pay"} · ${formatPrice(listing.priceCents, listing.currency)}`} askPhone={!user.phone?.startsWith("+91")} variants={variants} askEmail={!user.email} {...checkoutLabel()} />
             )}
           </div>
         ) : timelines ? (
@@ -223,13 +223,13 @@ async function ListingView({ params, searchParams }: Props) {
             </SubmitButton>
             {listing.priceCents > 0 && <p className="mt-2 text-center text-xs text-muted">Demo listing: no money changes hands.</p>}
           </form>
-        ) : cashfree ? (
+        ) : gateway ? (
           !user ? (
             <Link href={`/login?next=${encodeURIComponent(`/listing/${listing.slug}`)}`} className="btn-accent block w-full py-3 text-center text-[15px]">
               Log in to buy
             </Link>
           ) : (
-            <CashfreeCheckout slug={listing.slug} label={`Pay ${formatPrice(listing.priceCents, listing.currency)}`} askPhone={!user.phone} />
+            <GatewayCheckout slug={listing.slug} label={`Pay ${formatPrice(listing.priceCents, listing.currency)}`} askPhone={!user.phone} {...checkoutLabel()} />
           )
         ) : !listing.paymentUrl ? (
           enquire(physical)
