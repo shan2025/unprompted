@@ -2,6 +2,8 @@
 
 *Written 8 December 2026. The launch posts are ready to upload from [docs/brand/instagram/posts/](brand/instagram/posts/). Captions, the posting order and the weekly rhythm are below. Every claim follows the "what to promise" table in [OUTREACH-KIT.md](OUTREACH-KIT.md); check it again before writing anything new.*
 
+**Posting from a phone:** [INSTAGRAM-POSTS.md](INSTAGRAM-POSTS.md) lists every post in order, with its images, a caption and alt text you can copy, and step-by-step phone instructions. No laptop needed.
+
 **What the account is for:** sending people to the work on unprompters.com, and showing creators that this is a place where their process is the interesting part. It isn't a second home for the work, so posts point to the site ("link in bio"). The founder's personal account still sends the outreach DMs (the outreach kit explains why). This account is where those creators land when they check us out.
 
 **Before the first post:** the site needs real work on it (the outreach kit asks for 25–30 pieces from at least five people). Someone who taps "link in bio" and finds an empty feed won't come back.
