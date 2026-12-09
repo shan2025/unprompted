@@ -5,6 +5,7 @@ import { PRODUCTS } from "./product-types";
 import type { Sort } from "./sorts";
 import { hideDemo } from "./demo";
 import { isCompanyOwner } from "./merch";
+import { formatPhone, parsePhone } from "./phone";
 import { db, schema } from "./db";
 import { TIER_INFO, type Tier } from "./scoring";
 
@@ -178,6 +179,12 @@ export async function getListing(slug: string) {
 }
 
 /** Whether this seller can publish paid work without a payment link: the company, or anyone with a WhatsApp number for enquiries. */
+/** The seller's saved WhatsApp number, formatted for the sell form, or "". */
+export async function sellerWhatsapp(user: { id: number }) {
+  const [row] = await db.select({ whatsapp: users.whatsapp }).from(users).where(eq(users.id, user.id)).limit(1);
+  return row?.whatsapp ? formatPhone(row.whatsapp) : "";
+}
+
 export async function sellsByEnquiry(user: { id: number }) {
   if (isCompanyOwner(user)) return true;
   const [row] = await db.select({ whatsapp: users.whatsapp }).from(users).where(eq(users.id, user.id)).limit(1);
@@ -588,4 +595,20 @@ export async function marketStats() {
 
 export function tierLabel(tier: string) {
   return TIER_INFO[tier as Tier]?.label ?? tier;
+}
+
+export const WHATSAPP_HELP = "That WhatsApp number doesn't look right. Outside India, start with + and the country code.";
+
+/**
+ * Reads the sell form's WhatsApp field and saves a new number to the seller's profile,
+ * so buyers can enquire. An empty field leaves the saved number alone.
+ * Returns whether the seller can sell by enquiry, or an error for the field.
+ */
+export async function applyFormWhatsapp(user: { id: number }, fd: FormData, save: boolean): Promise<{ enquiry: boolean; error?: string }> {
+  const typed = String(fd.get("whatsapp") ?? "").trim();
+  if (!typed) return { enquiry: await sellsByEnquiry(user) };
+  const whatsapp = parsePhone(typed);
+  if (!whatsapp) return { enquiry: await sellsByEnquiry(user), error: WHATSAPP_HELP };
+  if (save) await db.update(users).set({ whatsapp }).where(eq(users.id, user.id));
+  return { enquiry: true };
 }
