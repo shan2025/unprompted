@@ -113,14 +113,12 @@ function page({ w = 1080, h = 1440, body }) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>:root{--w:${w}px;--h:${h}px}${CSS}</style></head><body>${body}</body></html>`;
 }
 
-/** A 3:4 slide with the brand in the corner and an optional "2 / 6" counter. */
-function slide({ theme = "light", inner, n, total, right, mainClass = "" }) {
-  const r = right ?? (n && total ? `${n} / ${total}` : "unprompters.com");
+/** A 3:4 slide with the brand in the corner. No slide numbers: Instagram shows its own dots. */
+function slide({ theme = "light", inner, right, mainClass = "" }) {
+  const r = right ?? "unprompters.com";
   return page({
     body: `<div class="slide ${theme}"><div class="main ${mainClass}">${inner}</div>
-      <div class="foot"><span class="brand">${mark(40)}Unprompters</span><span class="r">${r}${
-        n && total && n < total ? " &nbsp;→" : ""
-      }</span></div></div>`,
+      <div class="foot"><span class="brand">${mark(40)}Unprompters</span><span class="r">${r}</span></div></div>`,
   });
 }
 
@@ -406,7 +404,7 @@ function spotlightSlides(s) {
           <span class="chip" style="color:${tierColour(s.tier)};flex:none">${s.tier}</span>
         </div>
       </div>
-      <div class="foot" style="left:72px;right:72px;bottom:56px"><span class="brand">${mark(36)}Unprompters</span><span class="r">1 / ${total} &nbsp;→</span></div>
+      <div class="foot" style="left:72px;right:72px;bottom:56px"><span class="brand">${mark(36)}Unprompters</span><span class="r">unprompters.com</span></div>
     </div>`,
   });
   const steps = s.process.map((p, i) =>
@@ -414,7 +412,7 @@ function spotlightSlides(s) {
       body: `<div class="dark" style="position:relative;width:100%;height:100%">${picture(p.image, "Process image")}
         <div style="position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(transparent, rgb(0 0 0 / .78))"></div>
         <div style="position:absolute;left:72px;right:72px;bottom:150px"><p class="eyebrow">How it was made</p><p style="font-size:64px;font-weight:300;margin-top:16px">${p.label}</p></div>
-        <div class="foot" style="left:72px;right:72px;bottom:56px"><span class="brand">${mark(36)}Unprompters</span><span class="r">${i + 2} / ${total} &nbsp;→</span></div>
+        <div class="foot" style="left:72px;right:72px;bottom:56px"><span class="brand">${mark(36)}Unprompters</span><span class="r">unprompters.com</span></div>
       </div>`,
     }),
   );

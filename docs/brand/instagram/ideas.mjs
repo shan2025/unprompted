@@ -1,9 +1,9 @@
 // Two post formats for docs/brand/instagram/render.mjs:
 //
-// 1. Idea cards: a framed, numbered card in a deep version of one of the
+// 1. Idea cards: a card in a deep version of one of the
 //    site's score colours, drawn in cream, with a left-aligned serif title and a black pictogram standing
 //    on a ground line. Each opens a 4-slide carousel.
-// 2. Concept diagrams: a framed sheet of graph paper with a light title, a
+// 2. Concept diagrams: a sheet of graph paper with a light title, a
 //    question in serif italic, a stick-figure diagram in a white panel, and a
 //    short explanation with its source.
 //
@@ -249,7 +249,6 @@ const CARDS = [
 
 const CARD_CSS = `
 .icard { position: relative; width: 1080px; height: 1440px; color: ${CREAM}; text-align: left; }
-.frame { position: absolute; inset: 44px; border: 2px solid currentColor; opacity: .85; }
 .ctop { position: absolute; left: 92px; right: 92px; top: 92px; display: flex; justify-content: space-between;
   font-size: 22px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
 .serif { font-family: Caslon, Georgia, serif; font-weight: 400; }
@@ -271,19 +270,16 @@ const CARD_CSS = `
 `;
 
 // Numbered like a catalogue: cards first, then diagrams.
-const number = (i) => `No. ${String(i).padStart(2, "0")}`;
 
 function cardSlides(card, no, { page, mark }) {
-  const total = 1 + card.slides.length;
   // Drawn in ink, shown in cream on the deep background.
   const pic = PICTOGRAMS[card.slug](card.bg).replaceAll(INK, CREAM);
-  const frame = (n) => `<div class="frame"></div>
-    <div class="ctop"><span>Ideas on making</span><span>${number(no)}</span></div>
+  const frame = () => `<div class="ctop"><span>Ideas on making</span></div>
     <div class="ground"></div>
-    <div class="cfoot"><span class="b">${mark(30)}Unprompters</span><span>${n} / ${total}${n < total ? " →" : ""}</span></div>`;
+    <div class="cfoot"><span class="b">${mark(30)}Unprompters</span><span>unprompters.com</span></div>`;
 
   // The pictogram stands on the ground line, bottom right.
-  const cover = `<div class="icard" style="background:${card.bg}">${frame(1)}
+  const cover = `<div class="icard" style="background:${card.bg}">${frame()}
     <div class="ctitle serif">${card.title}</div>
     <div class="cwho">${card.who}</div>
     <div class="pic" style="right:110px;bottom:153px;width:620px;height:517px">${pic}</div></div>`;
@@ -296,7 +292,7 @@ function cardSlides(card, no, { page, mark }) {
       body = `<p class="kicker">${s.kicker}</p><p class="text serif">${s.text}</p>${s.more ? `<p class="text more serif">${s.more}</p>` : ""}${
         s.kicker === "Today" ? `<p class="kicker" style="margin-top:56px">unprompters.com</p>` : ""
       }`;
-    return `<div class="icard" style="background:${card.bg}">${frame(i + 2)}
+    return `<div class="icard" style="background:${card.bg}">${frame()}
       <div class="inner">${body}</div>
       <div class="pic" style="right:110px;bottom:153px;width:240px;height:200px">${pic}</div></div>`;
   });
@@ -470,8 +466,7 @@ function diagramPost(d, no, { page, mark }) {
     name: `effect-${d.slug}`,
     html: page({
       body: `<style>${CARD_CSS}${DIAGRAM_CSS}</style><div class="dg">
-        <div class="frame"></div>
-        <div class="ctop"><span>Ideas on making</span><span>${number(no)}</span></div>
+        <div class="ctop"><span>Ideas on making</span></div>
         <div class="dtitle">${d.title}</div>
         <div class="dq serif">${d.question}</div>
         <div class="dpanel">${svg(ARROW_DEFS + d.diagram, "0 0 900 480")}</div>
