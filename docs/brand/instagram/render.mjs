@@ -163,7 +163,7 @@ const posts = [
         <p class="body mt3">Every piece on Unprompters answers that question, and shows its reasoning. Here's how.</p>`,
     },
     {
-      inner: `<p class="n">01</p><h2 class="mt1">The creator says where AI was used.</h2>
+      inner: `<h2>The creator says where AI was used.</h2>
         <div class="card mt3"><p class="eyebrow" style="font-size:20px">Where AI was used</p>
         <div class="rows mt1">${stageRows
           .map(([l, v, c]) => `<div class="row"><span>${l}</span><span style="color:${c};font-weight:500">${v}</span></div>`)
@@ -171,7 +171,7 @@ const posts = [
         <p class="small mt2">Their answer is the floor. The score never shows less AI than the creator admits to.</p>`,
     },
     {
-      inner: `<p class="n">02</p><h2 class="mt1">We scan the work.</h2>
+      inner: `<h2>We scan the work.</h2>
         <p class="body mt2">Text is checked for machine patterns, images for generator tags in their metadata.</p>
         <div class="mt3" style="display:flex;gap:24px">
           <div class="card" style="flex:1"><p style="font-size:64px;font-weight:300;color:${C.heavy}">↑</p><p style="font-size:34px;margin-top:12px">A scan can <b style="font-weight:600">raise</b> the score.</p></div>
@@ -179,7 +179,7 @@ const posts = [
         </div>`,
     },
     {
-      inner: `<p class="n">03</p><h2 class="mt1">The process sits next to the piece.</h2>
+      inner: `<h2>The process sits next to the piece.</h2>
         <p class="body mt2">Sketches, drafts, time-lapses, raw footage, version history. Anyone can open them and see how it was made.</p>
         <div class="mt3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
           ${["Sketch", "Draft", "Finished"]
@@ -191,7 +191,7 @@ const posts = [
         </div>`,
     },
     {
-      inner: `<p class="n">04</p><h2 class="mt1">A person settles disagreements.</h2>
+      inner: `<h2>A person settles disagreements.</h2>
         <p class="body mt2">If a scan disagrees with what the creator said, the work waits for a human reviewer before it goes live.</p>
         <p class="body mt2">Detectors get things wrong. So a scan alone is never a verdict.</p>`,
     },
@@ -260,10 +260,10 @@ const posts = [
     {
       inner: `<p class="eyebrow">What founding creators get</p>
         <ul class="list mt3">
-          <li><span class="k">01</span><span>A page for every piece, with your sketches, drafts or footage next to it</span></li>
-          <li><span class="k">02</span><span>Free to post. You never have to sell anything</span></li>
-          <li><span class="k">03</span><span>A Founding Unprompter badge on your profile</span></li>
-          <li><span class="k">04</span><span>Your work featured on the home page</span></li>
+          <li><span>A page for every piece, with your sketches, drafts or footage next to it</span></li>
+          <li><span>Free to post. You never have to sell anything</span></li>
+          <li><span>A Founding Unprompter badge on your profile</span></li>
+          <li><span>Your work featured on the home page</span></li>
         </ul>`,
     },
     {
