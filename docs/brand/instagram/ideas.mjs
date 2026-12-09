@@ -248,7 +248,7 @@ const CARDS = [
 ];
 
 const CARD_CSS = `
-.icard { position: relative; width: 1080px; height: 1350px; color: ${CREAM}; text-align: left; }
+.icard { position: relative; width: 1080px; height: 1440px; color: ${CREAM}; text-align: left; }
 .frame { position: absolute; inset: 44px; border: 2px solid currentColor; opacity: .85; }
 .ctop { position: absolute; left: 92px; right: 92px; top: 92px; display: flex; justify-content: space-between;
   font-size: 22px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
@@ -432,7 +432,7 @@ const DIAGRAMS = [
   {
     slug: "generation-effect",
     title: "The generation effect",
-    question: "Why do you remember what you make yourself?",
+    question: "Why does making it help you remember?",
     diagram: `
       ${fig(230, 440)}
       <path d="M200 384 L230 376 L260 384 L260 404 L230 396 L200 404Z" fill="#fff" stroke="${INK}" stroke-width="3"/>
@@ -454,14 +454,14 @@ const DIAGRAMS = [
 ];
 
 const DIAGRAM_CSS = `
-.dg { position: relative; width: 1080px; height: 1350px; color: ${INK}; text-align: left;
+.dg { position: relative; width: 1080px; height: 1440px; color: ${INK}; text-align: left;
   background-color: ${BG.paper};
   background-image: linear-gradient(rgb(17 17 17 / .055) 1.5px, transparent 1.5px), linear-gradient(90deg, rgb(17 17 17 / .055) 1.5px, transparent 1.5px);
   background-size: 40px 40px; background-position: 44px 44px; }
-.dtitle { position: absolute; left: 92px; right: 92px; top: 164px; font-weight: 300; font-size: 92px; letter-spacing: -.025em; line-height: 1; }
-.dq { position: absolute; left: 92px; right: 92px; top: 282px; font-style: italic; font-size: 40px; line-height: 1.3; }
-.dpanel { position: absolute; left: 92px; right: 92px; top: 370px; height: 500px; background: #fff; border: 2px solid ${INK}; padding: 18px; }
-.dtext { position: absolute; left: 92px; right: 92px; top: 906px; font-weight: 400; font-size: 29px; line-height: 1.45; }
+.dtitle { position: absolute; left: 92px; right: 92px; top: 180px; font-weight: 300; font-size: 92px; letter-spacing: -.025em; line-height: 1; }
+.dq { position: absolute; left: 92px; right: 92px; top: 300px; font-style: italic; font-size: 40px; line-height: 1.3; }
+.dpanel { position: absolute; left: 92px; right: 92px; top: 396px; height: 500px; background: #fff; border: 2px solid ${INK}; padding: 18px; }
+.dtext { position: absolute; left: 92px; right: 92px; top: 940px; font-weight: 400; font-size: 29px; line-height: 1.45; }
 .dsrc { position: absolute; left: 92px; right: 92px; bottom: 178px; font-weight: 600; font-size: 20px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
 `;
 

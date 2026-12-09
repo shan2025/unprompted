@@ -48,7 +48,7 @@ Write like the site: short plain sentences, calm, no hype. We are honest about A
 
 ## 3. The launch posts
 
-Upload at 1080×1350 (4:5). Carousels are numbered `-1`, `-2` and so on in upload order. Paste the alt text under **Advanced settings → Accessibility**.
+Upload at 1080×1440 (3:4), the same shape as the profile grid, so the grid shows each image whole. Carousels are numbered `-1`, `-2` and so on in upload order. Paste the alt text under **Advanced settings → Accessibility**.
 
 **Posting order:** the grid shows the newest post first, so on launch day post **03, then 02, then 01**. The first row then reads 01 · 02 · 03. Post the rest over the next two weeks (see the calendar in section 6).
 

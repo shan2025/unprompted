@@ -1,5 +1,5 @@
 // Renders the Instagram posts, story templates and highlight covers in
-// docs/brand/instagram/ to PNGs at Instagram's sizes (1080x1350 posts,
+// docs/brand/instagram/ to PNGs at Instagram's sizes (1080x1440 posts, the 3:4 shape of the profile grid,
 // 1080x1920 stories). Captions and the posting plan are in docs/INSTAGRAM.md.
 // The "Ideas on making" cards and concept diagrams are in ideas.mjs.
 //
@@ -109,11 +109,11 @@ h2 { font-weight: 300; font-size: 72px; line-height: 1.08; letter-spacing: -.01e
 .swipe { position: absolute; right: 88px; bottom: 76px; }
 `;
 
-function page({ w = 1080, h = 1350, body }) {
+function page({ w = 1080, h = 1440, body }) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>:root{--w:${w}px;--h:${h}px}${CSS}</style></head><body>${body}</body></html>`;
 }
 
-/** A 4:5 slide with the brand in the corner and an optional "2 / 6" counter. */
+/** A 3:4 slide with the brand in the corner and an optional "2 / 6" counter. */
 function slide({ theme = "light", inner, n, total, right, mainClass = "" }) {
   const r = right ?? (n && total ? `${n} / ${total}` : "unprompters.com");
   return page({
@@ -398,8 +398,8 @@ function spotlightSlides(s) {
   const total = 1 + s.process.length + 1;
   const cover = page({
     body: `<div class="light" style="position:relative;width:100%;height:100%">
-      <div style="position:absolute;left:0;right:0;top:0;height:1000px;overflow:hidden">${picture(s.image, "Their finished piece")}</div>
-      <div style="position:absolute;left:72px;right:72px;top:1036px">
+      <div style="position:absolute;left:0;right:0;top:0;height:1090px;overflow:hidden">${picture(s.image, "Their finished piece")}</div>
+      <div style="position:absolute;left:72px;right:72px;top:1126px">
         <p class="eyebrow" style="font-size:20px">Made by a person · ${s.craft}</p>
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;gap:24px">
           <p style="font-size:56px;font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">@${s.handle}</p>
@@ -490,7 +490,7 @@ for (const f of readdirSync(out)) if (f.endsWith(".png")) rmSync(join(out, f));
 const browser = await chromium.launch();
 const pg = await browser.newPage({ deviceScaleFactor: 1 });
 for (const { name, html } of all) {
-  const h = name.startsWith("story") || name.startsWith("highlight") ? 1920 : 1350;
+  const h = name.startsWith("story") || name.startsWith("highlight") ? 1920 : 1440;
   await pg.setViewportSize({ width: 1080, height: h });
   await pg.setContent(html, { waitUntil: "load" });
   await pg.evaluate(() => document.fonts.ready);
