@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "detector": "unprompters-heuristic-baseline",
+  "createdAt": "2026-12-08T08:05:04.792Z",
+  "corpusSha256": "cca07feb24e36d0735427b13e3b73c3abf8a4fd49c0f2637cf236938e8312074",
+  "predictionsSha256": null,
+  "implementationSha256": "99ca0f144e63ab5e180da1ee7a6ec1cdec40166a755e9601fccec69f53c7d9a0",
+  "targetFpr": 0.01,
+  "threshold": 0.021000000000000223,
+  "calibration": {
+    "samples": 2000,
+    "coverage": {
+      "count": 2000,
+      "total": 2000,
+      "rate": 1,
+      "interval95": [
+        0.9980829527187469,
+        0.9999999999999998
+      ]
+    },
+    "humanCoverage": {
+      "count": 1000,
+      "total": 1000,
+      "rate": 1,
+      "interval95": [
+        0.996173241514445,
+        1
+      ]
+    },
+    "aiCoverage": {
+      "count": 1000,
+      "total": 1000,
+      "rate": 1,
+      "interval95": [
+        0.996173241514445,
+        1
+      ]
+    },
+    "humanFalsePositiveRate": {
+      "count": 10,
+      "total": 1000,
+      "rate": 0.01,
+      "interval95": [
+        0.005440754445529249,
+        0.018309468870314774
+      ]
+    },
+    "aiRecallIncludingUnavailable": {
+      "count": 278,
+      "total": 1000,
+      "rate": 0.278,
+      "interval95": [
+        0.2511220562741525,
+        0.30657702449343394
+      ]
+    },
+    "aiRecallOnScoredInputs": {
+      "count": 278,
+      "total": 1000,
+      "rate": 0.278,
+      "interval95": [
+        0.2511220562741525,
+        0.30657702449343394
+      ]
+    },
+    "mixed": {
+      "samples": 0,
+      "scored": 0,
+      "flagged": 0
+    }
+  },
+  "test": {
+    "samples": 4000,
+    "coverage": {
+      "count": 3999,
+      "total": 4000,
+      "rate": 0.99975,
+      "interval95": [
+        0.9985851689339011,
+        0.9999558674980424
+      ]
+    },
+    "humanCoverage": {
+      "count": 1999,
+      "total": 2000,
+      "rate": 0.9995,
+      "interval95": [
+        0.9971731374967338,
+        0.9999117322692944
+      ]
+    },
+    "aiCoverage": {
+      "count": 2000,
+      "total": 2000,
+      "rate": 1,
+      "interval95": [
+        0.9980829527187469,
+        0.9999999999999998
+      ]
+    },
+    "humanFalsePositiveRate": {
+      "count": 20,
+      "total": 1999,
+      "rate": 0.010005002501250625,
+      "interval95": [
+        0.006486015406037292,
+        0.015403614762947073
+      ]
+    },
+    "aiRecallIncludingUnavailable": {
+      "count": 561,
+      "total": 2000,
+      "rate": 0.2805,
+      "interval95": [
+        0.2612465684159116,
+        0.3005950153405584
+      ]
+    },
+    "aiRecallOnScoredInputs": {
+      "count": 561,
+      "total": 2000,
+      "rate": 0.2805,
+      "interval95": [
+        0.2612465684159116,
+        0.3005950153405584
+      ]
+    },
+    "mixed": {
+      "samples": 0,
+      "scored": 0,
+      "flagged": 0
+    }
+  },
+  "byLanguage": {
+    "en": {
+      "samples": 4000,
+      "coverage": {
+        "count": 3999,
+        "total": 4000,
+        "rate": 0.99975,
+        "interval95": [
+          0.9985851689339011,
+          0.9999558674980424
+        ]
+      },
+      "humanCoverage": {
+        "count": 1999,
+        "total": 2000,
+        "rate": 0.9995,
+        "interval95": [
+          0.9971731374967338,
+          0.9999117322692944
+        ]
+      },
+      "aiCoverage": {
+        "count": 2000,
+        "total": 2000,
+        "rate": 1,
+        "interval95": [
+          0.9980829527187469,
+          0.9999999999999998
+        ]
+      },
+      "humanFalsePositiveRate": {
+        "count": 20,
+        "total": 1999,
+        "rate": 0.010005002501250625,
+        "interval95": [
+          0.006486015406037292,
+          0.015403614762947073
+        ]
+      },
+      "aiRecallIncludingUnavailable": {
+        "count": 561,
+        "total": 2000,
+        "rate": 0.2805,
+        "interval95": [
+          0.2612465684159116,
+          0.3005950153405584
+        ]
+      },
+      "aiRecallOnScoredInputs": {
+        "count": 561,
+        "total": 2000,
+        "rate": 0.2805,
+        "interval95": [
+          0.2612465684159116,
+          0.3005950153405584
+        ]
+      },
+      "mixed": {
+        "samples": 0,
+        "scored": 0,
+        "flagged": 0
+      }
+    }
+  },
+  "byDomain": {
+    "reddit_eli5": {
+      "samples": 3798,
+      "coverage": {
+        "count": 3797,
+        "total": 3798,
+        "rate": 0.9997367035281727,
+        "interval95": [
+          0.998509998369493,
+          0.9999535201954011
+        ]
+      },
+      "humanCoverage": {
+        "count": 1898,
+        "total": 1899,
+        "rate": 0.9994734070563455,
+        "interval95": [
+          0.9970231016143002,
+          0.9999070373662148
+        ]
+      },
+      "aiCoverage": {
+        "count": 1899,
+        "total": 1899,
+        "rate": 1,
+        "interval95": [
+          0.99798119869478,
+          1
+        ]
+      },
+      "humanFalsePositiveRate": {
+        "count": 12,
+        "total": 1898,
+        "rate": 0.006322444678609062,
+        "interval95": [
+          0.0036204083776873097,
+          0.011018802841295285
+        ]
+      },
+      "aiRecallIncludingUnavailable": {
+        "count": 524,
+        "total": 1899,
+        "rate": 0.27593470247498686,
+        "interval95": [
+          0.25629847935793626,
+          0.2964756122222335
+        ]
+      },
+      "aiRecallOnScoredInputs": {
+        "count": 524,
+        "total": 1899,
+        "rate": 0.27593470247498686,
+        "interval95": [
+          0.25629847935793626,
+          0.2964756122222335
+        ]
+      },
+      "mixed": {
+        "samples": 0,
+        "scored": 0,
+        "flagged": 0
+      }
+    },
+    "wiki_csai": {
+      "samples": 202,
+      "coverage": {
+        "count": 202,
+        "total": 202,
+        "rate": 1,
+        "interval95": [
+          0.981337778877479,
+          1
+        ]
+      },
+      "humanCoverage": {
+        "count": 101,
+        "total": 101,
+        "rate": 1,
+        "interval95": [
+          0.9633593536001439,
+          1
+        ]
+      },
+      "aiCoverage": {
+        "count": 101,
+        "total": 101,
+        "rate": 1,
+        "interval95": [
+          0.9633593536001439,
+          1
+        ]
+      },
+      "humanFalsePositiveRate": {
+        "count": 8,
+        "total": 101,
+        "rate": 0.07920792079207921,
+        "interval95": [
+          0.040680973320730465,
+          0.14857105582766328
+        ]
+      },
+      "aiRecallIncludingUnavailable": {
+        "count": 37,
+        "total": 101,
+        "rate": 0.36633663366336633,
+        "interval95": [
+          0.27887869515192887,
+          0.46358959645991393
+        ]
+      },
+      "aiRecallOnScoredInputs": {
+        "count": 37,
+        "total": 101,
+        "rate": 0.36633663366336633,
+        "interval95": [
+          0.27887869515192887,
+          0.46358959645991393
+        ]
+      },
+      "mixed": {
+        "samples": 0,
+        "scored": 0,
+        "flagged": 0
+      }
+    }
+  },
+  "warnings": [
+    "Scores are ranking signals, not calibrated authorship probabilities.",
+    "The target FPR applies to calibration data; held-out test errors determine observed performance.",
+    "Intervals assume independent documents. Related authors, sources or prompts can reduce effective sample size.",
+    "Duplicate checks cannot detect all near-duplicates or overlap with a model's training data.",
+    "Unavailable results are present; compare coverage as well as detection rates."
+  ]
+}

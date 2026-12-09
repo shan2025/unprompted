@@ -1,0 +1,44 @@
+{
+  "dataset": "Hello-SimpleAI/HC3",
+  "revision": "4d0ff18143b5a7e1b1e79beb540c04549d1e59d3",
+  "seed": "unprompters-hc3-pilot-v1",
+  "calibrationPairs": 1000,
+  "testPairs": 2000,
+  "minWords": 100,
+  "maxWords": 1500,
+  "maxCharacters": 30000,
+  "sources": [
+    {
+      "domain": "reddit_eli5",
+      "sha256": "448cebaf7fdf27560daf6cc87cc1464be4988cf8110c0ec40c40b21c2c0193db"
+    },
+    {
+      "domain": "wiki_csai",
+      "sha256": "4f78105c72e7edd3b619b3b44abac1e6f8bdb42211f22e43191d4dae889e1968"
+    }
+  ],
+  "counts": {
+    "reddit_eli5": {
+      "sourceRows": 17112,
+      "eligiblePairs": 11089,
+      "selectedPairs": 2845
+    },
+    "wiki_csai": {
+      "sourceRows": 842,
+      "eligiblePairs": 611,
+      "selectedPairs": 155
+    }
+  },
+  "duplicatePairsSkipped": 129,
+  "corpusSha256": "cca07feb24e36d0735427b13e3b73c3abf8a4fd49c0f2637cf236938e8312074",
+  "license": "HC3: CC-BY-SA-4.0, with original-source terms; see upstream attribution and license notes.",
+  "limitations": [
+    "Historical early-ChatGPT English Q&A pilot; not current-model, essay, multilingual or editing accuracy.",
+    "Labels come from HC3 publishers; not independently audited per document.",
+    "Question grouping prevents paired-answer leakage but author identities are unavailable.",
+    "Exact normalized deduplication does not remove every near-duplicate or shared author.",
+    "Both answers must meet length bounds; this selects a subset of the source population.",
+    "This is a local split of public HC3 data, not the official paper's held-out split.",
+    "HC3-trained detectors are contaminated on this pilot; do not treat their results as independent accuracy."
+  ]
+}
