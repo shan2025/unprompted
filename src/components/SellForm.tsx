@@ -12,7 +12,7 @@ import { editablePaymentLink } from "@/lib/payment-link";
 import { LEVELS, LEVEL_INFO, STAGES, STAGE_INFO, type Level } from "@/lib/scoring";
 import { EvidenceFields, FieldError, filesTooBigMessage, ScorePreview, Section } from "./FormParts";
 
-export function SellForm({ defaultCategory, defaultAi, listing, gatewayCheckout = false, paymentLinkOptional = false }: { defaultCategory?: string; defaultAi?: Level; listing?: EditableListing; gatewayCheckout?: boolean; paymentLinkOptional?: boolean }) {
+export function SellForm({ defaultCategory, defaultAi, listing, gatewayCheckout = false, paymentLinkOptional = false, whatsapp = "" }: { defaultCategory?: string; defaultAi?: Level; listing?: EditableListing; gatewayCheckout?: boolean; paymentLinkOptional?: boolean; /** The seller's saved WhatsApp number. */ whatsapp?: string }) {
   const draft = useDraftWorkspace();
   const formRef = useRef<HTMLFormElement>(null);
   const [createState, createAction, publishing] = useActionState(async (previous: Parameters<typeof createListing>[0], form: FormData) => {
@@ -142,14 +142,18 @@ export function SellForm({ defaultCategory, defaultAi, listing, gatewayCheckout 
           ) : (
             <div hidden={!paid}>
               <label htmlFor="paymentUrl" className="label">
-                UPI ID or payment link{paymentLinkOptional && " (optional)"}
+                UPI ID or payment link (optional)
               </label>
               <input id="paymentUrl" name="paymentUrl" disabled={!paid} className="field" placeholder="name@okhdfc or https://rzp.io/…" autoCapitalize="none" autoCorrect="off" spellCheck={false} defaultValue={draft?.value("paymentUrl") ?? editablePaymentLink(listing?.paymentUrl ?? null)} />
               <p className="hint">
                 With a UPI ID, we fill in the amount and order number for each buyer. Any other link must charge the amount and currency above.
-                {paymentLinkOptional && " Or leave it empty to sell by enquiry: buyers message you, and you agree payment and delivery with them."}
+                {" Or leave it empty and add a WhatsApp number below to sell by enquiry: buyers message you, and you agree payment and delivery with them."}
               </p>
               <FieldError errors={errors} name="paymentUrl" />
+              <label htmlFor="whatsapp" className="label mt-4">WhatsApp number for enquiries{(paymentLinkOptional || whatsapp) && " (optional)"}</label>
+              <input id="whatsapp" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" disabled={!paid} className="field" placeholder="98765 43210" defaultValue={draft?.value("whatsapp") ?? whatsapp} />
+              <p className="hint">Buyers can message you on WhatsApp about this product. It&apos;s saved to your profile and used for all your listings. Outside India, start with + and the country code.</p>
+              <FieldError errors={errors} name="whatsapp" />
             </div>
           )}
 

@@ -14,7 +14,7 @@ import { assess, scoreColumns } from "@/lib/assess";
 import { getCurrentUser } from "@/lib/auth";
 import { savePaymentClaim } from "@/lib/cart";
 import { sellsThroughCashfree } from "@/lib/checkout";
-import { CLAIM_HOLD_DAYS, claimHoldCutoff, getNextOrder, getStock, sellsByEnquiry } from "@/lib/data";
+import { CLAIM_HOLD_DAYS, claimHoldCutoff, getNextOrder, getStock, applyFormWhatsapp } from "@/lib/data";
 import { db, schema } from "@/lib/db";
 import { MAX_QUANTITY, orderCode, parseDelivery, parseQuantity, parseStock, STOCK_HELP, titlesLabel, whatsappLink } from "@/lib/direct-orders";
 import { UNVERIFIED_MESSAGE } from "@/lib/email-verification";
@@ -81,8 +81,10 @@ export async function updateListing(_previous: CreateState, fd: FormData): Promi
   const edit = await loadListingEdit(fd, user.id);
   if (!edit) return { message: "This listing isn't available to edit." };
   if (fd.has("draftId") && fd.get("workVersion") !== edit.listing.analysis.analyzedAt) return { message: "This listing has a newer version. Open a fresh edit from the listing before resubmitting." };
-  const parsed = await parseListingForm(fd, { requireAttestation: true, savedPhotos: edit.photos, gatewayCheckout: sellsThroughCashfree(user), paymentLinkOptional: await sellsByEnquiry(user) });
-  if (!parsed.values) return { errors: parsed.errors, message: "Some fields need attention." };
+  const wa = await applyFormWhatsapp(user, fd, false);
+  const parsed = await parseListingForm(fd, { requireAttestation: true, savedPhotos: edit.photos, gatewayCheckout: sellsThroughCashfree(user), paymentLinkOptional: wa.enquiry });
+  if (wa.error || !parsed.values) return { errors: { ...parsed.errors, ...(wa.error && { whatsapp: wa.error }) }, message: "Some fields need attention." };
+  await applyFormWhatsapp(user, fd, true);
   const v = parsed.values;
   const allEvidence = [...v.evidence, ...edit.kept];
   if (allEvidence.length > MAX_EVIDENCE || hasDuplicateEvidence(allEvidence)) return { errors: { evidence: "Attach at most six different evidence sources. Remove repeated links or files." } };
@@ -164,8 +166,10 @@ export async function createListing(_prev: CreateState, fd: FormData): Promise<C
   if (!user) return { message: "Your session expired. Log in again." };
   if (!user.verified) return { message: UNVERIFIED_MESSAGE };
 
-  const parsed = await parseListingForm(fd, { requireAttestation: true, gatewayCheckout: sellsThroughCashfree(user), paymentLinkOptional: await sellsByEnquiry(user) });
-  if (!parsed.values) return { errors: parsed.errors, message: "Some fields need attention." };
+  const wa = await applyFormWhatsapp(user, fd, false);
+  const parsed = await parseListingForm(fd, { requireAttestation: true, gatewayCheckout: sellsThroughCashfree(user), paymentLinkOptional: wa.enquiry });
+  if (wa.error || !parsed.values) return { errors: { ...parsed.errors, ...(wa.error && { whatsapp: wa.error }) }, message: "Some fields need attention." };
+  await applyFormWhatsapp(user, fd, true);
   const v = parsed.values;
 
   const result = await assess({ ...v, ...photoAssessment(v.photos) });

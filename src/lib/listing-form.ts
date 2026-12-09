@@ -190,7 +190,7 @@ export async function parseListingForm(fd: FormData, { requireAttestation, keeps
   if (paymentLink && !paymentUrl) errors.paymentUrl = PAYMENT_LINK_HELP;
   else if (paymentUrl && upiId(paymentUrl) && currency !== "INR") errors.paymentUrl = UPI_NEEDS_RUPEES;
   // Only needed to publish, so a score can be checked before the link is ready.
-  else if (requireAttestation && !paymentLink && price > 0 && !gatewayCheckout && !paymentLinkOptional) errors.paymentUrl = "Add your UPI ID or a payment link so buyers can pay you. Or add a WhatsApp number in Edit profile to sell by enquiry.";
+  else if (requireAttestation && !paymentLink && price > 0 && !gatewayCheckout && !paymentLinkOptional) errors.paymentUrl = "Add your UPI ID or a payment link so buyers can pay you. Or add a WhatsApp number below so buyers can enquire.";
 
   const license = product?.physical ? "physical" : str(fd, "license");
   if (product && !product.physical && !isLicense(license)) errors.license = "Pick a license.";
